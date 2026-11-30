@@ -1,0 +1,2465 @@
+<!DOCTYPE html>
+<html lang="es" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Test UT2 Ampliado (Nivel Examen) · Sistemas Informáticos (1º DAM)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+    }
+    .option-btn {
+      transition: all 0.16s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .option-btn:not(:disabled):active {
+      transform: scale(0.992);
+    }
+    @keyframes revealFeedback {
+      0% { opacity: 0; transform: translateY(-6px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+    .feedback-panel {
+      animation: revealFeedback 0.22s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 min-h-screen transition-colors duration-200">
+
+  <!-- Sticky Top Header & Live Scoreboard -->
+  <header class="sticky top-0 z-40 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 shadow-sm">
+    <div class="max-w-5xl mx-auto px-3 sm:px-6 py-3">
+      <!-- Top Row -->
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+        <div class="flex items-center gap-2.5">
+          <div class="px-2.5 h-9 rounded-xl bg-gradient-to-tr from-violet-600 to-indigo-600 text-white flex items-center justify-center font-mono font-extrabold text-xs sm:text-sm shadow-sm shrink-0">
+            UT2·PRO
+          </div>
+          <div>
+            <h1 class="text-sm sm:text-lg font-extrabold tracking-tight leading-tight">
+              Test UT2 Ampliado (Nivel Examen) · Sistemas Informáticos
+            </h1>
+            <p class="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400">
+              1º DAM · 110 preguntas inéditas con explicación · Cobertura total de los 3 PDFs
+            </p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <!-- Theme Toggle -->
+          <button id="themeToggleBtn" type="button" title="Cambiar tema oscuro / claro"
+            class="p-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-100/80 dark:bg-slate-800 hover:bg-slate-200/80 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition">
+            <svg id="sunIcon" class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="5"></circle>
+              <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"></path>
+            </svg>
+            <svg id="moonIcon" class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+            </svg>
+          </button>
+
+          <!-- Reset Button -->
+          <button id="resetBtn" type="button"
+            class="px-3 py-2 rounded-xl text-xs font-semibold border border-rose-200 dark:border-rose-900/60 bg-rose-50 dark:bg-rose-950/50 text-rose-700 dark:text-rose-300 hover:bg-rose-100 dark:hover:bg-rose-900/60 transition flex items-center gap-1.5">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+            </svg>
+            <span>Reiniciar test</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Scoreboard Metrics -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+        <div class="bg-slate-100/80 dark:bg-slate-800/80 rounded-xl px-3 py-1.5 flex items-center justify-between border border-slate-200/70 dark:border-slate-700/70">
+          <span class="text-xs font-medium text-slate-500 dark:text-slate-400">Respondidas</span>
+          <span id="statAnswered" class="font-mono text-sm font-bold text-slate-800 dark:text-slate-100">0 / 110</span>
+        </div>
+        <div class="bg-emerald-50/90 dark:bg-emerald-950/40 rounded-xl px-3 py-1.5 flex items-center justify-between border border-emerald-200/80 dark:border-emerald-800/60">
+          <span class="text-xs font-medium text-emerald-700 dark:text-emerald-300">Aciertos</span>
+          <span id="statCorrect" class="font-mono text-sm font-bold text-emerald-700 dark:text-emerald-300">0</span>
+        </div>
+        <div class="bg-rose-50/90 dark:bg-rose-950/40 rounded-xl px-3 py-1.5 flex items-center justify-between border border-rose-200/80 dark:border-rose-800/60">
+          <span class="text-xs font-medium text-rose-700 dark:text-rose-300">Fallos</span>
+          <span id="statWrong" class="font-mono text-sm font-bold text-rose-700 dark:text-rose-300">0</span>
+        </div>
+        <div class="bg-violet-50/90 dark:bg-violet-950/40 rounded-xl px-3 py-1.5 flex items-center justify-between border border-violet-200/80 dark:border-violet-800/60">
+          <span class="text-xs font-medium text-violet-700 dark:text-violet-300" id="gradeLabel">Nota (s/10)</span>
+          <span id="statGrade" class="font-mono text-sm font-extrabold text-violet-700 dark:text-violet-300">0.00</span>
+        </div>
+      </div>
+
+      <!-- Dual Progress Bar -->
+      <div class="mt-2.5 w-full h-1.5 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden flex">
+        <div id="progressCorrectBar" class="bg-emerald-500 h-full transition-all duration-300" style="width: 0%"></div>
+        <div id="progressWrongBar" class="bg-rose-500 h-full transition-all duration-300" style="width: 0%"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <main class="max-w-5xl mx-auto px-3 sm:px-6 py-5">
+
+    <!-- Controls & Study Tools -->
+    <section class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-3.5 sm:p-4 mb-5 shadow-sm">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-3 items-end">
+        
+        <!-- Filter Selector -->
+        <div class="lg:col-span-5">
+          <label for="topicFilter" class="block text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">
+            Bloque temático o estado de repaso
+          </label>
+          <select id="topicFilter"
+            class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm font-medium px-3 py-2 focus:outline-none focus:ring-2 focus:ring-violet-500">
+            <option value="all">Todos los bloques (110 preguntas)</option>
+            <option value="sec1">Bloque 1: Arquitectura y Hardware (1–45)</option>
+            <option value="sec2">Bloque 2: Historia, Von Neumann, Software y SO (46–90)</option>
+            <option value="sec3">Bloque 3: Riesgos Laborales y Ergonomía (91–110)</option>
+            <option value="wrong">Solo preguntas falladas (0)</option>
+            <option value="unanswered">Sin responder (110)</option>
+          </select>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="lg:col-span-7 flex flex-wrap items-center gap-2">
+          <!-- View Mode Switch -->
+          <div class="inline-flex rounded-xl bg-slate-100 dark:bg-slate-800 p-1 border border-slate-200 dark:border-slate-700">
+            <button id="viewListBtn" type="button"
+              class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-white dark:bg-slate-700 text-violet-600 dark:text-violet-300 shadow-sm transition">
+              Lista completa
+            </button>
+            <button id="viewSingleBtn" type="button"
+              class="px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition">
+              Tarjeta única
+            </button>
+          </div>
+
+          <!-- Shuffle Questions -->
+          <button id="shuffleQuestionsBtn" type="button"
+            class="px-3 py-2 rounded-xl text-xs font-semibold border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition flex items-center gap-1.5">
+            <svg class="w-3.5 h-3.5 text-violet-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6M4 4l5 5" />
+            </svg>
+            <span id="shuffleQText">Mezclar preguntas</span>
+          </button>
+
+          <!-- Quick Exam Mode (25 random questions) -->
+          <button id="quickExamBtn" type="button"
+            class="px-3 py-2 rounded-xl text-xs font-semibold border border-amber-300/80 dark:border-amber-700/70 bg-amber-50/80 dark:bg-amber-950/40 hover:bg-amber-100 dark:hover:bg-amber-900/50 text-amber-800 dark:text-amber-200 transition flex items-center gap-1.5">
+            <svg class="w-3.5 h-3.5 text-amber-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+            </svg>
+            <span id="quickExamText">Modo Examen Rápido (25)</span>
+          </button>
+
+          <!-- Penalty Toggle -->
+          <button id="penaltyBtn" type="button" title="Penalización oficial: 3 fallos restan 1 acierto"
+            class="px-3 py-2 rounded-xl text-xs font-semibold border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition">
+            Sin penalización
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Custom Reset Confirmation Banner (No window.confirm) -->
+    <div id="resetConfirmBanner" class="hidden mb-5 p-4 rounded-2xl bg-rose-50 dark:bg-rose-950/60 border border-rose-300 dark:border-rose-800 flex flex-wrap items-center justify-between gap-3">
+      <div class="text-sm font-medium text-rose-800 dark:text-rose-200">
+        ¿Quieres borrar todas las respuestas registradas y reiniciar el simulacro?
+      </div>
+      <div class="flex items-center gap-2">
+        <button id="cancelResetBtn" type="button" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-300 dark:border-slate-700">
+          Cancelar
+        </button>
+        <button id="confirmResetBtn" type="button" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-rose-600 text-white hover:bg-rose-700">
+          Sí, reiniciar
+        </button>
+      </div>
+    </div>
+
+    <!-- Single Card Navigation Top -->
+    <div id="singleNavTop" class="hidden mb-4 flex items-center justify-between gap-2 bg-white dark:bg-slate-900 p-3 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
+      <button id="prevQBtn" type="button"
+        class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 disabled:opacity-40 disabled:pointer-events-none transition">
+        ← Anterior
+      </button>
+      <div class="text-center">
+        <span id="singleCounter" class="font-mono text-xs sm:text-sm font-bold text-violet-600 dark:text-violet-400">
+          Pregunta 1 de 110
+        </span>
+        <p class="text-[11px] text-slate-400 hidden sm:block">Atajos: teclas 1-4 o A-D para responder · Flechas ← → para navegar</p>
+      </div>
+      <button id="nextQBtn" type="button"
+        class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-violet-600 text-white hover:bg-violet-700 disabled:opacity-40 disabled:pointer-events-none transition">
+        Siguiente →
+      </button>
+    </div>
+
+    <!-- Questions Container -->
+    <div id="questionsContainer" class="space-y-4"></div>
+
+    <!-- Single Card Navigation Bottom -->
+    <div id="singleNavBottom" class="hidden mt-4 flex items-center justify-between gap-2">
+      <button id="prevQBtnBottom" type="button"
+        class="px-4 py-2.5 rounded-xl text-sm font-semibold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800 disabled:opacity-40 transition">
+        ← Anterior
+      </button>
+      <button id="nextQBtnBottom" type="button"
+        class="px-5 py-2.5 rounded-xl text-sm font-semibold bg-violet-600 text-white hover:bg-violet-700 disabled:opacity-40 transition">
+        Siguiente →
+      </button>
+    </div>
+
+    <!-- Empty State -->
+    <div id="emptyState" class="hidden text-center py-14 px-4 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800">
+      <div class="w-12 h-12 rounded-2xl bg-emerald-100 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400 mx-auto flex items-center justify-center mb-3">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+        </svg>
+      </div>
+      <h3 class="text-base font-bold mb-1">No hay preguntas que mostrar en esta vista</h3>
+      <p class="text-sm text-slate-500 dark:text-slate-400 mb-4">
+        Selecciona otro bloque o vuelve a ver todas las preguntas del test.
+      </p>
+      <button id="showAllFallbackBtn" type="button" class="px-4 py-2 rounded-xl text-xs font-semibold bg-violet-600 text-white hover:bg-violet-700 transition">
+        Mostrar todas las preguntas
+      </button>
+    </div>
+
+    <!-- Summary Footer Card -->
+    <section class="mt-8 bg-gradient-to-br from-violet-700 to-indigo-800 text-white rounded-2xl p-5 sm:p-6 shadow-md">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <h2 class="text-lg font-extrabold tracking-tight">Simulacro Ampliado · UT2 Sistemas Informáticos</h2>
+          <p class="text-violet-100 text-xs sm:text-sm mt-1" id="summaryText">
+            Cada pregunta incluye su explicación fundamentada en los apuntes al ser respondida.
+          </p>
+        </div>
+        <div class="flex items-center gap-3 shrink-0">
+          <div class="bg-white/15 backdrop-blur-sm rounded-xl px-4 py-2 text-center">
+            <div class="text-[11px] uppercase tracking-wider text-violet-100 font-semibold">Nota actual</div>
+            <div class="font-mono text-2xl font-extrabold" id="summaryGrade">0.00</div>
+          </div>
+          <button id="reviewWrongQuickBtn" type="button"
+            class="px-4 py-3 rounded-xl text-xs font-bold bg-white text-violet-800 hover:bg-violet-50 transition shadow-sm">
+            Repasar falladas
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    /**
+     * 110 COMPLETELY NEW EXAM-LEVEL QUESTIONS FOR UT2 · SISTEMAS INFORMÁTICOS (1º DAM)
+     * Covering every fine detail across the 3 attached PDFs without repeating the 106 questions from Test 1.
+     */
+    const QUESTIONS_DATA = [
+      // =========================================================================
+      // BLOQUE 1: ARQUITECTURA Y COMPONENTES (45 PREGUNTAS NUEVAS: 1 - 45)
+      // =========================================================================
+      {
+        id: 1,
+        section: "sec1",
+        sectionName: "Bloque 1 · Arquitectura y Hardware",
+        subsection: "ALU y circuitos operacionales",
+        question: "Según los apuntes, ¿de qué cuatro circuitos básicos se componen generalmente los circuitos operacionales de la ALU?",
+        options: {
+          a: "Multiplexor, demultiplexor, codificador y decodificador",
+          b: "Circuito semisumador, circuito sumador, circuito semirestador y circuito restador",
+          c: "Biestable RS, biestable JK, contador síncrono y registro de desplazamiento",
+          d: "Puerta NAND, puerta NOR, inversor Schmitt y comparador analógico"
+        },
+        answer: "b",
+        explanation: "En el tema de la CPU se detalla que los circuitos operacionales de la ALU se componen generalmente de: circuito semisumador, circuito sumador, circuito semirestador y circuito restador."
+      },
+      {
+        id: 2,
+        section: "sec1",
+        sectionName: "Bloque 1 · Arquitectura y Hardware",
+        subsection: "ALU y circuitos operacionales",
+        question: "En el diagrama interno de la ALU de los apuntes, ¿cómo se denominan los dos registros de entrada que reciben los operandos desde el bus del sistema hacia el circuito operacional?",
+        options: {
+          a: "Registro X y Registro Y",
+          b: "Registro de índice y Puntero de pila",
+          c: "Registro A y Registro B",
+          d: "RDM y RIM"
+        },
+        answer: "c",
+        explanation: "En el esquema de la Unidad aritmético-lógica (ALU), los operandos entran desde el Bus del sistema al Registro A y al Registro B, que alimentan al Circuito operacional."
+      },
+      {
+        id: 3,
+        section: "sec1",
+        sectionName: "Bloque 1 · Arquitectura y Hardware",
+        subsection: "ALU y circuitos operacionales",
+        question: "¿Qué señal externa recibe directamente el circuito operacional de la ALU para saber qué cálculo debe ejecutar sobre los registros A y B?",
+        options: {
+          a: "Las microórdenes procedentes de la Unidad de Control",
+          b: "La dirección física de la memoria ROM",
+          c: "El voltaje directo de la pila de la BIOS",
+          d: "La señal de interrupción del periférico USB"
+        },
+        answer: "a",
+        explanation: "En el diagrama de la ALU, el Circuito operacional recibe las 'Microórdenes' (generadas por el secuenciador de la UC) junto con los datos de los registros A y B."
+      },
+      {
+        id: 4,
+        section: "sec1",
+        sectionName: "Bloque 1 · Arquitectura y Hardware",
+        subsection: "ALU y circuitos operacionales",
+        question: "Además del código de la operación y los operandos, ¿de qué depende el repertorio de operaciones que puede realizar una ALU?",
+        options: {
+          a: "De la capacidad del disco duro secundario",
+          b: "Están definidas de antemano y dependen del diseño de la CPU",
+          c: "Del sistema operativo instalado en la partición primaria",
+          d: "De la velocidad en RPM del ventilador del disipador"
+        },
+        answer: "b",
+        explanation: "Los apuntes especifican que las operaciones que puede realizar la ALU están definidas de antemano (depende de la CPU) y contienen el código de la operación y los operandos."
+      },
+      {
+        id: 5,
+        section: "sec1",
+        sectionName: "Bloque 1 · Arquitectura y Hardware",
+        subsection: "Comunicación Periférico-CPU/RAM",
+        question: "En la evolución histórica de la comunicación periférico-CPU y periférico-RAM, ¿qué ocurrió en la Etapa 1?",
+        options: {
+          a: "Se incorporó por primera vez el controlador DMA",
+          b: "Los periféricos se conectaban directamente al bus del sistema y la RAM dependía de la CPU",
+          c: "Se creó un bus dedicado exclusivamente para adaptar velocidades",
+          d: "La RAM se conectó de forma totalmente independiente a la CPU"
+        },
+        answer: "b",
+        explanation: "Etapa 1: los periféricos se conectaban directamente al bus del sistema y la memoria RAM dependía directamente de la CPU."
+      },
+      {
+        id: 6,
+        section: "sec1",
+        sectionName: "Bloque 1 · Arquitectura y Hardware",
+        subsection: "Comunicación Periférico-CPU/RAM",
+        question: "¿Cuál fue el avance principal de la Etapa 2 en la evolución de la comunicación entre periféricos, CPU y RAM?",
+        options: {
+          a: "La RAM se conecta al bus de forma independiente de la CPU",
+          b: "Aparecen los puertos USB 3.0 y SATA 6Gb/s",
+          c: "Se eliminan todos los buses del sistema",
+          d: "Los periféricos dejan de necesitar memoria RAM para funcionar"
+        },
+        answer: "a",
+        explanation: "En la Etapa 2, la memoria RAM pasa a conectarse al bus de forma independiente de la CPU."
+      },
+      {
+        id: 7,
+        section: "sec1",
+        sectionName: "Bloque 1 · Arquitectura y Hardware",
+        subsection: "Comunicación Periférico-CPU/RAM",
+        question: "¿En qué etapa histórica de la comunicación periférico-CPU se incorpora un controlador de E/S de modo que los periféricos ya no se conectan directamente al bus del sistema?",
+        options: {
+          a: "Etapa 1",
+          b: "Etapa 2",
+          c: "Etapa 3",
+          d: "Etapa 5"
+        },
+        answer: "c",
+        explanation: "Etapa 3: se incorpora un controlador de E/S y los periféricos dejan de conectarse directamente al bus del sistema."
+      },
+      {
+        id: 8,
+        section: "sec1",
+        sectionName: "Bloque 1 · Arquitectura y Hardware",
+        subsection: "Comunicación Periférico-CPU/RAM",
+        question: "¿Qué función cumple el elemento añadido en la Etapa 4 de la evolución de la comunicación con periféricos?",
+        options: {
+          a: "Sustituir la memoria caché L1 por memoria virtual",
+          b: "Agregar un bus que adapta las diferencias de velocidad entre los periféricos y el sistema",
+          c: "Eliminar la necesidad de controladores de E/S",
+          d: "Conectar la GPU directamente a la pila de la placa base"
+        },
+        answer: "b",
+        explanation: "En la Etapa 4 se agrega un bus de E/S que adapta las diferencias de velocidad entre los lentos periféricos y el rápido bus del sistema."
+      },
+      {
+        id: 9,
+        section: "sec1",
+        sectionName: "Bloque 1 · Arquitectura y Hardware",
+        subsection: "Comunicación Periférico-CPU/RAM",
+        question: "En el esquema de interconexión actual de los apuntes, ¿a través de qué elementos se conectan los controladores de E/S (canal 0, canal 1) con el módulo DMA?",
+        options: {
+          a: "A través del Bus de E/S",
+          b: "Directamente a los registros de la ALU",
+          c: "Mediante la memoria ROM de la BIOS",
+          d: "A través del zócalo ZIF"
+        },
+        answer: "a",
+        explanation: "En el esquema actual: Periféricos -> Controlador E/S (canal 0 / canal 1) -> Bus de E/S -> DMA -> Bus del sistema (donde están CPU+Caché y RAM)."
+      },
+      {
+        id: 10,
+        section: "sec1",
+        sectionName: "Bloque 1 · Arquitectura y Hardware",
+        subsection: "Comunicación Periférico-CPU/RAM",
+        question: "¿Por qué los periféricos precisan de la memoria RAM para funcionar según los apuntes?",
+        options: {
+          a: "Porque ningún periférico tiene cables de alimentación propios",
+          b: "Por el principio de la arquitectura Von Neumann (los datos pasan por memoria principal)",
+          c: "Porque la RAM es memoria no volátil de almacenamiento masivo",
+          d: "Porque el chipset Southbridge carece de circuitos lógicos"
+        },
+        answer: "b",
+        explanation: "Los apuntes destacan literalmente: 'Los periféricos precisan de la memoria RAM para funcionar (arquitectura Von Neumann)'."
+      },
+      {
+        id: 11,
+        section: "sec1",
+        sectionName: "Bloque 1 · Arquitectura y Hardware",
+        subsection: "Jerarquía y tipos de memoria",
+        question: "¿Qué establece la 'propiedad de inclusión' en la jerarquía de memorias?",
+        options: {
+          a: "Que todas las memorias deben fabricarse con condensadores",
+          b: "Que si un dato se encuentra en un nivel superior, también está almacenado en los niveles inferiores",
+          c: "Que la memoria caché incluye siempre todo el contenido del disco duro",
+          d: "Que la memoria RAM incluye la BIOS y el sistema operativo en ROM"
+        },
+        answer: "b",
+        explanation: "La propiedad de inclusión indica que si un dato se encuentra en un nivel de la jerarquía (por ejemplo, en caché L1), también está presente en los niveles inferiores (L2, L3, RAM, disco)."
+      },
+      {
+        id: 12,
+        section: "sec1",
+        sectionName: "Bloque 1 · Arquitectura y Hardware",
+        subsection: "Jerarquía y tipos de memoria",
+        question: "¿En qué tecnología de semiconductores se basa la fabricación de las memorias ROM tradicionales?",
+        options: {
+          a: "Tecnología MOS (transistores MOS / MOSFET)",
+          b: "Condensadores electrolíticos de alta capacidad",
+          c: "Cintas magnéticas de óxido de hierro",
+          d: "Válvulas de vacío miniaturizadas"
+        },
+        answer: "a",
+        explanation: "Según los apuntes, la memoria ROM (Read-Only Memory) se programa en el proceso de fabricación, aloja el firmware y se basa en la tecnología MOS (transistores MOS / MOSFET)."
+      },
+      {
+        id: 13,
+        section: "sec1",
+        sectionName: "Bloque 1 · Arquitectura y Hardware",
+        subsection: "Jerarquía y tipos de memoria",
+        question: "Observando el esquema interno de una celda de memoria DRAM en los apuntes, ¿qué dos componentes básicos forman cada bit de almacenamiento?",
+        options: {
+          a: "Dos puertas NAND cruzadas y un relé",
+          b: "Un transistor FET y un condensador (C) conectados a Word line y Bit line",
+          c: "Un biestable con entradas Set (S) y Reset (R)",
+          d: "Un núcleo de ferrita y una resistencia variable"
+        },
+        answer: "b",
+        explanation: "En el diagrama de la celda DRAM aparecen exactamente un transistor FET (3) controlado por la Word line (2) y un condensador C (4) conectado a masa (GND) y a la Bit line (1)."
+      },
+      {
+        id: 14,
+        section: "sec1",
+        sectionName: "Bloque 1 · Arquitectura y Hardware",
+        subsection: "Jerarquía y tipos de memoria",
+        question: "En el diagrama de la celda de memoria SRAM de los apuntes, ¿qué señales de escritura y lectura se muestran en el biestable?",
+        options: {
+          a: "One write (S), Zero write (R), Read, Q y Q negada",
+          b: "Word line, Bit line y condensador C",
+          c: "Northbridge, Southbridge y bus PCIe",
+          d: "CP, RI, RDM y RIM"
+        },
+        answer: "a",
+        explanation: "El esquema de la celda SRAM muestra un biestable formado por transistores con las líneas 'One write (S)', 'Zero write (R)', 'Read' y las salidas complementarias Q y Q̅."
+      },
+      {
+        id: 15,
+        section: "sec1",
+        sectionName: "Bloque 1 · Arquitectura y Hardware",
+        subsection: "Jerarquía y tipos de memoria",
+        question: "¿Qué consecuencia crítica ocurre en el ordenador si se llenan por completo tanto la memoria RAM física como la memoria virtual (SWAP)?",
+        options: {
+          a: "El procesador duplica automáticamente su frecuencia en GHz",
+          b: "El sistema podría colapsar",
+          c: "Los datos pasan a almacenarse en la memoria ROM de la BIOS",
+          d: "La tarjeta gráfica asume la ejecución del kernel"
+        },
+        answer: "b",
+        explanation: "Los apuntes advierten expresamente: 'Si la RAM y la memoria virtual se llena, se podría colapsar el sistema'."
+      },
+      {
+        id: 16,
+        section: "sec1",
+        sectionName: "Bloque 1 · Arquitectura y Hardware",
+        subsection: "Jerarquía y tipos de memoria",
+        question: "Para evitar problemas de compatibilidad y rendimiento en los bancos de memoria RAM de la placa base, ¿qué tres características deben coincidir en los módulos instalados según los apuntes?",
+        options: {
+          a: "Mismos módulos, del mismo fabricante y con latencias iguales",
+          b: "Distinto fabricante, distinta capacidad y distinta frecuencia",
+          c: "Color del disipador, tipo de zócalo LGA y número de serie consecutivo",
+          d: "Voltaje alterno, tecnología MOS y conexión SATA"
+        },
+        answer: "a",
+        explanation: "Los consejos de los apuntes sobre bancos de memoria indican: el sistema funciona a la velocidad de la memoria más lenta, por lo que 'se deben usar mismos módulos, del mismo fabricante y latencias iguales'."
+      },
+      {
+        id: 17,
+        section: "sec1",
+        sectionName: "Bloque 1 · Arquitectura y Hardware",
+        subsection: "Placa base y componentes",
+        question: "¿Qué significan las siglas PCB con las que se define físicamente a una placa base?",
+        options: {
+          a: "Processor Control Bus",
+          b: "Printed Circuit Board (placa de circuito impreso)",
+          c: "Primary Cache Block",
+          d: "Peripheral Connection Base"
+        },
+        answer: "b",
+        explanation: "La placa base es una placa PCB (Printed Circuit Board) que contiene elementos electrónicos e interconecta todos los componentes del PC."
+      },
+      {
+        id: 18,
+        section: "sec1",
+        sectionName: "Bloque 1 · Arquitectura y Hardware",
+        subsection: "Placa base y componentes",
+        question: "Respecto a la evolución histórica de los zócalos de CPU en la placa base, ¿a partir de qué procesadores se empezó a permitir cambiar el microprocesador en lugar de ir soldado?",
+        options: {
+          a: "Desde el Intel 4004 en 1971",
+          b: "Desde los Intel 386 (algunos) y los Intel 486",
+          c: "Únicamente a partir de los Intel Core i7 de décima generación",
+          d: "Desde el ENIAC de 1946"
+        },
+        answer: "b",
+        explanation: "Los apuntes señalan que los primeros micros estaban soldados a la placa base, y fue 'desde los Intel 386 (algunos) y los 486' cuando se permitió cambiar el micro (aunque algunos dispositivos actuales aún lo llevan soldado)."
+      },
+      {
+        id: 19,
+        section: "sec1",
+        sectionName: "Bloque 1 · Arquitectura y Hardware",
+        subsection: "Placa base y componentes",
+        question: "¿Cuál es la relación de dependencia entre placa base, zócalo y microprocesador?",
+        options: {
+          a: "El microprocesador determina el chipset y la BIOS determina el zócalo",
+          b: "La placa base determina el zócalo y el zócalo determina el micro que soporta",
+          c: "La memoria RAM determina el tipo de zócalo ZIF o LGA",
+          d: "La fuente de alimentación determina el zócalo compatible"
+        },
+        answer: "b",
+        explanation: "Literalmente en los apuntes: 'La placa base determina el zócalo y el zócalo, el micro que soporta'."
+      },
+      {
+        id: 20,
+        section: "sec1",
+        sectionName: "Bloque 1 · Arquitectura y Hardware",
+        subsection: "Placa base y componentes",
+        question: "Además del disipador con pasta térmica, ¿qué dos tipos de sistemas de refrigeración se mencionan en los apuntes para enfriar el microprocesador?",
+        options: {
+          a: "Refrigeración magnética y refrigeración por aceite mineral",
+          b: "Refrigeración activa (ventilador) y refrigeración líquida",
+          c: "Refrigeración por efecto Peltier y nitrógeno sólido",
+          d: "Refrigeración óptica y disipación por infrarrojos"
+        },
+        answer: "b",
+        explanation: "Sobre el zócalo se coloca el disipador con pasta térmica, y generalmente se instala un sistema de refrigeración activa (ventilador) o también puede usarse refrigeración líquida."
+      },
+      {
+        id: 21,
+        section: "sec1",
+        sectionName: "Bloque 1 · Arquitectura y Hardware",
+        subsection: "Placa base y componentes",
+        question: "En el esquema numerado de la placa base Asus P6X58D-E de los apuntes (números del 1 al 8), ¿a qué componentes corresponden los números 4, 5 y 6 respectivamente?",
+        options: {
+          a: "4: Zócalo del procesador · 5: Conectores externos · 6: Bancos de memoria",
+          b: "4: Chipset y disipadores · 5: Ranuras de expansión · 6: BIOS y pila",
+          c: "4: Conectores de alimentación · 5: Conectores internos · 6: Zócalo",
+          d: "4: Bancos de memoria · 5: BIOS y pila · 6: Chipset y disipadores"
+        },
+        answer: "b",
+        explanation: "La leyenda oficial de la placa Asus P6X58D-E es: 1. Conectores de alimentación, 2. Zócalo del procesador, 3. Bancos de memoria, 4. Chipset y disipadores, 5. Ranuras de expansión, 6. BIOS y pila, 7. Conectores internos, 8. Conectores externos."
+      },
+      {
+        id: 22,
+        section: "sec1",
+        sectionName: "Bloque 1 · Arquitectura y Hardware",
+        subsection: "Placa base y componentes",
+        question: "En esa misma leyenda de la placa base Asus P6X58D-E, ¿qué identifican los números 1, 7 y 8?",
+        options: {
+          a: "1: Conectores de alimentación · 7: Conectores internos · 8: Conectores externos",
+          b: "1: BIOS y pila · 7: Ranuras de expansión · 8: Chipset",
+          c: "1: Zócalo · 7: Bancos de memoria · 8: Conectores de alimentación",
+          d: "1: Conectores externos · 7: Conectores de alimentación · 8: Conectores internos"
+        },
+        answer: "a",
+        explanation: "1 corresponde a los conectores de alimentación (ATX 24 pines y EPS 8 pines), 7 a los conectores internos (SATA, etc.) y 8 a los conectores externos (panel trasero USB, audio, red)."
+      },
+      {
+        id: 23,
+        section: "sec1",
+        sectionName: "Bloque 1 · Arquitectura y Hardware",
+        subsection: "Placa base y componentes",
+        question: "¿Qué dos operaciones puede realizar el usuario o técnico sobre el firmware de la BIOS según los apuntes?",
+        options: {
+          a: "Compilarla en lenguaje Cobol y formatearla en FAT32",
+          b: "Restablecerla (resetearla) y actualizarla",
+          c: "Convertirla en memoria RAM volátil y aumentar su tamaño a 16 GB",
+          d: "Desoldarla para instalarla en el zócalo del procesador"
+        },
+        answer: "b",
+        explanation: "Los apuntes sobre la BIOS indican que está contenida en una memoria ROM alimentada por una pila y que 'la BIOS se puede restablecer y actualizar'."
+      },
+      {
+        id: 24,
+        section: "sec1",
+        sectionName: "Bloque 1 · Arquitectura y Hardware",
+        subsection: "Tarjeta gráfica",
+        question: "Además de ir en una tarjeta gráfica dedicada, ¿en qué otras dos ubicaciones puede encontrarse integrada la GPU según los apuntes?",
+        options: {
+          a: "Dentro de la fuente de alimentación o en el disco duro SSD",
+          b: "En la placa base (como un chip adicional) o dentro del microprocesador (ej. Intel HD Graphics)",
+          c: "En los módulos de memoria RAM DDR o en la pila de la BIOS",
+          d: "En el lector de Blu-Ray o en el controlador DMA"
+        },
+        answer: "b",
+        explanation: "Los apuntes señalan que la GPU también puede ubicarse en la placa base (como un chip adicional) o dentro del microprocesador (como Intel HD Graphics)."
+      },
+      {
+        id: 25,
+        section: "sec1",
+        sectionName: "Bloque 1 · Arquitectura y Hardware",
+        subsection: "Tarjeta gráfica",
+        question: "¿Por qué una tarjeta gráfica dedicada no consume ciclos de cálculo de la CPU ni espacio de la memoria RAM principal para sus operaciones gráficas?",
+        options: {
+          a: "Porque utiliza exclusivamente la memoria virtual SWAP del disco duro",
+          b: "Porque incluye su propia GPU y su propia memoria de vídeo (adicional y separada de la RAM)",
+          c: "Porque se conecta directamente al registro acumulador de la ALU",
+          d: "Porque solo procesa texto plano en modo MS-DOS"
+        },
+        answer: "b",
+        explanation: "La tarjeta gráfica dedicada realiza millones de cálculos gráficos por segundo al margen de la CPU y la RAM porque incorpora su propia GPU y memoria de vídeo separada."
+      },
+      {
+        id: 26,
+        section: "sec1",
+        sectionName: "Bloque 1 · Arquitectura y Hardware",
+        subsection: "Ejecución y direccionamiento",
+        question: "¿Qué tipo de direccionamiento emplea la instrucción ensamblador 'ADD 13 7' según el ejemplo de los apuntes?",
+        options: {
+          a: "Direccionamiento directo absoluto",
+          b: "Direccionamiento indirecto mediante punteros",
+          c: "Direccionamiento inmediato (los operandos 13 y 7 van incluidos en la propia instrucción)",
+          d: "Direccionamiento implícito sin operandos"
+        },
+        answer: "c",
+        explanation: "En los apuntes aparece el ejemplo literal: 'Inmediato: no se tiene que buscar el operando (se incluye en la instrucción) -> ADD 13 7'."
+      },
+      {
+        id: 27,
+        section: "sec1",
+        sectionName: "Bloque 1 · Arquitectura y Hardware",
+        subsection: "Ejecución y direccionamiento",
+        question: "¿En qué dos grandes fases generales resume el apartado de Memoria Principal la ejecución de una instrucción cargada en RAM?",
+        options: {
+          a: "Fase de compilación y fase de enlazado",
+          b: "Fase de búsqueda (localizar y llevar a CPU) y fase de ejecución (realizar la acción)",
+          c: "Fase de interrupción y fase de acceso directo DMA",
+          d: "Fase de paginación y fase de intercambio SWAP"
+        },
+        answer: "b",
+        explanation: "En el apartado 2.6.A (Ejecución de una instrucción) se resume en dos pasos: Fase de búsqueda (localizar la instrucción en memoria principal y llevarla a la CPU) y Fase de ejecución (realización de las acciones asociadas)."
+      },
+      {
+        id: 28,
+        section: "sec1",
+        sectionName: "Bloque 1 · Arquitectura y Hardware",
+        subsection: "Ejecución y direccionamiento",
+        question: "Dentro del juego de instrucciones de una CPU, ¿en qué categoría se engloban las operaciones de desplazamiento de bits?",
+        options: {
+          a: "En las instrucciones de transferencia de control (saltos)",
+          b: "En las instrucciones aritmético-lógicas",
+          c: "En las instrucciones misceláneas",
+          d: "En las instrucciones de entrada/salida DMA"
+        },
+        answer: "b",
+        explanation: "Los apuntes catalogan las instrucciones en: Transferencia de la información, Aritmético-lógicas o desplazamiento de bits, Transferencia de control (saltos condicionales, bifurcaciones...) y Miscelánea."
+      },
+      {
+        id: 29,
+        section: "sec1",
+        sectionName: "Bloque 1 · Arquitectura y Hardware",
+        subsection: "RAID y almacenamiento",
+        question: "Según los apuntes, ¿cuál es exactamente la ventaja y el inconveniente del nivel RAID 6?",
+        options: {
+          a: "Ventaja: x2 en velocidad de escritura · Inconveniente: no tiene redundancia",
+          b: "Ventaja: x2 en velocidad de lectura y doble paridad · Inconveniente: no se tiene incremento en la velocidad de escritura",
+          c: "Ventaja: aprovecha el 100% de la capacidad de los discos · Inconveniente: solo soporta 1 fallo",
+          d: "Ventaja: solo necesita 2 discos · Inconveniente: requiere un disco hot spare obligatorio"
+        },
+        answer: "b",
+        explanation: "En la diapositiva de RAID 6 figura literalmente: 'Ventaja: x2 en velocidad de lectura, doble paridad. Inconveniente: no se tiene incremento en la velocidad de escritura'."
+      },
+      {
+        id: 30,
+        section: "sec1",
+        sectionName: "Bloque 1 · Arquitectura y Hardware",
+        subsection: "RAID y almacenamiento",
+        question: "¿Qué ventaja en velocidad proporciona un RAID 0 configurado con 2 discos de 1 TB según los apuntes?",
+        options: {
+          a: "x2 en velocidad de lectura/escritura y mayor capacidad (2 TB), aunque 0 fallos permitidos",
+          b: "x2 solo en lectura, manteniendo la capacidad en 1 TB",
+          c: "No incrementa la velocidad, solo aporta tolerancia a 1 fallo",
+          d: "x4 en velocidad de escritura con doble paridad"
+        },
+        answer: "a",
+        explanation: "RAID 0 reparte los datos entre todos los discos: aporta x2 en velocidad de lectura/escritura y suma capacidades (2×1 TB = 2 TB), pero con 0 fallos permitidos."
+      },
+      {
+        id: 31,
+        section: "sec1",
+        sectionName: "Bloque 1 · Arquitectura y Hardware",
+        subsection: "RAID y almacenamiento",
+        question: "En un RAID 1 con 2 discos de 1 TB, ¿qué ocurre con la velocidad de lectura y cuál es su principal inconveniente?",
+        options: {
+          a: "Reduce la lectura a la mitad y no tolera ningún fallo",
+          b: "Aporta x2 en velocidad de lectura y redundancia, pero tiene pérdida de espacio de almacenamiento (volumen resultante: 1 TB)",
+          c: "Duplica la capacidad a 2 TB pero pierde los datos si falla un disco",
+          d: "Usa paridad distribuida entre ambos discos"
+        },
+        answer: "b",
+        explanation: "En RAID 1 (espejo): 'Ventaja: x2 en velocidad de lectura y redundancia de la información. Inconveniente: pérdida de espacio de almacenamiento (2×1 TB -> 1 TB, 1 fallo permitido)'."
+      },
+      {
+        id: 32,
+        section: "sec1",
+        sectionName: "Bloque 1 · Arquitectura y Hardware",
+        subsection: "RAID y almacenamiento",
+        question: "Si montamos un RAID 5 utilizando 4 discos duros de 2 TB cada uno, ¿cuál será el volumen útil resultante y cuántos fallos simultáneos de disco soporta?",
+        options: {
+          a: "8 TB y soporta 0 fallos",
+          b: "6 TB y soporta 1 fallo",
+          c: "4 TB y soporta 2 fallos",
+          d: "2 TB y soporta 3 fallos"
+        },
+        answer: "b",
+        explanation: "En RAID 5 se pierde la capacidad equivalente a 1 disco para la paridad distribuida (N - 1 discos útiles): (4 - 1) × 2 TB = 6 TB útiles, y resiste el fallo de 1 disco."
+      },
+      {
+        id: 33,
+        section: "sec1",
+        sectionName: "Bloque 1 · Arquitectura y Hardware",
+        subsection: "RAID y almacenamiento",
+        question: "Calcula el volumen resultante y los fallos permitidos de un sistema RAID 6 formado por 5 discos de 2 TB cada uno:",
+        options: {
+          a: "8 TB y 1 fallo permitido",
+          b: "6 TB y 2 fallos permitidos",
+          c: "10 TB y 2 fallos permitidos",
+          d: "4 TB y 3 fallos permitidos"
+        },
+        answer: "b",
+        explanation: "En RAID 6 (doble paridad) se dedica el equivalente a 2 discos para paridad (N - 2 discos útiles): (5 - 2) × 2 TB = 6 TB de volumen resultante, tolerando hasta 2 fallos de disco."
+      },
+      {
+        id: 34,
+        section: "sec1",
+        sectionName: "Bloque 1 · Arquitectura y Hardware",
+        subsection: "RAID y almacenamiento",
+        question: "En la diapositiva de RAID 10 (RAID 1 + 0) con 4 discos de 1 TB, ¿cuál es el volumen resultante, cuántos fallos permite en el ejemplo y cuál es el inconveniente señalado en los apuntes?",
+        options: {
+          a: "Volumen 3 TB, 1 fallo permitido, sin lectura concurrente",
+          b: "Volumen 2 TB, 2 fallos permitidos (uno por espejo), inconveniente: no incrementa velocidad de escritura y se desaprovechan 2 discos",
+          c: "Volumen 4 TB, 0 fallos permitidos, requiere 6 discos mínimo",
+          d: "Volumen 1 TB, 3 fallos permitidos, solo funciona en Linux"
+        },
+        answer: "b",
+        explanation: "La diapositiva de RAID 10 indica: Discos 4×1 TB -> Volumen resultante 2 TB, Fallos permitidos: 2 (uno de cada pareja RAID 1), e inconveniente: no incrementa velocidad de escritura y se desaprovechan 2 discos."
+      },
+      {
+        id: 35,
+        section: "sec1",
+        sectionName: "Bloque 1 · Arquitectura y Hardware",
+        subsection: "RAID y almacenamiento",
+        question: "Si configuramos un RAID 10 con 6 discos duros de 1 TB cada uno, ¿qué capacidad útil total obtendremos?",
+        options: {
+          a: "6 TB",
+          b: "5 TB",
+          c: "3 TB",
+          d: "2 TB"
+        },
+        answer: "c",
+        explanation: "RAID 10 combina parejas en espejo (RAID 1, mitad de capacidad) unidas en striping (RAID 0). Con 6 discos de 1 TB se pierde la mitad de capacidad: 6 / 2 = 3 TB útiles."
+      },
+      {
+        id: 36,
+        section: "sec1",
+        sectionName: "Bloque 1 · Arquitectura y Hardware",
+        subsection: "RAID y almacenamiento",
+        question: "¿Cómo se distribuye la información de redundancia en un sistema RAID 5?",
+        options: {
+          a: "Se dedica un único disco exclusivo para paridad y los demás solo para datos",
+          b: "Se divide la información en bloques y la paridad se distribuye entre todos los discos",
+          c: "Se clona exactamente el contenido del disco 1 en todos los demás discos",
+          d: "No existe información de redundancia ni paridad en RAID 5"
+        },
+        answer: "b",
+        explanation: "En RAID 5 (como muestra el esquema A0/A1/A-paridad, B0/B-paridad/B1, C-paridad/C0/C1), la información se divide en bloques y la paridad se distribuye rotativamente entre todos los discos."
+      },
+      {
+        id: 37,
+        section: "sec1",
+        sectionName: "Bloque 1 · Arquitectura y Hardware",
+        subsection: "Periféricos y clasificación",
+        question: "Según la tabla de clasificación de periféricos del PDF 2, ¿en qué categoría se incluyen el joystick, el escáner de código de barras y la cámara web?",
+        options: {
+          a: "Periféricos de salida",
+          b: "Periféricos de entrada",
+          c: "Periféricos de comunicación",
+          d: "Periféricos de almacenamiento"
+        },
+        answer: "b",
+        explanation: "La tabla de periféricos de entrada incluye: teclado, ratón, cámara web, escáner, micrófono, escáner de código de barras, joystick y pantalla táctil."
+      },
+      {
+        id: 38,
+        section: "sec1",
+        sectionName: "Bloque 1 · Arquitectura y Hardware",
+        subsection: "Periféricos y clasificación",
+        question: "En la tabla de periféricos del PDF 2, ¿dónde aparecen clasificados los auriculares y el fax?",
+        options: {
+          a: "Periféricos de entrada",
+          b: "Periféricos de salida",
+          c: "Periféricos de almacenamiento",
+          d: "Periféricos internos de la ALU"
+        },
+        answer: "b",
+        explanation: "Los ejemplos textuales de periféricos de salida en la tabla del PDF 2 son: monitor, impresora, altavoces, auriculares y fax."
+      },
+      {
+        id: 39,
+        section: "sec1",
+        sectionName: "Bloque 1 · Arquitectura y Hardware",
+        subsection: "Periféricos y clasificación",
+        question: "Según la tabla del PDF 2, un HUB, los controladores de puertos (serie, paralelo, infrarrojo) y una tarjeta wireless pertenecen a los periféricos de:",
+        options: {
+          a: "Almacenamiento",
+          b: "Entrada",
+          c: "Comunicación",
+          d: "Salida"
+        },
+        answer: "c",
+        explanation: "Los periféricos de comunicación facilitan la interacción entre ordenadores o periféricos externos: fax-módem, tarjeta de red, tarjeta wireless, tarjeta bluetooth, controladores de puertos (serie, paralelo, infrarrojo...) y HUB."
+      },
+      {
+        id: 40,
+        section: "sec1",
+        sectionName: "Bloque 1 · Arquitectura y Hardware",
+        subsection: "Periféricos y clasificación",
+        question: "¿Cuál de los siguientes dispositivos aparece citado en la tabla del PDF 2 dentro de los 'Periféricos de almacenamiento'?",
+        options: {
+          a: "Lectora/grabadora de cintas magnéticas, HD-DVD y lector/grabador de disquetes",
+          b: "Escáner de código de barras y joystick",
+          c: "Tarjeta wireless y HUB",
+          d: "Altavoces y auriculares"
+        },
+        answer: "a",
+        explanation: "En periféricos de almacenamiento se citan: disco duro, grabadora/lectora de CD/DVD, Blu-Ray, HD-DVD, memoria flash, lectora/grabadora de cintas magnéticas, lector/grabador de disquetes y discos portátiles."
+      },
+      {
+        id: 41,
+        section: "sec1",
+        sectionName: "Bloque 1 · Arquitectura y Hardware",
+        subsection: "CPU y Caché",
+        question: "¿Qué utilidad gratuita se menciona en el índice del PDF 2 para consultar las características técnicas detalladas de la CPU, caché, placa base y memoria?",
+        options: {
+          a: "WinRAR",
+          b: "CPU-Z",
+          c: "ZoneAlarm",
+          d: "Solaris-MC"
+        },
+        answer: "b",
+        explanation: "En el índice de contenidos del tema 2 (CPU) del PDF 'UT2. Arquitectura y componentes de un sistema informático (2).pdf' aparece explícitamente el apartado '2.5. CPU-Z'."
+      },
+      {
+        id: 42,
+        section: "sec1",
+        sectionName: "Bloque 1 · Arquitectura y Hardware",
+        subsection: "CPU y Caché",
+        question: "¿Qué ocurre exactamente la primera vez que la CPU accede a un dato que aún no está en la memoria caché?",
+        options: {
+          a: "Se produce un error fatal y se reinicia la BIOS",
+          b: "Se accede a él en memoria principal y se hace una copia en la caché para que los accesos posteriores sean mucho más rápidos",
+          c: "Se borra el dato de la memoria RAM permanentemente",
+          d: "Se transfiere el dato al registro de índice de la FPU"
+        },
+        answer: "b",
+        explanation: "Los apuntes explican que cuando se accede a un dato por primera vez, se hace una copia en la caché; los accesos posteriores se realizan a dicha copia, reduciendo el tiempo de acceso medio."
+      },
+      {
+        id: 43,
+        section: "sec1",
+        sectionName: "Bloque 1 · Arquitectura y Hardware",
+        subsection: "CPU y Caché",
+        question: "En la jerarquía de memorias (Tabla 2.1 del PDF 2), ¿qué dispositivo ocupa el Nivel 4 y cuál es su rango de tiempo de acceso?",
+        options: {
+          a: "Registros CPU · Menor que 1 ns",
+          b: "Memoria caché · Menor que 5 ns",
+          c: "Memoria auxiliar (discos ópticos y cintas magnéticas) · De 100 ms a minutos",
+          d: "Memoria principal (RAM) · Menor o igual a 15 ns"
+        },
+        answer: "c",
+        explanation: "En la Tabla 2.1: Nivel 0 Registros (<1 ns), Nivel 1 Caché (<5 ns), Nivel 2 Principal RAM (<=15 ns), Nivel 3 Secundaria disco (<10 ms), Nivel 4 Auxiliar (1,44 MB a TB, tiempo de acceso de 100 ms a minutos)."
+      },
+      {
+        id: 44,
+        section: "sec1",
+        sectionName: "Bloque 1 · Arquitectura y Hardware",
+        subsection: "CPU y Caché",
+        question: "¿Qué rango de capacidad se indica en la Tabla 2.1 del PDF 2 para el Nivel 1 (Memoria caché)?",
+        options: {
+          a: "De 8 a 128 bits",
+          b: "De 10 KB a 512 MB",
+          c: "De 10 MB a 10 GB",
+          d: "De varios GB a TB"
+        },
+        answer: "b",
+        explanation: "Según la Tabla 2.1 (Niveles de jerarquía de las memorias), el Nivel 1 (Caché) tiene una capacidad de '10 KB a 512 MB' y un tiempo de acceso menor que 5 ns."
+      },
+      {
+        id: 45,
+        section: "sec1",
+        sectionName: "Bloque 1 · Arquitectura y Hardware",
+        subsection: "Sistema informático",
+        question: "¿Cuál es la definición exacta de 'Sistema informático' que abre el tema en los apuntes?",
+        options: {
+          a: "Un conjunto de cables eléctricos que unen el monitor con el teclado",
+          b: "Un sistema que permite almacenar y procesar información, formado por hardware, software y personas",
+          c: "Exclusivamente la placa base junto con la fuente de alimentación",
+          d: "Un programa compilado en lenguaje ensamblador"
+        },
+        answer: "b",
+        explanation: "La definición literal de los apuntes es: 'Es un sistema que permite almacenar y procesar información. Está formado por tres componentes: Hardware, Software y Personas'."
+      },
+
+      // =========================================================================
+      // BLOQUE 2: TEORÍA: HISTORIA, VON NEUMANN, SOFTWARE Y SO (45 PREGUNTAS: 46 - 90)
+      // =========================================================================
+      {
+        id: 46,
+        section: "sec2",
+        sectionName: "Bloque 2 · Historia, Von Neumann, Software y SO",
+        subsection: "Historia de los ordenadores",
+        question: "¿En qué intervalo histórico sitúan los apuntes el origen del ábaco chino y para qué servía?",
+        options: {
+          a: "3500 – 2600 a.C., para representar números en el sistema decimal y realizar operaciones elementales",
+          b: "1430 – 1550 d.C., para tejer telas mediante tarjetas perforadas",
+          c: "1642 d.C., para resolver ecuaciones diferenciales de segundo grado",
+          d: "500 a.C., para almacenar programas en cinta magnética"
+        },
+        answer: "a",
+        explanation: "En la cronología de la Prehistoria: '3500-2600 a.C. El ábaco chino, servía para representar números en el sistema decimal y realizar operaciones elementales con ellos'."
+      },
+      {
+        id: 47,
+        section: "sec2",
+        sectionName: "Bloque 2 · Historia, Von Neumann, Software y SO",
+        subsection: "Historia de los ordenadores",
+        question: "¿En qué periodo se utilizó el quipu andino y en qué consistía exactamente?",
+        options: {
+          a: "1430 – 1550; sistema nemotécnico mediante cuerdas de lana o algodón y nudos usado como contabilidad y escritura",
+          b: "1822 – 1833; máquina de engranajes de bronce impulsada por vapor",
+          c: "3500 – 2600 a.C.; tablilla de arcilla con caracteres cuneiformes",
+          d: "1671; calculadora mecánica capaz de multiplicar y dividir"
+        },
+        answer: "a",
+        explanation: "Entre 1430 y 1550, el quipu andino fue un sistema nemotécnico mediante cuerdas de lana o algodón y nudos usado como sistema de contabilidad y forma de escritura."
+      },
+      {
+        id: 48,
+        section: "sec2",
+        sectionName: "Bloque 2 · Historia, Von Neumann, Software y SO",
+        subsection: "Historia de los ordenadores",
+        question: "¿Qué diferencia funcional existía entre la máquina aritmética de Pascal (1642) y la máquina aritmética de Leibniz (1671)?",
+        options: {
+          a: "La de Pascal usaba válvulas de vacío y la de Leibniz transistores",
+          b: "La de Pascal solo hacía sumas y restas sencillas; la de Leibniz sumas, restas, multiplicaciones y divisiones",
+          c: "La de Pascal era programable con tarjetas y la de Leibniz con teclado",
+          d: "No existía ninguna diferencia; ambas solo sumaban"
+        },
+        answer: "b",
+        explanation: "La máquina de Pascal (1642) realizaba sumas y restas sencillas, mientras que la de Leibniz (1671) amplió las operaciones a sumas, restas, multiplicaciones y divisiones."
+      },
+      {
+        id: 49,
+        section: "sec2",
+        sectionName: "Bloque 2 · Historia, Von Neumann, Software y SO",
+        subsection: "Historia de los ordenadores",
+        question: "¿Para qué fue diseñada la Máquina Diferencial de Charles Babbage en 1822?",
+        options: {
+          a: "Para elaborar el censo de los Estados Unidos",
+          b: "Para resolver ecuaciones de primer grado",
+          c: "Para ejecutar programas almacenados en memoria RAM",
+          d: "Para traducir lenguaje natural mediante inteligencia artificial"
+        },
+        answer: "b",
+        explanation: "En 1822 Babbage creó la Máquina Diferencial, con la que se resolvían ecuaciones de primer grado (antes de concebir la Máquina Analítica en 1833)."
+      },
+      {
+        id: 50,
+        section: "sec2",
+        sectionName: "Bloque 2 · Historia, Von Neumann, Software y SO",
+        subsection: "Historia de los ordenadores",
+        question: "¿Cuál fue el propósito original por el que Herman Hollerith creó las tarjetas perforadas y la máquina tabuladora en 1885?",
+        options: {
+          a: "Controlar el lanzamiento de cohetes espaciales",
+          b: "Elaborar y tabular el primer censo mecanizado de los Estados Unidos",
+          c: "Sustituir las válvulas de vacío del ENIAC",
+          d: "Programar en lenguaje Fortran y Cobol"
+        },
+        answer: "b",
+        explanation: "En 1885 Herman Hollerith creó las tarjetas perforadas y la máquina tabuladora para leer y tabular los datos del censo de los Estados Unidos."
+      },
+      {
+        id: 51,
+        section: "sec2",
+        sectionName: "Bloque 2 · Historia, Von Neumann, Software y SO",
+        subsection: "Historia de los ordenadores",
+        question: "¿Cómo se llamaba originalmente la empresa fundada en 1911 a partir de los inventos de Hollerith antes de convertirse en IBM en 1924?",
+        options: {
+          a: "UNIVAC Corporation",
+          b: "CTR (Calculating-Tabulating-Recording)",
+          c: "ENIAC Systems Ltd.",
+          d: "Bell Laboratories"
+        },
+        answer: "b",
+        explanation: "En 1911 se funda la CTR (Calculating-Tabulating-Recording), que en 1924 cambia su nombre a IBM."
+      },
+      {
+        id: 52,
+        section: "sec2",
+        sectionName: "Bloque 2 · Historia, Von Neumann, Software y SO",
+        subsection: "Historia de los ordenadores",
+        question: "¿Qué dimensiones y peso tenía la computadora electromecánica MARK I construida por Howard H. Aiken en 1944?",
+        options: {
+          a: "2 metros de largo y 500 kilogramos",
+          b: "17 metros de largo y 70 toneladas de peso",
+          c: "50 metros de largo y 150 toneladas de peso",
+          d: "Cabía encima de un escritorio comercial"
+        },
+        answer: "b",
+        explanation: "El MARK I (1944) usaba tarjetas perforadas y componentes electromecánicos; medía 17 metros de largo y pesaba 70 toneladas."
+      },
+      {
+        id: 53,
+        section: "sec2",
+        sectionName: "Bloque 2 · Historia, Von Neumann, Software y SO",
+        subsection: "Historia de los ordenadores",
+        question: "¿Quiénes desarrollaron el ENIAC (1943-1946) y qué hito técnico supuso respecto al MARK I?",
+        options: {
+          a: "Eckert y Mauchly; fue el primer computador electrónico al incorporar válvulas de vacío, logrando una velocidad inmensamente superior",
+          b: "Babbage y Lovelace; incorporó los primeros circuitos integrados",
+          c: "Von Neumann y Turing; funcionaba con transistores de silicio",
+          d: "Intel y Microsoft; introdujo el microprocesador de 4 bits"
+        },
+        answer: "a",
+        explanation: "ENIAC (Electronic Numerical Integrator Calculator), de Eckert y Mauchly (1943-1946), incorporó las válvulas de vacío siendo el primer computador electrónico."
+      },
+      {
+        id: 54,
+        section: "sec2",
+        sectionName: "Bloque 2 · Historia, Von Neumann, Software y SO",
+        subsection: "Historia de los ordenadores",
+        question: "¿Qué ordenador de la 1ª generación fue en realidad una modificación del ENIAC y el primero en trabajar con programa almacenado?",
+        options: {
+          a: "IBM 1401",
+          b: "EDVAC",
+          c: "IBM 370",
+          d: "Intel 4004"
+        },
+        answer: "b",
+        explanation: "EDVAC (1945) fue una modificación del ENIAC y el primer ordenador en trabajar con el concepto de programa almacenado de John von Neumann."
+      },
+      {
+        id: 55,
+        section: "sec2",
+        sectionName: "Bloque 2 · Historia, Von Neumann, Software y SO",
+        subsection: "Historia de los ordenadores",
+        question: "¿Qué caracterizó al UNIVAC-I de Mauchly en 1951?",
+        options: {
+          a: "Fue el primer ordenador personal doméstico con ratón óptico",
+          b: "Fue el primer ordenador comercial y utilizaba cintas magnéticas en lugar de tarjetas perforadas",
+          c: "Fue el primer ordenador basado en microprocesadores",
+          d: "Fue el primer superordenador japonés de la 5ª generación"
+        },
+        answer: "b",
+        explanation: "UNIVAC-I (1951), de Mauchly, fue el primer ordenador comercial y sustituyó las tarjetas perforadas por cintas magnéticas."
+      },
+      {
+        id: 56,
+        section: "sec2",
+        sectionName: "Bloque 2 · Historia, Von Neumann, Software y SO",
+        subsection: "Historia de los ordenadores",
+        question: "¿Qué avance en almacenamiento aparece entre 1951 y 1952 junto con las evoluciones MANIAC-1 y MANIAC-2?",
+        options: {
+          a: "Las memorias USB flash de estado sólido",
+          b: "Los primeros discos duros de núcleos de ferrita",
+          c: "Los discos ópticos Blu-Ray de doble capa",
+          d: "Las tarjetas SDHC"
+        },
+        answer: "b",
+        explanation: "En el hito 1951-1952 de los apuntes aparecen MANIAC-1, MANIAC-2, UNIVAC-2 y 'los primeros discos duros de núcleos de ferrita'."
+      },
+      {
+        id: 57,
+        section: "sec2",
+        sectionName: "Bloque 2 · Historia, Von Neumann, Software y SO",
+        subsection: "Historia de los ordenadores",
+        question: "Además de Cobol y Fortran, ¿qué tercer lenguaje de alto nivel citan los apuntes dentro de la 2ª generación de ordenadores (1955-1964)?",
+        options: {
+          a: "Python",
+          b: "Algol",
+          c: "JavaScript",
+          d: "Rust"
+        },
+        answer: "b",
+        explanation: "En la 2ª generación (IBM 1401, transistores) se introducen los lenguajes de alto nivel: Cobol, Fortran y Algol."
+      },
+      {
+        id: 58,
+        section: "sec2",
+        sectionName: "Bloque 2 · Historia, Von Neumann, Software y SO",
+        subsection: "Historia de los ordenadores",
+        question: "¿Qué componentes electrónicos van encapsulados en una sola pieza dentro de los circuitos integrados de la 3ª generación (IBM 370)?",
+        options: {
+          a: "Válvulas de vacío, relés y engranajes",
+          b: "Resistencias, transistores, diodos y condensadores interconectados entre sí",
+          c: "Discos magnéticos, cabezales lectores y motores paso a paso",
+          d: "Cables de fibra óptica y tarjetas perforadas"
+        },
+        answer: "b",
+        explanation: "Los apuntes detallan que en los circuitos integrados de la 3ª generación están encapsulados en una sola pieza: resistencias, transistores, diodos y condensadores interconectados entre sí."
+      },
+      {
+        id: 59,
+        section: "sec2",
+        sectionName: "Bloque 2 · Historia, Von Neumann, Software y SO",
+        subsection: "Historia de los ordenadores",
+        question: "¿En qué año lanzó Japón el llamado Programa de la Quinta Generación de Computadoras?",
+        options: {
+          a: "1964",
+          b: "1974",
+          c: "1983",
+          d: "1995"
+        },
+        answer: "c",
+        explanation: "En 1983 Japón lanzó el Programa de la Quinta Generación de Computadoras enfocado al procesamiento en paralelo, lenguaje natural e inteligencia artificial."
+      },
+      {
+        id: 60,
+        section: "sec2",
+        sectionName: "Bloque 2 · Historia, Von Neumann, Software y SO",
+        subsection: "Arquitectura Von Neumann detallada",
+        question: "Además del CP, RI, RDM y RIM, ¿qué otros tres elementos aparecen en el diagrama interno del procesador Von Neumann (página 8 del PDF 2)?",
+        options: {
+          a: "Northbridge, Southbridge y BIOS",
+          b: "Flags, Puntero de pila y Registro de índice (junto a los Registros de datos R0..Rn)",
+          c: "Disco SSD, lector DVD y tarjeta de sonido",
+          d: "Shell, Kernel y compilador"
+        },
+        answer: "b",
+        explanation: "El esquema del procesador de la página 8 del PDF 2 muestra: Registros de datos (R0..Rn), UAL, Unidad de control (CP, RI), RDM, RIM, Flags, Puntero de pila y Registro de índice."
+      },
+      {
+        id: 61,
+        section: "sec2",
+        sectionName: "Bloque 2 · Historia, Von Neumann, Software y SO",
+        subsection: "Arquitectura Von Neumann detallada",
+        question: "¿En qué dos zonas está dividido internamente el Registro de Instrucción (RI) de la Unidad de Control?",
+        options: {
+          a: "Zona de caché L1 y zona de caché L2",
+          b: "Código de operación y dirección de memoria (donde se encuentra el operando)",
+          c: "Bit de paridad y bit de signo",
+          d: "Shell de usuario y núcleo kernel"
+        },
+        answer: "b",
+        explanation: "El RI deposita el código de la instrucción a ejecutar y está dividido en dos zonas: código de operación y dirección de memoria, donde se encuentra el operando."
+      },
+      {
+        id: 62,
+        section: "sec2",
+        sectionName: "Bloque 2 · Historia, Von Neumann, Software y SO",
+        subsection: "Arquitectura Von Neumann detallada",
+        question: "¿Cuál es la función exacta del Decodificador de instrucciones (DI) dentro de la Unidad de Control?",
+        options: {
+          a: "Generar los impulsos de tiempo en Gigaherzios",
+          b: "Extraer y analizar el código de operación de la instrucción contenida en el RI y generar las señales necesarias para ejecutarla",
+          c: "Realizar operaciones trigonométricas y logarítmicas",
+          d: "Almacenar la dirección de la siguiente instrucción a ejecutar"
+        },
+        answer: "b",
+        explanation: "El Decodificador de instrucciones (DI) extrae y analiza el código de operación de la instrucción contenida en el RI y genera las señales necesarias para ejecutar correctamente la instrucción."
+      },
+      {
+        id: 63,
+        section: "sec2",
+        sectionName: "Bloque 2 · Historia, Von Neumann, Software y SO",
+        subsection: "Arquitectura Von Neumann detallada",
+        question: "¿Qué componente de la Unidad de Control genera órdenes o microórdenes elementales que, sincronizadas con los impulsos del reloj, hacen que se ejecute paso a paso la instrucción?",
+        options: {
+          a: "El Secuenciador",
+          b: "El Acumulador",
+          c: "La FPU",
+          d: "El Registro de intercambio de memoria (RIM)"
+        },
+        answer: "a",
+        explanation: "El Secuenciador (generador de señales) genera las microórdenes elementales que, sincronizadas con el reloj, ejecutan paso a paso y ordenadamente la instrucción en curso."
+      },
+      {
+        id: 64,
+        section: "sec2",
+        sectionName: "Bloque 2 · Historia, Von Neumann, Software y SO",
+        subsection: "Arquitectura Von Neumann detallada",
+        question: "Además de sincronizar todo el sistema, ¿qué otro elemento marca específicamente el ritmo de funcionamiento del Reloj interno del procesador?",
+        options: {
+          a: "El ritmo de funcionamiento del decodificador de instrucciones y los tiempos de ejecución de cada paso",
+          b: "La velocidad de rotación de los discos ópticos Blu-Ray",
+          c: "El refresco en hercios del monitor externo",
+          d: "El tiempo de descarga de la pila de la BIOS"
+        },
+        answer: "a",
+        explanation: "Los apuntes especifican sobre el Reloj: 'Va marcando los tiempos de ejecución de los pasos a realizar para cada instrucción y marca el ritmo de funcionamiento del decodificador de instrucción. Sincroniza todo el sistema'."
+      },
+      {
+        id: 65,
+        section: "sec2",
+        sectionName: "Bloque 2 · Historia, Von Neumann, Software y SO",
+        subsection: "Arquitectura Von Neumann detallada",
+        question: "¿Qué otros nombres recibe la Unidad de Coma Flotante (FPU) en los apuntes?",
+        options: {
+          a: "Unidad de control de red y puente sur",
+          b: "Unidad de punto flotante, coprocesador matemático, unidad de procesamiento numérico o procesador de datos numéricos",
+          c: "Registro de propósito general o acumulador binario",
+          d: "Secuenciador microprogramado o reloj de sistema"
+        },
+        answer: "b",
+        explanation: "La FPU también se conoce como: unidad de punto flotante, coprocesador matemático, unidad de procesamiento numérico o procesador de datos numéricos."
+      },
+      {
+        id: 66,
+        section: "sec2",
+        sectionName: "Bloque 2 · Historia, Von Neumann, Software y SO",
+        subsection: "Arquitectura Von Neumann detallada",
+        question: "¿Cómo se definen los 'Registros visibles al usuario' frente a los registros de control y estado?",
+        options: {
+          a: "Son registros externos situados en el disco duro",
+          b: "Son aquellos que pueden ser referenciados por el lenguaje ensamblador o máquina para optimizar el uso de los recursos (dirección, datos y condición)",
+          c: "Son registros exclusivos de la memoria ROM de solo lectura",
+          d: "Son los registros CP, RI, RDM y RIM"
+        },
+        answer: "b",
+        explanation: "Los registros visibles al usuario son referenciables por el lenguaje ensamblador o máquina para optimizar recursos y se dividen en: registros de dirección, de datos y de condición."
+      },
+      {
+        id: 67,
+        section: "sec2",
+        sectionName: "Bloque 2 · Historia, Von Neumann, Software y SO",
+        subsection: "Arquitectura Von Neumann detallada",
+        question: "¿Qué regla matemática cumplen siempre los tamaños en bits de los registros internos del microprocesador?",
+        options: {
+          a: "Siempre son números impares primos",
+          b: "Siempre son múltiplos de 8 (8, 16, 32, 64... bits) y se manipulan en bloque",
+          c: "Siempre son exactamente 10 bits",
+          d: "Siempre son múltiplos de 100 bits"
+        },
+        answer: "b",
+        explanation: "Los apuntes destacan que los registros están formados por un conjunto de bits manipulados en bloque y 'el nº de bits varía dependiendo de la CPU, pero siempre son múltiplos de 8 (8, 16, 32...)'."
+      },
+      {
+        id: 68,
+        section: "sec2",
+        sectionName: "Bloque 2 · Historia, Von Neumann, Software y SO",
+        subsection: "Buses y memoria RAM",
+        question: "¿De qué naturaleza física pueden ser las líneas que forman los buses de comunicación de un ordenador según los apuntes?",
+        options: {
+          a: "Únicamente cables coaxiales de aluminio",
+          b: "Líneas eléctricas u ópticas a través de las cuales se comunican las distintas unidades",
+          c: "Exclusivamente ondas de radio Bluetooth",
+          d: "Tubos de refrigeración líquida"
+        },
+        answer: "b",
+        explanation: "El apartado 2.5 define los buses de comunicación como 'las líneas eléctricas u ópticas a través de las cuales se comunican las distintas unidades de un ordenador'."
+      },
+      {
+        id: 69,
+        section: "sec2",
+        sectionName: "Bloque 2 · Historia, Von Neumann, Software y SO",
+        subsection: "Buses y memoria RAM",
+        question: "Si un procesador dispone de un bus de direcciones de 16 bits, ¿cuántas posiciones o celdas de memoria distintas puede direccionar?",
+        options: {
+          a: "16 posiciones",
+          b: "1.024 posiciones",
+          c: "65.536 posiciones (2^16)",
+          d: "1.048.576 posiciones"
+        },
+        answer: "c",
+        explanation: "Con un bus de direcciones de N bits se pueden direccionar 2^N celdas. Si N = 10 son 2^10 = 1.024; si N = 16 son 2^16 = 65.536 posiciones."
+      },
+      {
+        id: 70,
+        section: "sec2",
+        sectionName: "Bloque 2 · Historia, Von Neumann, Software y SO",
+        subsection: "Buses y memoria RAM",
+        question: "¿Cómo funciona la transmisión en el bus de datos y qué significa su 'tamaño de bus'?",
+        options: {
+          a: "Transmite bit a bit en serie y su tamaño se mide en milisegundos",
+          b: "Transmite todos los bits a la vez en paralelo (una línea eléctrica por bit) y su tamaño es el nº de bits transferidos simultáneamente por ciclo de reloj",
+          c: "Transmite solo direcciones de memoria desde la ROM hacia el teclado",
+          d: "Solo funciona cuando el ordenador está apagado"
+        },
+        answer: "b",
+        explanation: "En el bus de datos el intercambio se realiza en paralelo (una línea por bit) y su tamaño se mide en bits (nº de bits que se transfieren en paralelo por cada ciclo de reloj)."
+      },
+      {
+        id: 71,
+        section: "sec2",
+        sectionName: "Bloque 2 · Historia, Von Neumann, Software y SO",
+        subsection: "Buses y memoria RAM",
+        question: "¿Cuánta información almacena cada casilla o celda individual de memoria RAM y cómo la diferencia la Unidad de Control del resto?",
+        options: {
+          a: "1 bit; se diferencia por su color en el módulo DIMM",
+          b: "8 bits (1 byte = 1 carácter); se identifica por un número llamado dirección de memoria",
+          c: "1.024 bytes; se identifica por el nombre del archivo",
+          d: "64 bits; se identifica por el reloj de la GPU"
+        },
+        answer: "b",
+        explanation: "Cada casilla de RAM contiene 8 bits (1 byte, equivalente a 1 carácter) y se identifica mediante un número único llamado dirección de memoria."
+      },
+      {
+        id: 72,
+        section: "sec2",
+        sectionName: "Bloque 2 · Historia, Von Neumann, Software y SO",
+        subsection: "Buses y memoria RAM",
+        question: "Expresado en potencias de 2, ¿a cuántos bytes equivalen 1 KB y 1 MB respectivamente según los apuntes?",
+        options: {
+          a: "1 KB = 2^8 bytes · 1 MB = 2^16 bytes",
+          b: "1 KB = 2^10 bytes (1.024 B) · 1 MB = 2^20 bytes (1.048.576 B)",
+          c: "1 KB = 10^3 bytes · 1 MB = 10^6 bytes",
+          d: "1 KB = 2^20 bytes · 1 MB = 2^30 bytes"
+        },
+        answer: "b",
+        explanation: "Los apuntes especifican: 1 KB = 2^10 bytes = 1.024 celdas/caracteres, y 1 MB = 2^20 bytes = 1.048.576 caracteres."
+      },
+      {
+        id: 73,
+        section: "sec2",
+        sectionName: "Bloque 2 · Historia, Von Neumann, Software y SO",
+        subsection: "El Software del ordenador",
+        question: "Según la definición completa de los apuntes, ¿qué cinco elementos forman el software de un sistema de computación?",
+        options: {
+          a: "CPU, RAM, ROM, caché y buses",
+          b: "Programas de cómputo, procedimientos, reglas, documentación y datos asociados",
+          c: "Monitor, teclado, ratón, impresora y escáner",
+          d: "Kernel, shell, BIOS, chipset y zócalo"
+        },
+        answer: "b",
+        explanation: "Definición exacta del tema 3: 'Conjunto de los programas de cómputo, procedimientos, reglas, documentación y datos asociados que forman parte de las operaciones de un sistema de computación'."
+      },
+      {
+        id: 74,
+        section: "sec2",
+        sectionName: "Bloque 2 · Historia, Von Neumann, Software y SO",
+        subsection: "El Software del ordenador",
+        question: "¿Qué dos criterios principales se utilizan en los apuntes para clasificar el software de un ordenador?",
+        options: {
+          a: "Por su tamaño en megabytes y por su color de interfaz",
+          b: "Basadas en el tipo de trabajo que realiza y basadas en el método de distribución",
+          c: "Por el fabricante de la placa base y por la velocidad del reloj",
+          d: "En volátil y no volátil"
+        },
+        answer: "b",
+        explanation: "El software se clasifica según dos criterios: 1) Tipo de trabajo que realiza (sistema, aplicación, programación) y 2) Método de distribución (shareware, freeware, uso específico, multimedia)."
+      },
+      {
+        id: 75,
+        section: "sec2",
+        sectionName: "Bloque 2 · Historia, Von Neumann, Software y SO",
+        subsection: "El Software del ordenador",
+        question: "¿Qué ventaja principal aporta un IDE (Entorno de Desarrollo Integrado) al programador según los apuntes?",
+        options: {
+          a: "Administra directamente el voltaje de los ventiladores de la placa",
+          b: "Agrupa herramientas en un entorno visual para que el programador no necesite introducir múltiples comandos para compilar, interpretar o depurar",
+          c: "Permite navegar por internet sin tarjeta de red",
+          d: "Sustituye al sistema operativo en servidores de red"
+        },
+        answer: "b",
+        explanation: "Los IDE agrupan herramientas en un entorno visual de forma que el programador no necesite introducir múltiples comandos para compilar, interpretar, depurar, etc."
+      },
+      {
+        id: 76,
+        section: "sec2",
+        sectionName: "Bloque 2 · Historia, Von Neumann, Software y SO",
+        subsection: "El Software del ordenador",
+        question: "¿Cuál de los siguientes grupos de programas aparece citado literalmente como ejemplo de software Shareware en los apuntes?",
+        options: {
+          a: "Windows Server, Solaris y Mach",
+          b: "WinZip, WinRAR, PC File, ZoneAlarm, Paint Shop Pro, PC-Tools y Virus Scan",
+          c: "Cobol, Fortran y Algol",
+          d: "MS-DOS, CP/M y UNIX"
+        },
+        answer: "b",
+        explanation: "Los ejemplos literales de Shareware en los apuntes son: Winzip, WinRAR (compresores), PC File, ZoneAlarm (herramientas), Paint Shop Pro (edición de imágenes), PC-Tools y Virus Scan (antivirus)."
+      },
+      {
+        id: 77,
+        section: "sec2",
+        sectionName: "Bloque 2 · Historia, Von Neumann, Software y SO",
+        subsection: "El Software del ordenador",
+        question: "Respecto al software Freeware, ¿qué tres condiciones o restricciones suelen establecer sus licencias de redistribución?",
+        options: {
+          a: "Pagar una cuota mensual, incluir siempre el código fuente y prohibir su copia",
+          b: "No modificar la aplicación en sí, no venderla y la obligación de dar cuenta (citar) de su autor",
+          c: "Solo puede instalarse en ordenadores de la 3ª generación",
+          d: "Caduca obligatoriamente a los 30 días de prueba"
+        },
+        answer: "b",
+        explanation: "El Freeware se distribuye sin cargo (raramente incluye código fuente) y permite redistribuirlo con restricciones: no modificar la aplicación, no venderla y dar cuenta de su autor."
+      },
+      {
+        id: 78,
+        section: "sec2",
+        sectionName: "Bloque 2 · Historia, Von Neumann, Software y SO",
+        subsection: "El Software del ordenador",
+        question: "¿En qué ámbito se utiliza sobre todo el 'Software multimedia' y qué ejemplo concreto ponen los apuntes?",
+        options: {
+          a: "En el ámbito bancario; ejemplo: gestión de transferencias internacionales",
+          b: "En el ámbito educativo; ejemplo: enciclopedia multimedia",
+          c: "En la administración de sistemas; ejemplo: controlador de dispositivos",
+          d: "En la compilación de código; ejemplo: depurador ensamblador"
+        },
+        answer: "b",
+        explanation: "El software multimedia integra textos, gráficos, sonidos y animaciones; 'sobre todo se usa en el ámbito educativo. Ejemplo: enciclopedia multimedia'."
+      },
+      {
+        id: 79,
+        section: "sec2",
+        sectionName: "Bloque 2 · Historia, Von Neumann, Software y SO",
+        subsection: "El Software del ordenador",
+        question: "Además del programa de un banco para controlar sus cuentas, ¿qué otros dos ejemplos de 'Software de uso específico' citan los apuntes?",
+        options: {
+          a: "WinRAR y Paint Shop Pro",
+          b: "Programa para la gestión de un videoclub y software de escuelas para calificaciones de alumnos y horarios de profesores",
+          c: "Microsoft Windows y Apple MacOS",
+          d: "Enciclopedia multimedia y antivirus PC-Tools"
+        },
+        answer: "b",
+        explanation: "Los tres ejemplos de software de uso específico en los apuntes son: gestión de un videoclub, gestión de calificaciones/horarios en escuelas y control de cuentas/clientes en bancos."
+      },
+      {
+        id: 80,
+        section: "sec2",
+        sectionName: "Bloque 2 · Historia, Von Neumann, Software y SO",
+        subsection: "El Sistema Operativo",
+        question: "En la arquitectura en capas del Sistema Operativo (Usuario <-> SO <-> Hardware), ¿cuáles son las dos partes internas del SO y con qué extremo se comunica cada una?",
+        options: {
+          a: "El Kernel se comunica con el Usuario y el Shell con el Hardware",
+          b: "El Shell se comunica con el Usuario y el Kernel con el Hardware",
+          c: "La BIOS se comunica con el Usuario y la ALU con el Hardware",
+          d: "El RDM se comunica con el Usuario y el RIM con el Hardware"
+        },
+        answer: "b",
+        explanation: "Según el diagrama de la página 30 del PDF 2: Usuario <-> [Shell | Kernel] (Sistema Operativo) <-> Hardware."
+      },
+      {
+        id: 81,
+        section: "sec2",
+        sectionName: "Bloque 2 · Historia, Von Neumann, Software y SO",
+        subsection: "El Sistema Operativo",
+        question: "¿Cuál de los siguientes sistemas operativos aparece clasificado en los apuntes como ejemplo de sistema 'Monotarea'?",
+        options: {
+          a: "Apple MacOS",
+          b: "MS-DOS",
+          c: "Linux",
+          d: "Solaris"
+        },
+        answer: "b",
+        explanation: "MS-DOS solo permite ejecutar una tarea a la vez por usuario (de una en una), por lo que es el ejemplo clásico de sistema monotarea."
+      },
+      {
+        id: 82,
+        section: "sec2",
+        sectionName: "Bloque 2 · Historia, Von Neumann, Software y SO",
+        subsection: "El Sistema Operativo",
+        question: "Según la tabla de clasificación de Sistemas Operativos (página 31 del PDF 2), ¿qué tres ejemplos se dan de sistemas 'Monousuario'?",
+        options: {
+          a: "UNIX, Linux y Windows Server",
+          b: "MS-DOS, CP/M y Windows 3.1",
+          c: "Solaris-MC, Mach y Chorus",
+          d: "Novell Netware, Windows XP y MacOS"
+        },
+        answer: "b",
+        explanation: "La tabla cita textualmente como ejemplos de SO Monousuario: 'MS DOS, CP/M, Windows 3.1'."
+      },
+      {
+        id: 83,
+        section: "sec2",
+        sectionName: "Bloque 2 · Historia, Von Neumann, Software y SO",
+        subsection: "El Sistema Operativo",
+        question: "¿Qué ejemplos aparecen en la tabla de los apuntes para los sistemas operativos 'Multiproceso' (capaces de usar varios procesadores para distribuir carga)?",
+        options: {
+          a: "MS-DOS y Windows 3.1",
+          b: "Solaris y SCO Unix",
+          c: "CP/M y Novell Netware",
+          d: "Mach y Chorus"
+        },
+        answer: "b",
+        explanation: "En la tabla de clasificación respecto al número de procesadores: Uniproceso (MS-DOS y MacOS) y Multiproceso (Solaris, SCO Unix)."
+      },
+      {
+        id: 84,
+        section: "sec2",
+        sectionName: "Bloque 2 · Historia, Von Neumann, Software y SO",
+        subsection: "El Sistema Operativo",
+        question: "Respecto al acceso del usuario a sus servicios, ¿qué ejemplos exactos figuran en los apuntes para los 'Sistemas Operativos Distribuidos'?",
+        options: {
+          a: "Novell Netware, Windows Server, Linux y UNIX",
+          b: "Solaris-MC, Mach y Chorus",
+          c: "MS-DOS, CP/M y Windows 3.1",
+          d: "Windows 7, Windows XP y MacOS"
+        },
+        answer: "b",
+        explanation: "La tabla distingue entre SO De Red (Novell Netware, Windows Server, Linux o UNIX) y SO Distribuidos (Solaris-MC, Mach o Chorus)."
+      },
+      {
+        id: 85,
+        section: "sec2",
+        sectionName: "Bloque 2 · Historia, Von Neumann, Software y SO",
+        subsection: "El Sistema Operativo",
+        question: "En un Sistema Operativo Distribuido, ¿cómo identifica y utiliza el usuario los recursos alojados en otros ordenadores de la red?",
+        options: {
+          a: "Debe escribir obligatoriamente la dirección IP y la ruta física exacta del servidor remoto",
+          b: "No necesita saber la ubicación de los recursos; los conoce por nombre y los usa como si todos fuesen locales",
+          c: "Solo puede acceder a ellos mediante tarjetas perforadas",
+          d: "Únicamente puede conectarse un usuario a la vez"
+        },
+        answer: "b",
+        explanation: "En los sistemas distribuidos los usuarios acceden a los recursos como un servicio único integrado: no necesitan saber su ubicación, los conocen por nombre y los usan como si fueran locales."
+      },
+      {
+        id: 86,
+        section: "sec2",
+        sectionName: "Bloque 2 · Historia, Von Neumann, Software y SO",
+        subsection: "Arquitectura Von Neumann detallada",
+        question: "¿Qué ocurre exactamente en el paso 3 de la secuencia de la Unidad de Control (página 9 del PDF 2), justo después de extraer la instrucción al RI y establecer conexiones con la ALU?",
+        options: {
+          a: "Se apaga la fuente de alimentación",
+          b: "Extrae de la memoria principal los datos necesarios para ejecutar la instrucción, ordenando la lectura de la celda cuya dirección está en el RI",
+          c: "Se incrementa en 10 el registro acumulador",
+          d: "Se formatea la partición SWAP"
+        },
+        answer: "b",
+        explanation: "Paso 1: extrae instrucción (CP->RI). Paso 2: establece conexiones con circuitos de ALU. Paso 3: extrae de memoria principal los datos necesarios cuya dirección está en el RI. Paso 4: ordena operar a ALU (resultado en acumulador). Paso 5: incrementa en 1 el CP."
+      },
+      {
+        id: 87,
+        section: "sec2",
+        sectionName: "Bloque 2 · Historia, Von Neumann, Software y SO",
+        subsection: "Arquitectura Von Neumann detallada",
+        question: "Según la descripción de la ALU en el PDF 2, ¿qué hace esta unidad además de efectuar operaciones de cálculo y comparaciones?",
+        options: {
+          a: "Toma decisiones lógicas (determina si una afirmación es cierta o falsa) y devuelve el resultado",
+          b: "Gestiona las ventanas gráficas del escritorio del usuario",
+          c: "Controla la temperatura de la habitación",
+          d: "Almacena de forma permanente el sistema operativo cuando se apaga el equipo"
+        },
+        answer: "a",
+        explanation: "Los apuntes indican que la ALU recibe los datos sobre los que efectúa operaciones de cálculo y comparaciones, toma decisiones lógicas (determina si una afirmación es cierta o falsa) y devuelve el resultado."
+      },
+      {
+        id: 88,
+        section: "sec2",
+        sectionName: "Bloque 2 · Historia, Von Neumann, Software y SO",
+        subsection: "Arquitectura Von Neumann detallada",
+        question: "¿Qué misión cumple el bus de direcciones cuando la CPU desea comunicarse con la memoria o con un periférico?",
+        options: {
+          a: "Transportar los resultados numéricos de las multiplicaciones",
+          b: "Seleccionar la dirección de memoria o el dispositivo de Entrada/Salida con el cual va a intercambiar información",
+          c: "Generar los pulsos de reloj en Gigaherzios",
+          d: "Convertir la corriente alterna en continua"
+        },
+        answer: "b",
+        explanation: "El bus de direcciones funciona sincronizado con el bus de datos y es utilizado por la CPU para seleccionar la dirección de memoria o el dispositivo de E/S con el cual va a intercambiar información."
+      },
+      {
+        id: 89,
+        section: "sec2",
+        sectionName: "Bloque 2 · Historia, Von Neumann, Software y SO",
+        subsection: "Arquitectura Von Neumann detallada",
+        question: "¿Qué componente del esquema general de Von Neumann (página 4 del PDF 2) envía señales de sincronización tanto a la Memoria Principal como a la CPU?",
+        options: {
+          a: "El Reloj",
+          b: "El periférico de salida",
+          c: "La tarjeta gráfica",
+          d: "El disco duro externo"
+        },
+        answer: "a",
+        explanation: "En el diagrama clásico de Von Neumann de la página 4 del PDF 2, el bloque 'Reloj' tiene flechas directas hacia 'Memoria principal' y hacia 'CPU'."
+      },
+      {
+        id: 90,
+        section: "sec2",
+        sectionName: "Bloque 2 · Historia, Von Neumann, Software y SO",
+        subsection: "El Software del ordenador",
+        question: "¿Cuál es la diferencia esencial entre 'Software de sistema' y 'Software de aplicación' según los apuntes?",
+        options: {
+          a: "El de sistema es siempre gratuito y el de aplicación siempre de pago",
+          b: "El de sistema permite que el hardware funcione y administra los recursos físicos; el de aplicación ayuda al usuario a realizar tareas específicas (ofimática, contabilidad, educación...)",
+          c: "El de sistema solo funciona en red y el de aplicación solo en local",
+          d: "No hay diferencia; ambos son sinónimos de controladores de dispositivo"
+        },
+        answer: "b",
+        explanation: "El software de sistema administra la parte física/recursos para que el hardware funcione (SO, drivers), mientras que el de aplicación convierte el ordenador en herramienta útil para tareas concretas."
+      },
+
+      // =========================================================================
+      // BLOQUE 3: RIESGOS LABORALES Y ERGONOMÍA PVD (20 PREGUNTAS: 91 - 110)
+      // =========================================================================
+      {
+        id: 91,
+        section: "sec3",
+        sectionName: "Bloque 3 · Riesgos Laborales y Ergonomía",
+        subsection: "Normativa de PRL",
+        question: "¿Qué cita literal recoge el PDF de Riesgos Laborales respecto al principio fundamental de la Ley 31/1995?",
+        options: {
+          a: "«Los trabajadores tienen derecho a una protección eficaz en materia de seguridad y salud en el trabajo»",
+          b: "«Cada empleado deberá costear sus propios equipos de protección individual»",
+          c: "«La prevención de riesgos solo es obligatoria en empresas de más de 500 trabajadores»",
+          d: "«El horario laboral con pantallas no podrá superar las 2 horas diarias»"
+        },
+        answer: "a",
+        explanation: "En la página 4 del PDF 'UT2. Riesgos laborales (1).pdf' se cita literalmente: «los trabajadores tienen derecho a una protección eficaz en materia de seguridad y salud en el trabajo»."
+      },
+      {
+        id: 92,
+        section: "sec3",
+        sectionName: "Bloque 3 · Riesgos Laborales y Ergonomía",
+        subsection: "Normativa de PRL",
+        question: "¿Qué artículo específico de la Ley 31/1995 es desarrollado por el Real Decreto 171/2004?",
+        options: {
+          a: "El artículo 1",
+          b: "El artículo 14",
+          c: "El artículo 24 (coordinación de actividades empresariales)",
+          d: "El artículo 99"
+        },
+        answer: "c",
+        explanation: "El Real Decreto 171/2004 desarrolla el artículo 24 de la Ley 31/1995 de Prevención de Riesgos Laborales."
+      },
+      {
+        id: 93,
+        section: "sec3",
+        sectionName: "Bloque 3 · Riesgos Laborales y Ergonomía",
+        subsection: "Derechos del trabajador",
+        question: "En relación con el derecho a la 'Vigilancia de la Salud', ¿con qué criterio se realiza esta vigilancia según los apuntes?",
+        options: {
+          a: "De forma periódica y en función de los riesgos a los que estén expuestos los trabajadores",
+          b: "Únicamente el día que el trabajador firma el despido",
+          c: "Solo cuando el trabajador sufre un accidente fuera de la empresa",
+          d: "Exclusivamente para puestos directivos"
+        },
+        answer: "a",
+        explanation: "Los trabajadores tienen derecho a una vigilancia periódica de su salud en función de los riesgos a los que están expuestos."
+      },
+      {
+        id: 94,
+        section: "sec3",
+        sectionName: "Bloque 3 · Riesgos Laborales y Ergonomía",
+        subsection: "Derechos del trabajador",
+        question: "¿Qué dos acciones concretas ampara el 'Derecho a Paralizar la Actividad en Caso de Riesgo Grave e Inminente'?",
+        options: {
+          a: "Sancionar al empresario y cerrar la empresa definitivamente",
+          b: "Interrumpir su actividad y abandonar el lugar de trabajo cuando considere que hay riesgo grave e inminente para su salud o su vida",
+          c: "Negarse a recibir formación preventiva",
+          d: "Trabajar sin medidas de seguridad a cambio de un incentivo económico"
+        },
+        answer: "b",
+        explanation: "Cuando el trabajador considere que existe riesgo grave e inminente para su salud o su vida, tiene derecho a interrumpir su actividad y abandonar el lugar de trabajo."
+      },
+      {
+        id: 95,
+        section: "sec3",
+        sectionName: "Bloque 3 · Riesgos Laborales y Ergonomía",
+        subsection: "Derechos del trabajador",
+        question: "¿Qué doble obligación tiene la empresa respecto a los Equipos de Protección Individual (EPI)?",
+        options: {
+          a: "Descontarlos de la nómina y guardarlos bajo llave",
+          b: "Proporcionarlos de forma gratuita y dar instrucciones/formación sobre su uso adecuado",
+          c: "Entregarlos solo si el trabajador aporta un certificado médico privado",
+          d: "Reutilizar los EPIs desgastados sin revisión"
+        },
+        answer: "b",
+        explanation: "La empresa debe proporcionar a los trabajadores los EPI de forma gratuita y ofrecer instrucciones sobre su uso adecuado."
+      },
+      {
+        id: 96,
+        section: "sec3",
+        sectionName: "Bloque 3 · Riesgos Laborales y Ergonomía",
+        subsection: "Derechos del trabajador",
+        question: "¿Ante qué dos instancias puede presentar quejas un trabajador en ejercicio de su 'Derecho a Denunciar Situaciones de Riesgo'?",
+        options: {
+          a: "Ante sus superiores o ante la Inspección de Trabajo",
+          b: "Únicamente ante los medios de comunicación",
+          c: "Solo ante el fabricante de los ordenadores",
+          d: "Ante el registro mercantil"
+        },
+        answer: "a",
+        explanation: "En el ejercicio del derecho a denunciar situaciones de riesgo, el trabajador puede presentar quejas ante sus superiores o ante la Inspección de Trabajo."
+      },
+      {
+        id: 97,
+        section: "sec3",
+        sectionName: "Bloque 3 · Riesgos Laborales y Ergonomía",
+        subsection: "Derechos del trabajador",
+        question: "¿Qué garantiza el 'Derecho a la No Discriminación en Cuestiones de Salud y Seguridad'?",
+        options: {
+          a: "Que todos los trabajadores cobren exactamente el mismo salario base",
+          b: "Que los trabajadores no pueden ser discriminados ni sufrir represalias por exigir sus derechos en materia de riesgos laborales",
+          c: "Que no sea obligatorio realizar reconocimientos médicos en ningún sector",
+          d: "Que el trabajador pueda elegir su propio horario libremente"
+        },
+        answer: "b",
+        explanation: "Los trabajadores no pueden ser discriminados ni sufrir represalias por exigir sus derechos en materia de prevención de riesgos laborales."
+      },
+      {
+        id: 98,
+        section: "sec3",
+        sectionName: "Bloque 3 · Riesgos Laborales y Ergonomía",
+        subsection: "Derechos del trabajador",
+        question: "¿A través de qué órganos ejercen los trabajadores su derecho a ser consultados y participar en la gestión de la prevención?",
+        options: {
+          a: "A través de comités de seguridad y representantes",
+          b: "Mediante votaciones anónimas en redes sociales",
+          c: "A través del servicio de atención al cliente",
+          d: "No tienen derecho a participar en la gestión preventiva"
+        },
+        answer: "a",
+        explanation: "Los trabajadores tienen derecho a participar en la gestión de la prevención de riesgos laborales a través de comités de seguridad y representantes."
+      },
+      {
+        id: 99,
+        section: "sec3",
+        sectionName: "Bloque 3 · Riesgos Laborales y Ergonomía",
+        subsection: "Ergonomía: Pantalla",
+        question: "¿Qué requisitos deben cumplir los caracteres mostrados en la pantalla de visualización de datos según los apuntes?",
+        options: {
+          a: "Deben parpadear continuamente para mantener alerta al usuario",
+          b: "Deben estar bien definidos y configurados de forma clara",
+          c: "Deben tener un tamaño fijo no configurable por el usuario",
+          d: "Deben mostrarse siempre en color rojo sobre fondo azul"
+        },
+        answer: "b",
+        explanation: "La primera condición ergonómica de la pantalla en los apuntes es: 'Los caracteres deben estar bien definidos y configurados de forma clara'."
+      },
+      {
+        id: 100,
+        section: "sec3",
+        sectionName: "Bloque 3 · Riesgos Laborales y Ergonomía",
+        subsection: "Ergonomía: Pantalla",
+        question: "¿Qué ajustes visuales debe poder realizar fácilmente el usuario en la pantalla para adaptarla al entorno?",
+        options: {
+          a: "El voltaje de entrada y la frecuencia de la CPU",
+          b: "La luminosidad y el contraste entre los caracteres y el fondo de pantalla",
+          c: "El idioma de la BIOS y la velocidad del ventilador",
+          d: "La latencia de los módulos de memoria RAM"
+        },
+        answer: "b",
+        explanation: "El usuario deberá poder ajustar fácilmente la luminosidad y el contraste entre los caracteres y el fondo de pantalla, adaptándolos fácilmente al entorno."
+      },
+      {
+        id: 101,
+        section: "sec3",
+        sectionName: "Bloque 3 · Riesgos Laborales y Ergonomía",
+        subsection: "Ergonomía: Pantalla",
+        question: "¿Qué movilidad física y condición óptica debe reunir la pantalla de trabajo?",
+        options: {
+          a: "Debe estar atornillada rígidamente a la mesa y tener acabado espejo",
+          b: "Deberá ser orientable e inclinable a voluntad, con facilidad, y no deberá tener reflejos que puedan molestar",
+          c: "Debe colocarse siempre por encima de la altura de la cabeza",
+          d: "Debe estar unida de forma inseparable al teclado"
+        },
+        answer: "b",
+        explanation: "La pantalla deberá ser orientable e inclinable a voluntad con facilidad para adaptarse a las necesidades del usuario, y no deberá tener reflejos que puedan molestar."
+      },
+      {
+        id: 102,
+        section: "sec3",
+        sectionName: "Bloque 3 · Riesgos Laborales y Ergonomía",
+        subsection: "Ergonomía: Teclado",
+        question: "¿Qué dos características físicas debe tener el teclado respecto a su posición y relación con la pantalla?",
+        options: {
+          a: "Debe ser plano sin inclinación y estar integrado en la base del monitor",
+          b: "Deberá ser inclinable e independiente de la pantalla para permitir que el trabajador adopte una postura cómoda",
+          c: "Debe colocarse en el borde mismo de la mesa sin margen delantero",
+          d: "Debe estar fijado con adhesivo al tablero de la mesa"
+        },
+        answer: "b",
+        explanation: "El teclado deberá ser inclinable e independiente de la pantalla para permitir que el trabajador adopte una postura cómoda."
+      },
+      {
+        id: 103,
+        section: "sec3",
+        sectionName: "Bloque 3 · Riesgos Laborales y Ergonomía",
+        subsection: "Ergonomía: Teclado",
+        question: "¿Para qué debe existir espacio suficiente delante del teclado en la superficie de trabajo?",
+        options: {
+          a: "Para colocar la torre del ordenador y la impresora láser",
+          b: "Para que el usuario pueda apoyar los brazos y las manos",
+          c: "Para instalar los altavoces de gran tamaño",
+          d: "No debe haber espacio delante del teclado"
+        },
+        answer: "b",
+        explanation: "Los apuntes establecen: 'Tendrá que haber espacio suficiente delante del teclado para que el usuario pueda apoyar los brazos y las manos'."
+      },
+      {
+        id: 104,
+        section: "sec3",
+        sectionName: "Bloque 3 · Riesgos Laborales y Ergonomía",
+        subsection: "Ergonomía: Mesa y Asiento",
+        question: "¿Qué elementos debe permitir colocar de forma flexible la mesa o superficie de trabajo?",
+        options: {
+          a: "Únicamente el ratón y la taza de café",
+          b: "La pantalla, el teclado, los documentos y el material accesorio",
+          c: "Solo el monitor y la fuente de alimentación",
+          d: "Ningún documento en papel"
+        },
+        answer: "b",
+        explanation: "La mesa debe tener dimensiones suficientes y permitir una colocación flexible de la pantalla, del teclado, de los documentos y del material accesorio."
+      },
+      {
+        id: 105,
+        section: "sec3",
+        sectionName: "Bloque 3 · Riesgos Laborales y Ergonomía",
+        subsection: "Ergonomía: Mesa y Asiento",
+        question: "¿Qué características exactas exige el apartado 'Asiento del trabajo' en los apuntes?",
+        options: {
+          a: "Deberá ser fijo, sin ruedas y de altura no modificable",
+          b: "Deberá ser estable, regulable en altura, proporcionando al usuario libertad de movimiento y procurándole una postura confortable",
+          c: "Deberá ser un taburete sin respaldo para evitar la somnolencia",
+          d: "Deberá estar anclado al suelo mediante tornillos"
+        },
+        answer: "b",
+        explanation: "Literalmente en la página 10 del PDF de Riesgos Laborales: 'Deberá ser estable, regulable en altura, proporcionando al usuario libertad de movimiento y procurándole una postura confortable'."
+      },
+      {
+        id: 106,
+        section: "sec3",
+        sectionName: "Bloque 3 · Riesgos Laborales y Ergonomía",
+        subsection: "Ergonomía: Entorno",
+        question: "Respecto al espacio físico del entorno de trabajo, ¿qué debe permitir al trabajador?",
+        options: {
+          a: "Adoptar cambios de postura y movimiento de trabajo gracias a unas dimensiones suficientes",
+          b: "Permanecer completamente inmóvil durante toda la jornada",
+          c: "Compartir la misma silla con otro compañero",
+          d: "Colocar las ventanas justo detrás de la pantalla para recibir luz directa"
+        },
+        answer: "a",
+        explanation: "El apartado Entorno establece que 'debe existir un espacio de dimensiones suficientes para adoptar cambios de postura y movimiento de trabajo'."
+      },
+      {
+        id: 107,
+        section: "sec3",
+        sectionName: "Bloque 3 · Riesgos Laborales y Ergonomía",
+        subsection: "Ergonomía: Entorno",
+        question: "¿Qué dos fenómenos ópticos debe evitar la iluminación del entorno de trabajo con ordenadores?",
+        options: {
+          a: "La luz natural y las sombras suaves",
+          b: "Los deslumbramientos y los reflejos",
+          c: "El contraste entre caracteres y fondo",
+          d: "La regulación de brillo del monitor"
+        },
+        answer: "b",
+        explanation: "En los requisitos del entorno: 'La iluminación debe ser adecuada, evitando deslumbramientos y reflejos'."
+      },
+      {
+        id: 108,
+        section: "sec3",
+        sectionName: "Bloque 3 · Riesgos Laborales y Ergonomía",
+        subsection: "Ergonomía: Entorno",
+        question: "¿Qué criterio se establece respecto al ruido en el entorno del puesto de trabajo con ordenador?",
+        options: {
+          a: "Debe superarse siempre los 85 decibelios",
+          b: "El ruido no debe perturbar la atención del trabajador",
+          c: "Está prohibido cualquier tipo de comunicación verbal en la oficina",
+          d: "El ruido de los ventiladores debe aislarse con espuma inflamable"
+        },
+        answer: "b",
+        explanation: "Literalmente en los apuntes: 'El ruido no debe perturbar la atención del trabajador'."
+      },
+      {
+        id: 109,
+        section: "sec3",
+        sectionName: "Bloque 3 · Riesgos Laborales y Ergonomía",
+        subsection: "Ergonomía: Entorno",
+        question: "¿Qué dos variables atmosféricas del entorno deben mantenerse en condiciones adecuadas para el desarrollo del trabajo?",
+        options: {
+          a: "La presión barométrica y la radiación ultravioleta",
+          b: "La temperatura y la humedad",
+          c: "La velocidad del viento y la altitud",
+          d: "La conductividad eléctrica y el magnetismo"
+        },
+        answer: "b",
+        explanation: "El último punto del apartado Entorno señala: 'Las condiciones atmosféricas de temperatura y humedad, deben ser adecuadas para el desarrollo del trabajo'."
+      },
+      {
+        id: 110,
+        section: "sec3",
+        sectionName: "Bloque 3 · Riesgos Laborales y Ergonomía",
+        subsection: "Derechos del trabajador",
+        question: "¿En qué consiste el 'Derecho a la Protección Eficaz de su Salud' según los apuntes?",
+        options: {
+          a: "La empresa debe tomar todas las medidas necesarias para garantizar un ambiente de trabajo seguro y saludable",
+          b: "El trabajador firma un documento eximiendo a la empresa de cualquier responsabilidad",
+          c: "Solo se aplica a trabajadores mayores de 55 años",
+          d: "Consiste únicamente en tener un botiquín vacío en la recepción"
+        },
+        answer: "a",
+        explanation: "El Derecho a la Protección Eficaz de su Salud implica que la empresa debe tomar todas las medidas necesarias para garantizar un ambiente de trabajo seguro y saludable."
+      }
+    ];
+
+    // =========================================================================
+    // APPLICATION STATE
+    // =========================================================================
+    const state = {
+      userAnswers: {},        // { [questionId]: 'a' | 'b' | 'c' | 'd' }
+      filter: 'all',          // 'all' | 'sec1' | 'sec2' | 'sec3' | 'wrong' | 'unanswered'
+      viewMode: 'list',       // 'list' | 'single'
+      singleIndex: 0,
+      shuffleQuestions: false,
+      quickExamActive: false, // true => 25 random subset
+      penaltyMode: false,     // true => 3 wrong subtract 1 right
+      questionOrder: QUESTIONS_DATA.map(q => q.id)
+    };
+
+    // Load saved progress if present
+    try {
+      const saved = localStorage.getItem('ut2_ampliado_pro_v1');
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (parsed && typeof parsed.userAnswers === 'object') {
+          state.userAnswers = parsed.userAnswers;
+        }
+        if (typeof parsed.penaltyMode === 'boolean') {
+          state.penaltyMode = parsed.penaltyMode;
+        }
+      }
+    } catch (e) {
+      // Ignore storage access errors
+    }
+
+    function saveProgress() {
+      try {
+        localStorage.setItem('ut2_ampliado_pro_v1', JSON.stringify({
+          userAnswers: state.userAnswers,
+          penaltyMode: state.penaltyMode
+        }));
+      } catch (e) {
+        // Ignore storage errors
+      }
+    }
+
+    // =========================================================================
+    // HELPERS
+    // =========================================================================
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function getQuestionById(id) {
+      return QUESTIONS_DATA.find(q => q.id === id);
+    }
+
+    function getActivePool() {
+      return state.questionOrder.map(id => getQuestionById(id)).filter(Boolean);
+    }
+
+    function getFilteredQuestions() {
+      const pool = getActivePool();
+      return pool.filter(q => {
+        const userAns = state.userAnswers[q.id];
+        if (state.filter === 'all') return true;
+        if (state.filter === 'sec1' || state.filter === 'sec2' || state.filter === 'sec3') {
+          return q.section === state.filter;
+        }
+        if (state.filter === 'wrong') {
+          return userAns !== undefined && userAns !== q.answer;
+        }
+        if (state.filter === 'unanswered') {
+          return userAns === undefined;
+        }
+        return true;
+      });
+    }
+
+    // =========================================================================
+    // SCOREBOARD UPDATE
+    // =========================================================================
+    function updateScoreboard() {
+      const pool = getActivePool();
+      const total = pool.length;
+      let answered = 0;
+      let correct = 0;
+      let wrong = 0;
+
+      pool.forEach(q => {
+        const ans = state.userAnswers[q.id];
+        if (ans !== undefined) {
+          answered++;
+          if (ans === q.answer) {
+            correct++;
+          } else {
+            wrong++;
+          }
+        }
+      });
+
+      let rawScore = correct;
+      if (state.penaltyMode) {
+        rawScore = Math.max(0, correct - (wrong / 3));
+      }
+      const grade = total > 0 ? (rawScore / total) * 10 : 0;
+
+      document.getElementById('statAnswered').textContent = `${answered} / ${total}`;
+      document.getElementById('statCorrect').textContent = correct;
+      document.getElementById('statWrong').textContent = wrong;
+      document.getElementById('statGrade').textContent = grade.toFixed(2);
+      document.getElementById('summaryGrade').textContent = grade.toFixed(2);
+
+      document.getElementById('gradeLabel').textContent = state.penaltyMode
+        ? 'Nota (-1/3 fallos)'
+        : 'Nota (s/10)';
+
+      const correctPct = total > 0 ? (correct / total) * 100 : 0;
+      const wrongPct = total > 0 ? (wrong / total) * 100 : 0;
+      document.getElementById('progressCorrectBar').style.width = `${correctPct}%`;
+      document.getElementById('progressWrongBar').style.width = `${wrongPct}%`;
+
+      // Update Filter counts
+      const wrongOpt = document.querySelector('#topicFilter option[value="wrong"]');
+      if (wrongOpt) wrongOpt.textContent = `Solo preguntas falladas (${wrong})`;
+
+      const unansOpt = document.querySelector('#topicFilter option[value="unanswered"]');
+      if (unansOpt) unansOpt.textContent = `Sin responder (${total - answered})`;
+
+      const allOpt = document.querySelector('#topicFilter option[value="all"]');
+      if (allOpt) {
+        allOpt.textContent = state.quickExamActive
+          ? `Simulacro rápido activo (${total} preguntas)`
+          : `Todos los bloques (${total} preguntas)`;
+      }
+
+      // Summary banner text
+      const summaryText = document.getElementById('summaryText');
+      if (answered === 0) {
+        summaryText.textContent = "Haz clic en una opción para ver al instante si es VERDADERO o FALSO junto con su explicación de los apuntes.";
+      } else if (answered < total) {
+        summaryText.textContent = `Has respondido ${answered} de ${total} preguntas (${correct} aciertos y ${wrong} fallos).`;
+      } else {
+        summaryText.textContent = `¡Simulacro finalizado! Has obtenido ${correct} aciertos y ${wrong} fallos (Nota: ${grade.toFixed(2)} / 10).`;
+      }
+    }
+
+    // =========================================================================
+    // RENDERING QUESTIONS
+    // =========================================================================
+    function createQuestionCardHTML(q) {
+      const userAns = state.userAnswers[q.id];
+      const isAnswered = userAns !== undefined;
+      const isCorrect = isAnswered && userAns === q.answer;
+
+      let cardBorder = "border-slate-200 dark:border-slate-800";
+      if (isAnswered) {
+        cardBorder = isCorrect
+          ? "border-emerald-500/80 dark:border-emerald-700/80 ring-1 ring-emerald-500/20"
+          : "border-rose-500/80 dark:border-rose-700/80 ring-1 ring-rose-500/20";
+      }
+
+      // Instant Feedback + Explanation Panel
+      let feedbackHTML = "";
+      if (isAnswered) {
+        if (isCorrect) {
+          feedbackHTML = `
+            <div class="feedback-panel mt-3.5 rounded-xl bg-emerald-50/95 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-800/80 p-3.5">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+                <div class="flex items-center gap-2 text-emerald-800 dark:text-emerald-200 font-extrabold text-xs sm:text-sm">
+                  <span class="w-5 h-5 rounded-full bg-emerald-600 text-white flex items-center justify-center text-xs shrink-0">✓</span>
+                  <span>VERDADERO</span>
+                </div>
+                <span class="font-mono text-xs font-bold px-2 py-0.5 rounded bg-emerald-200/70 dark:bg-emerald-900/70 text-emerald-900 dark:text-emerald-200">
+                  Correcta: ${q.answer.toUpperCase()})
+                </span>
+              </div>
+              <p class="text-xs sm:text-sm text-emerald-900/90 dark:text-emerald-100/90 leading-relaxed">
+                <strong class="font-semibold">Fundamento:</strong> ${q.explanation}
+              </p>
+            </div>
+          `;
+        } else {
+          feedbackHTML = `
+            <div class="feedback-panel mt-3.5 rounded-xl bg-rose-50/95 dark:bg-rose-950/60 border border-rose-200 dark:border-rose-800/80 p-3.5">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+                <div class="flex items-center gap-2 text-rose-800 dark:text-rose-200 font-extrabold text-xs sm:text-sm">
+                  <span class="w-5 h-5 rounded-full bg-rose-600 text-white flex items-center justify-center text-xs shrink-0">✗</span>
+                  <span>FALSO</span>
+                </div>
+                <span class="font-mono text-xs font-bold px-2 py-0.5 rounded bg-emerald-100 dark:bg-emerald-900/70 text-emerald-800 dark:text-emerald-200 border border-emerald-300/60 dark:border-emerald-700/60">
+                  Opción correcta: ${q.answer.toUpperCase()})
+                </span>
+              </div>
+              <p class="text-xs sm:text-sm text-rose-950/90 dark:text-rose-100/90 leading-relaxed">
+                <strong class="font-semibold">Explicación de los apuntes:</strong> ${q.explanation}
+              </p>
+            </div>
+          `;
+        }
+      }
+
+      const keys = ['a', 'b', 'c', 'd'];
+      const optionsHTML = keys.map(key => {
+        let btnClasses = "border-slate-200 dark:border-slate-700/90 bg-slate-50/70 dark:bg-slate-800/60 hover:bg-violet-50/70 dark:hover:bg-slate-800 hover:border-violet-400 dark:hover:border-violet-500 text-slate-800 dark:text-slate-100";
+        let badgeClasses = "bg-white dark:bg-slate-700 text-slate-700 dark:text-slate-200 border-slate-300 dark:border-slate-600";
+        let statusTag = "";
+
+        if (isAnswered) {
+          if (key === q.answer) {
+            btnClasses = "border-emerald-500 dark:border-emerald-500 bg-emerald-50/90 dark:bg-emerald-950/50 text-emerald-950 dark:text-emerald-100 font-medium shadow-sm";
+            badgeClasses = "bg-emerald-600 text-white border-emerald-600";
+            statusTag = `<span class="ml-auto text-xs font-extrabold text-emerald-700 dark:text-emerald-300 shrink-0 pl-2">✓ Verdadero</span>`;
+          } else if (key === userAns && key !== q.answer) {
+            btnClasses = "border-rose-500 dark:border-rose-500 bg-rose-50/90 dark:bg-rose-950/50 text-rose-950 dark:text-rose-100 font-medium";
+            badgeClasses = "bg-rose-600 text-white border-rose-600";
+            statusTag = `<span class="ml-auto text-xs font-extrabold text-rose-700 dark:text-rose-300 shrink-0 pl-2">✗ Falso</span>`;
+          } else {
+            btnClasses = "border-slate-200/70 dark:border-slate-800 bg-slate-50/30 dark:bg-slate-900/30 text-slate-400 dark:text-slate-500 opacity-65";
+            badgeClasses = "bg-slate-100 dark:bg-slate-800 text-slate-400 dark:text-slate-500 border-slate-200 dark:border-slate-700";
+          }
+        }
+
+        return `
+          <button
+            type="button"
+            data-qid="${q.id}"
+            data-opt="${key}"
+            ${isAnswered ? 'disabled' : ''}
+            class="option-btn w-full text-left px-3.5 py-2.5 sm:py-3 rounded-xl border ${btnClasses} flex items-center gap-3 cursor-pointer disabled:cursor-default"
+          >
+            <span class="w-6 h-6 rounded-lg border ${badgeClasses} font-mono text-xs font-bold flex items-center justify-center uppercase shrink-0">
+              ${key}
+            </span>
+            <span class="text-xs sm:text-sm leading-snug">${q.options[key]}</span>
+            ${statusTag}
+          </button>
+        `;
+      }).join('');
+
+      return `
+        <article id="q-card-${q.id}" class="bg-white dark:bg-slate-900 rounded-2xl border ${cardBorder} p-4 sm:p-5 shadow-sm transition-colors">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+            <div class="flex items-center gap-2">
+              <span class="font-mono text-xs font-extrabold px-2.5 py-1 rounded-lg bg-violet-50 dark:bg-violet-950/70 text-violet-700 dark:text-violet-300 border border-violet-200/70 dark:border-violet-800/70">
+                #${q.id}
+              </span>
+              <span class="text-[11px] sm:text-xs font-medium text-slate-500 dark:text-slate-400">
+                ${q.sectionName} · <span class="text-slate-700 dark:text-slate-300 font-semibold">${q.subsection}</span>
+              </span>
+            </div>
+          </div>
+
+          <h3 class="text-sm sm:text-base font-bold text-slate-900 dark:text-white leading-snug mb-3.5">
+            ${q.question}
+          </h3>
+
+          <div class="grid grid-cols-1 gap-2">
+            ${optionsHTML}
+          </div>
+
+          ${feedbackHTML}
+        </article>
+      `;
+    }
+
+    function render() {
+      updateScoreboard();
+
+      const filtered = getFilteredQuestions();
+      const container = document.getElementById('questionsContainer');
+      const emptyState = document.getElementById('emptyState');
+      const singleNavTop = document.getElementById('singleNavTop');
+      const singleNavBottom = document.getElementById('singleNavBottom');
+
+      if (filtered.length === 0) {
+        container.innerHTML = '';
+        emptyState.classList.remove('hidden');
+        singleNavTop.classList.add('hidden');
+        singleNavBottom.classList.add('hidden');
+        return;
+      }
+
+      emptyState.classList.add('hidden');
+
+      if (state.viewMode === 'single') {
+        if (state.singleIndex >= filtered.length) state.singleIndex = filtered.length - 1;
+        if (state.singleIndex < 0) state.singleIndex = 0;
+
+        singleNavTop.classList.remove('hidden');
+        singleNavBottom.classList.remove('hidden');
+
+        const currentQ = filtered[state.singleIndex];
+        container.innerHTML = createQuestionCardHTML(currentQ);
+
+        document.getElementById('singleCounter').textContent =
+          `Pregunta ${state.singleIndex + 1} de ${filtered.length} (Nº ${currentQ.id})`;
+
+        const isFirst = state.singleIndex === 0;
+        const isLast = state.singleIndex === filtered.length - 1;
+        document.getElementById('prevQBtn').disabled = isFirst;
+        document.getElementById('prevQBtnBottom').disabled = isFirst;
+        document.getElementById('nextQBtn').disabled = isLast;
+        document.getElementById('nextQBtnBottom').disabled = isLast;
+      } else {
+        singleNavTop.classList.add('hidden');
+        singleNavBottom.classList.add('hidden');
+
+        let html = '';
+        let lastSection = '';
+
+        filtered.forEach(q => {
+          if (!state.shuffleQuestions && !state.quickExamActive && state.filter === 'all' && q.sectionName !== lastSection) {
+            lastSection = q.sectionName;
+            html += `
+              <div class="pt-3 pb-1 px-1 flex items-center gap-3">
+                <div class="h-px bg-slate-200 dark:bg-slate-800 flex-1"></div>
+                <span class="text-xs font-extrabold uppercase tracking-wider text-violet-600 dark:text-violet-400">
+                  ${q.sectionName}
+                </span>
+                <div class="h-px bg-slate-200 dark:bg-slate-800 flex-1"></div>
+              </div>
+            `;
+          }
+          html += createQuestionCardHTML(q);
+        });
+
+        container.innerHTML = html;
+      }
+    }
+
+    // =========================================================================
+    // EVENT HANDLERS
+    // =========================================================================
+    document.getElementById('questionsContainer').addEventListener('click', (e) => {
+      const btn = e.target.closest('.option-btn');
+      if (!btn || btn.disabled) return;
+
+      const qid = Number(btn.getAttribute('data-qid'));
+      const selectedOpt = btn.getAttribute('data-opt');
+
+      // Lock immediately once answered
+      if (state.userAnswers[qid] !== undefined) return;
+
+      state.userAnswers[qid] = selectedOpt;
+      saveProgress();
+
+      if (state.viewMode === 'single') {
+        render();
+      } else {
+        const cardEl = document.getElementById(`q-card-${qid}`);
+        const qObj = getQuestionById(qid);
+        if (cardEl && qObj) {
+          cardEl.outerHTML = createQuestionCardHTML(qObj);
+        }
+        updateScoreboard();
+      }
+    });
+
+    // Topic Filter
+    document.getElementById('topicFilter').addEventListener('change', (e) => {
+      state.filter = e.target.value;
+      state.singleIndex = 0;
+      render();
+    });
+
+    document.getElementById('showAllFallbackBtn').addEventListener('click', () => {
+      state.filter = 'all';
+      document.getElementById('topicFilter').value = 'all';
+      state.singleIndex = 0;
+      render();
+    });
+
+    document.getElementById('reviewWrongQuickBtn').addEventListener('click', () => {
+      state.filter = 'wrong';
+      document.getElementById('topicFilter').value = 'wrong';
+      state.singleIndex = 0;
+      render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    // View Mode Toggles
+    const viewListBtn = document.getElementById('viewListBtn');
+    const viewSingleBtn = document.getElementById('viewSingleBtn');
+
+    function setViewMode(mode) {
+      state.viewMode = mode;
+      if (mode === 'list') {
+        viewListBtn.className = "px-3 py-1.5 rounded-lg text-xs font-semibold bg-white dark:bg-slate-700 text-violet-600 dark:text-violet-300 shadow-sm transition";
+        viewSingleBtn.className = "px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition";
+      } else {
+        viewSingleBtn.className = "px-3 py-1.5 rounded-lg text-xs font-semibold bg-white dark:bg-slate-700 text-violet-600 dark:text-violet-300 shadow-sm transition";
+        viewListBtn.className = "px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition";
+      }
+      render();
+    }
+
+    viewListBtn.addEventListener('click', () => setViewMode('list'));
+    viewSingleBtn.addEventListener('click', () => setViewMode('single'));
+
+    // Single Card Navigation
+    function goPrev() {
+      if (state.singleIndex > 0) {
+        state.singleIndex--;
+        render();
+      }
+    }
+    function goNext() {
+      const filtered = getFilteredQuestions();
+      if (state.singleIndex < filtered.length - 1) {
+        state.singleIndex++;
+        render();
+      }
+    }
+
+    document.getElementById('prevQBtn').addEventListener('click', goPrev);
+    document.getElementById('prevQBtnBottom').addEventListener('click', goPrev);
+    document.getElementById('nextQBtn').addEventListener('click', goNext);
+    document.getElementById('nextQBtnBottom').addEventListener('click', goNext);
+
+    // Keyboard shortcuts in Single Card view (1-4, A-D, Left/Right arrows)
+    document.addEventListener('keydown', (e) => {
+      if (state.viewMode !== 'single') return;
+      if (e.target.tagName === 'SELECT' || e.target.tagName === 'INPUT') return;
+
+      if (e.key === 'ArrowLeft') {
+        goPrev();
+      } else if (e.key === 'ArrowRight') {
+        goNext();
+      } else {
+        const keyLower = e.key.toLowerCase();
+        const keyMap = { '1': 'a', '2': 'b', '3': 'c', '4': 'd', 'a': 'a', 'b': 'b', 'c': 'c', 'd': 'd' };
+        const chosenOpt = keyMap[keyLower];
+        if (chosenOpt) {
+          const filtered = getFilteredQuestions();
+          const currentQ = filtered[state.singleIndex];
+          if (currentQ && state.userAnswers[currentQ.id] === undefined) {
+            state.userAnswers[currentQ.id] = chosenOpt;
+            saveProgress();
+            render();
+          }
+        }
+      }
+    });
+
+    // Shuffle Questions Button
+    document.getElementById('shuffleQuestionsBtn').addEventListener('click', () => {
+      state.quickExamActive = false;
+      document.getElementById('quickExamText').textContent = "Modo Examen Rápido (25)";
+      state.shuffleQuestions = !state.shuffleQuestions;
+
+      const label = document.getElementById('shuffleQText');
+      if (state.shuffleQuestions) {
+        state.questionOrder = shuffleArray(QUESTIONS_DATA.map(q => q.id));
+        label.textContent = "Orden mezclado";
+      } else {
+        state.questionOrder = QUESTIONS_DATA.map(q => q.id);
+        label.textContent = "Mezclar preguntas";
+      }
+      state.singleIndex = 0;
+      render();
+    });
+
+    // Quick Exam Mode (25 Random Questions)
+    document.getElementById('quickExamBtn').addEventListener('click', () => {
+      state.quickExamActive = !state.quickExamActive;
+      const label = document.getElementById('quickExamText');
+
+      if (state.quickExamActive) {
+        const random25 = shuffleArray(QUESTIONS_DATA.map(q => q.id)).slice(0, 25);
+        state.questionOrder = random25;
+        state.filter = 'all';
+        document.getElementById('topicFilter').value = 'all';
+        label.textContent = "Salir Examen Rápido";
+      } else {
+        state.questionOrder = state.shuffleQuestions
+          ? shuffleArray(QUESTIONS_DATA.map(q => q.id))
+          : QUESTIONS_DATA.map(q => q.id);
+        label.textContent = "Modo Examen Rápido (25)";
+      }
+      state.singleIndex = 0;
+      render();
+    });
+
+    // Penalty Mode Toggle (3 wrong = -1 right)
+    const penaltyBtn = document.getElementById('penaltyBtn');
+    function updatePenaltyBtnUI() {
+      if (state.penaltyMode) {
+        penaltyBtn.textContent = "Resta 1 cada 3 fallos";
+        penaltyBtn.classList.add('border-violet-500', 'dark:border-violet-500', 'text-violet-700', 'dark:text-violet-300');
+      } else {
+        penaltyBtn.textContent = "Sin penalización";
+        penaltyBtn.classList.remove('border-violet-500', 'dark:border-violet-500', 'text-violet-700', 'dark:text-violet-300');
+      }
+    }
+    penaltyBtn.addEventListener('click', () => {
+      state.penaltyMode = !state.penaltyMode;
+      updatePenaltyBtnUI();
+      saveProgress();
+      updateScoreboard();
+    });
+
+    // Reset Confirmation Flow
+    const resetConfirmBanner = document.getElementById('resetConfirmBanner');
+    document.getElementById('resetBtn').addEventListener('click', () => {
+      resetConfirmBanner.classList.remove('hidden');
+    });
+    document.getElementById('cancelResetBtn').addEventListener('click', () => {
+      resetConfirmBanner.classList.add('hidden');
+    });
+    document.getElementById('confirmResetBtn').addEventListener('click', () => {
+      state.userAnswers = {};
+      state.singleIndex = 0;
+      resetConfirmBanner.classList.add('hidden');
+      saveProgress();
+      render();
+    });
+
+    // Dark / Light Theme Toggle (Dark by default)
+    document.getElementById('themeToggleBtn').addEventListener('click', () => {
+      document.documentElement.classList.toggle('dark');
+    });
+
+    // Initialize App
+    updatePenaltyBtnUI();
+    render();
+  </script>
+</body>
+</html>
