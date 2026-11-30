@@ -1,0 +1,2371 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Test UT2 · Sistemas Informáticos (1º DAM)</title>
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* Custom subtle scrollbars and transitions */
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+    }
+    .option-btn {
+      transition: all 0.16s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .option-btn:not(:disabled):active {
+      transform: scale(0.992);
+    }
+    @keyframes popIn {
+      0% { opacity: 0; transform: translateY(-4px) scale(0.98); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .feedback-badge {
+      animation: popIn 0.2s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 min-h-screen transition-colors duration-200">
+
+  <!-- Sticky Top Header & Live Scoreboard -->
+  <header class="sticky top-0 z-40 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 shadow-sm">
+    <div class="max-w-5xl mx-auto px-3 sm:px-6 py-3">
+      <!-- Top Row: Title + Theme & Reset -->
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-indigo-600 text-white flex items-center justify-center font-mono font-bold text-sm shadow-sm shrink-0">
+            UT2
+          </div>
+          <div>
+            <h1 class="text-base sm:text-lg font-extrabold tracking-tight leading-tight">
+              Test UT2 · Sistemas Informáticos
+            </h1>
+            <p class="text-xs text-slate-500 dark:text-slate-400">
+              1º DAM · 106 preguntas · Corrección instantánea
+            </p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <!-- Dark Mode Toggle -->
+          <button id="themeToggleBtn" type="button" title="Cambiar tema claro/oscuro"
+            class="p-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-100/70 dark:bg-slate-800 hover:bg-slate-200/70 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition">
+            <svg id="sunIcon" class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="5"></circle>
+              <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"></path>
+            </svg>
+            <svg id="moonIcon" class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+            </svg>
+          </button>
+
+          <!-- Reset Button -->
+          <button id="resetBtn" type="button"
+            class="px-3 py-2 rounded-xl text-xs font-semibold border border-rose-200 dark:border-rose-900/60 bg-rose-50 dark:bg-rose-950/50 text-rose-700 dark:text-rose-300 hover:bg-rose-100 dark:hover:bg-rose-900/60 transition flex items-center gap-1.5">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+            </svg>
+            <span>Reiniciar</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Scoreboard Metrics Row -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+        <div class="bg-slate-100/80 dark:bg-slate-800/80 rounded-xl px-3 py-1.5 flex items-center justify-between border border-slate-200/70 dark:border-slate-700/70">
+          <span class="text-xs font-medium text-slate-500 dark:text-slate-400">Respondidas</span>
+          <span id="statAnswered" class="font-mono text-sm font-bold text-slate-800 dark:text-slate-100">0 / 106</span>
+        </div>
+        <div class="bg-emerald-50/90 dark:bg-emerald-950/40 rounded-xl px-3 py-1.5 flex items-center justify-between border border-emerald-200/80 dark:border-emerald-800/60">
+          <span class="text-xs font-medium text-emerald-700 dark:text-emerald-300">Aciertos</span>
+          <span id="statCorrect" class="font-mono text-sm font-bold text-emerald-700 dark:text-emerald-300">0</span>
+        </div>
+        <div class="bg-rose-50/90 dark:bg-rose-950/40 rounded-xl px-3 py-1.5 flex items-center justify-between border border-rose-200/80 dark:border-rose-800/60">
+          <span class="text-xs font-medium text-rose-700 dark:text-rose-300">Fallos</span>
+          <span id="statWrong" class="font-mono text-sm font-bold text-rose-700 dark:text-rose-300">0</span>
+        </div>
+        <div class="bg-indigo-50/90 dark:bg-indigo-950/40 rounded-xl px-3 py-1.5 flex items-center justify-between border border-indigo-200/80 dark:border-indigo-800/60">
+          <span class="text-xs font-medium text-indigo-700 dark:text-indigo-300" id="gradeLabel">Nota (s/10)</span>
+          <span id="statGrade" class="font-mono text-sm font-extrabold text-indigo-700 dark:text-indigo-300">0.00</span>
+        </div>
+      </div>
+
+      <!-- Progress Bar -->
+      <div class="mt-2.5 w-full h-1.5 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden flex">
+        <div id="progressCorrectBar" class="bg-emerald-500 h-full transition-all duration-300" style="width: 0%"></div>
+        <div id="progressWrongBar" class="bg-rose-500 h-full transition-all duration-300" style="width: 0%"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="max-w-5xl mx-auto px-3 sm:px-6 py-5">
+
+    <!-- Controls & Study Modes Panel -->
+    <section class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-3.5 sm:p-4 mb-5 shadow-sm">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-3 items-center">
+        
+        <!-- Topic Filter -->
+        <div class="md:col-span-5">
+          <label for="topicFilter" class="block text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">
+            Filtrar por bloque o estado
+          </label>
+          <select id="topicFilter"
+            class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm font-medium px-3 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+            <option value="all">Todas las preguntas (106)</option>
+            <option value="sec1">1. Arquitectura y componentes (1–52)</option>
+            <option value="sec2">2. Teoría: funcionamiento (53–91)</option>
+            <option value="sec3">3. Riesgos laborales (92–106)</option>
+            <option value="wrong">Solo falladas (Repaso)</option>
+            <option value="unanswered">Pendientes por responder</option>
+          </select>
+        </div>
+
+        <!-- View Mode & Shuffle Toggles -->
+        <div class="md:col-span-7 flex flex-wrap items-end gap-2 pt-1 md:pt-4">
+          <!-- View Mode Switch -->
+          <div class="inline-flex rounded-xl bg-slate-100 dark:bg-slate-800 p-1 border border-slate-200 dark:border-slate-700">
+            <button id="viewListBtn" type="button"
+              class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-white dark:bg-slate-700 text-indigo-600 dark:text-indigo-300 shadow-sm transition">
+              Lista completa
+            </button>
+            <button id="viewSingleBtn" type="button"
+              class="px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition">
+              Una a una
+            </button>
+          </div>
+
+          <!-- Shuffle Questions Button -->
+          <button id="shuffleQuestionsBtn" type="button"
+            class="px-3 py-2 rounded-xl text-xs font-semibold border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition flex items-center gap-1.5">
+            <svg class="w-3.5 h-3.5 text-indigo-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6M4 4l5 5" />
+            </svg>
+            <span id="shuffleQText">Orden normal</span>
+          </button>
+
+          <!-- Shuffle Options Toggle -->
+          <button id="shuffleOptionsBtn" type="button"
+            class="px-3 py-2 rounded-xl text-xs font-semibold border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition flex items-center gap-1.5">
+            <svg class="w-3.5 h-3.5 text-amber-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M7 16V4m0 0L3 8m4-4l4 4m6 0v12m0 0l4-4m-4 4l-4-4" />
+            </svg>
+            <span id="shuffleOptText">Opciones fijas</span>
+          </button>
+
+          <!-- Penalty Toggle (DAM 3 wrong = -1 right) -->
+          <button id="penaltyBtn" type="button" title="Activa o desactiva la penalización típica de examen tipo test (3 fallos restan 1 acierto)"
+            class="px-3 py-2 rounded-xl text-xs font-semibold border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition">
+            Sin penalización
+          </button>
+
+          <!-- Retry Mode Toggle -->
+          <button id="retryModeBtn" type="button" title="Permite volver a clicar otra opción si fallas"
+            class="px-3 py-2 rounded-xl text-xs font-semibold border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition">
+            Bloqueo al responder
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Confirmation Banner (replaces confirm() for Reset) -->
+    <div id="resetConfirmBanner" class="hidden mb-5 p-4 rounded-2xl bg-rose-50 dark:bg-rose-950/60 border border-rose-300 dark:border-rose-800 flex flex-wrap items-center justify-between gap-3">
+      <div class="text-sm font-medium text-rose-800 dark:text-rose-200">
+        ¿Seguro que quieres borrar todas tus respuestas y reiniciar el test desde cero?
+      </div>
+      <div class="flex items-center gap-2">
+        <button id="cancelResetBtn" type="button" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-300 dark:border-slate-700">
+          Cancelar
+        </button>
+        <button id="confirmResetBtn" type="button" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-rose-600 text-white hover:bg-rose-700">
+          Sí, reiniciar todo
+        </button>
+      </div>
+    </div>
+
+    <!-- Single Question Navigation Bar (Only visible in 'Una a una' mode) -->
+    <div id="singleNavTop" class="hidden mb-4 flex items-center justify-between gap-2 bg-white dark:bg-slate-900 p-3 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
+      <button id="prevQBtn" type="button"
+        class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 disabled:opacity-40 disabled:pointer-events-none transition flex items-center gap-1.5">
+        <span>← Anterior</span>
+      </button>
+      <div class="text-center">
+        <span id="singleCounter" class="font-mono text-xs sm:text-sm font-bold text-indigo-600 dark:text-indigo-400">
+          Pregunta 1 de 106
+        </span>
+        <p class="text-[11px] text-slate-400 hidden sm:block">Usa las flechas ← → del teclado o teclas A, B, C, D</p>
+      </div>
+      <button id="nextQBtn" type="button"
+        class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-indigo-600 text-white hover:bg-indigo-700 disabled:opacity-40 disabled:pointer-events-none transition flex items-center gap-1.5">
+        <span>Siguiente →</span>
+      </button>
+    </div>
+
+    <!-- Questions Container -->
+    <div id="questionsContainer" class="space-y-4"></div>
+
+    <!-- Single Question Bottom Nav -->
+    <div id="singleNavBottom" class="hidden mt-4 flex items-center justify-between gap-2">
+      <button id="prevQBtnBottom" type="button"
+        class="px-4 py-2.5 rounded-xl text-sm font-semibold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800 disabled:opacity-40 transition">
+        ← Anterior
+      </button>
+      <button id="nextQBtnBottom" type="button"
+        class="px-5 py-2.5 rounded-xl text-sm font-semibold bg-indigo-600 text-white hover:bg-indigo-700 disabled:opacity-40 transition">
+        Siguiente →
+      </button>
+    </div>
+
+    <!-- Empty State (e.g., when filtering 'Solo falladas' and there are 0 wrong answers) -->
+    <div id="emptyState" class="hidden text-center py-14 px-4 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800">
+      <div class="w-12 h-12 rounded-2xl bg-emerald-100 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400 mx-auto flex items-center justify-center mb-3">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+        </svg>
+      </div>
+      <h3 class="text-base font-bold mb-1" id="emptyStateTitle">¡No hay preguntas en este filtro!</h3>
+      <p class="text-sm text-slate-500 dark:text-slate-400 mb-4" id="emptyStateDesc">
+        Cambia el filtro superior para seguir practicando el test.
+      </p>
+      <button id="showAllFallbackBtn" type="button" class="px-4 py-2 rounded-xl text-xs font-semibold bg-indigo-600 text-white hover:bg-indigo-700 transition">
+        Ver todas las preguntas (106)
+      </button>
+    </div>
+
+    <!-- Final Summary Card (Shown at bottom of list when completed or anytime on demand) -->
+    <section id="summaryCard" class="mt-8 bg-gradient-to-br from-indigo-600 to-violet-700 text-white rounded-2xl p-5 sm:p-6 shadow-md">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <h2 class="text-lg font-extrabold tracking-tight">Resumen de progreso · UT2 Sistemas Informáticos</h2>
+          <p class="text-indigo-100 text-xs sm:text-sm mt-1" id="summaryText">
+            Responde a las preguntas haciendo clic sobre la opción correcta. Verás al instante si es Verdadero o Falso.
+          </p>
+        </div>
+        <div class="flex items-center gap-3 shrink-0">
+          <div class="bg-white/15 backdrop-blur-sm rounded-xl px-4 py-2 text-center">
+            <div class="text-[11px] uppercase tracking-wider text-indigo-100 font-semibold">Nota final</div>
+            <div class="font-mono text-2xl font-extrabold" id="summaryGrade">0.00</div>
+          </div>
+          <button id="reviewWrongQuickBtn" type="button"
+            class="px-4 py-3 rounded-xl text-xs font-bold bg-white text-indigo-700 hover:bg-indigo-50 transition shadow-sm">
+            Repasar falladas
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    /**
+     * COMPLETE QUESTION BANK (ALL 106 QUESTIONS)
+     * Exact text, sections, subsections, options (a, b, c, d), and verified answer key.
+     */
+    const QUESTIONS_DATA = [
+      // =========================================================================
+      // 1. ARQUITECTURA Y COMPONENTES DE UN SISTEMA INFORMÁTICO (Q1 - Q52)
+      // =========================================================================
+      // Sistema informático y modelo Von Neumann (1-6)
+      {
+        id: 1,
+        section: "sec1",
+        sectionName: "1. Arquitectura y componentes",
+        subsection: "Sistema informático y modelo Von Neumann",
+        question: "Un sistema informático está formado por:",
+        options: {
+          a: "Solo hardware y software",
+          b: "Hardware, software y personas",
+          c: "CPU, memoria y periféricos",
+          d: "SO y aplicaciones"
+        },
+        answer: "b"
+      },
+      {
+        id: 2,
+        section: "sec1",
+        sectionName: "1. Arquitectura y componentes",
+        subsection: "Sistema informático y modelo Von Neumann",
+        question: "El modelo de Von Neumann es de:",
+        options: {
+          a: "1642",
+          b: "1822",
+          c: "1945",
+          d: "1971"
+        },
+        answer: "c"
+      },
+      {
+        id: 3,
+        section: "sec1",
+        sectionName: "1. Arquitectura y componentes",
+        subsection: "Sistema informático y modelo Von Neumann",
+        question: "Los tres conceptos fundamentales de Von Neumann son:",
+        options: {
+          a: "Datos e instrucciones en memoria, acceso por direcciones y ejecución secuencial",
+          b: "Datos y programas en memorias separadas, acceso por nombre y ejecución paralela",
+          c: "Datos en disco, acceso por direcciones y ejecución aleatoria",
+          d: "Instrucciones en la ALU, acceso por bus y ejecución secuencial"
+        },
+        answer: "a"
+      },
+      {
+        id: 4,
+        section: "sec1",
+        sectionName: "1. Arquitectura y componentes",
+        subsection: "Sistema informático y modelo Von Neumann",
+        question: "En este modelo el programa se encuentra en:",
+        options: {
+          a: "La caché",
+          b: "El disco duro",
+          c: "La memoria principal",
+          d: "La UC"
+        },
+        answer: "c"
+      },
+      {
+        id: 5,
+        section: "sec1",
+        sectionName: "1. Arquitectura y componentes",
+        subsection: "Sistema informático y modelo Von Neumann",
+        question: "Es una unidad de entrada/salida:",
+        options: {
+          a: "Teclado",
+          b: "Tarjeta de red",
+          c: "Impresora",
+          d: "Ratón"
+        },
+        answer: "b"
+      },
+      {
+        id: 6,
+        section: "sec1",
+        sectionName: "1. Arquitectura y componentes",
+        subsection: "Sistema informático y modelo Von Neumann",
+        question: "Funcionamiento básico del modelo:",
+        options: {
+          a: "Se carga todo el programa en la ALU y se guarda en disco",
+          b: "Se ejecuta directamente desde el disco",
+          c: "Se envían los datos a pantalla y luego se procesan",
+          d: "Se busca el programa en memoria principal, se carga instrucción a instrucción en la CPU, se opera y el resultado vuelve a memoria"
+        },
+        answer: "d"
+      },
+
+      // CPU (7-20)
+      {
+        id: 7,
+        section: "sec1",
+        sectionName: "1. Arquitectura y componentes",
+        subsection: "CPU",
+        question: "La CPU está formada por:",
+        options: {
+          a: "RAM y ROM",
+          b: "ALU y memoria principal",
+          c: "ALU y UC, además de unos registros",
+          d: "Bus y caché"
+        },
+        answer: "c"
+      },
+      {
+        id: 8,
+        section: "sec1",
+        sectionName: "1. Arquitectura y componentes",
+        subsection: "CPU",
+        question: "En la ALU, el resultado de la operación se guarda en:",
+        options: {
+          a: "Registro de estado",
+          b: "Circuito operacional",
+          c: "Bus del sistema",
+          d: "Acumulador"
+        },
+        answer: "d"
+      },
+      {
+        id: 9,
+        section: "sec1",
+        sectionName: "1. Arquitectura y componentes",
+        subsection: "CPU",
+        question: "El registro de estado de la ALU almacena:",
+        options: {
+          a: "Los operandos",
+          b: "El resultado",
+          c: "El estado de la operación anterior",
+          d: "La dirección de la siguiente instrucción"
+        },
+        answer: "c"
+      },
+      {
+        id: 10,
+        section: "sec1",
+        sectionName: "1. Arquitectura y componentes",
+        subsection: "CPU",
+        question: "La unidad de control (UC):",
+        options: {
+          a: "Realiza las operaciones aritméticas",
+          b: "Organiza todo: extrae instrucciones de memoria y envía órdenes a la ALU y otros componentes",
+          c: "Guarda los datos muy usados",
+          d: "Almacena los programas"
+        },
+        answer: "b"
+      },
+      {
+        id: 11,
+        section: "sec1",
+        sectionName: "1. Arquitectura y componentes",
+        subsection: "CPU",
+        question: "Etapas de una instrucción, en orden:",
+        options: {
+          a: "Decodificación, búsqueda, ejecución, escritura",
+          b: "Búsqueda, ejecución, decodificación, escritura",
+          c: "Búsqueda, decodificación, ejecución, escritura del resultado",
+          d: "Ejecución, búsqueda, escritura, decodificación"
+        },
+        answer: "c"
+      },
+      {
+        id: 12,
+        section: "sec1",
+        sectionName: "1. Arquitectura y componentes",
+        subsection: "CPU",
+        question: "El juego de instrucciones incluye instrucciones de:",
+        options: {
+          a: "Solo aritmético-lógicas",
+          b: "Transferencia de datos, aritmético-lógicas, saltos y misceláneas",
+          c: "Solo transferencia y saltos",
+          d: "Entrada, salida y almacenamiento"
+        },
+        answer: "b"
+      },
+      {
+        id: 13,
+        section: "sec1",
+        sectionName: "1. Arquitectura y componentes",
+        subsection: "CPU",
+        question: "Arquitectura CISC:",
+        options: {
+          a: "Instrucciones simples, UC microprogramada",
+          b: "Instrucciones simples, UC cableada",
+          c: "Instrucciones complejas, UC cableada",
+          d: "Instrucciones complejas que tardan varios ciclos, UC microprogramada"
+        },
+        answer: "d"
+      },
+      {
+        id: 14,
+        section: "sec1",
+        sectionName: "1. Arquitectura y componentes",
+        subsection: "CPU",
+        question: "Arquitectura RISC:",
+        options: {
+          a: "Instrucciones complejas y varios ciclos",
+          b: "Instrucciones más sencillas, UC cableada y más rápida",
+          c: "Instrucciones complejas y UC microprogramada",
+          d: "Instrucciones sencillas, UC microprogramada y más lenta"
+        },
+        answer: "b"
+      },
+      {
+        id: 15,
+        section: "sec1",
+        sectionName: "1. Arquitectura y componentes",
+        subsection: "CPU",
+        question: "Direccionamiento inmediato:",
+        options: {
+          a: "Se indica la posición de memoria del operando",
+          b: "Se usan punteros",
+          c: "El operando se encuentra en la propia instrucción",
+          d: "La instrucción no tiene operandos"
+        },
+        answer: "c"
+      },
+      {
+        id: 16,
+        section: "sec1",
+        sectionName: "1. Arquitectura y componentes",
+        subsection: "CPU",
+        question: "ADD 0x001020 0x00ff00a es un direccionamiento:",
+        options: {
+          a: "Inmediato",
+          b: "Directo",
+          c: "Indirecto",
+          d: "Implícito"
+        },
+        answer: "b"
+      },
+      {
+        id: 17,
+        section: "sec1",
+        sectionName: "1. Arquitectura y componentes",
+        subsection: "CPU",
+        question: "Direccionamiento en el que la instrucción no tiene operandos:",
+        options: {
+          a: "Inmediato",
+          b: "Directo",
+          c: "Indirecto",
+          d: "Implícito"
+        },
+        answer: "d"
+      },
+      {
+        id: 18,
+        section: "sec1",
+        sectionName: "1. Arquitectura y componentes",
+        subsection: "CPU",
+        question: "El direccionamiento indirecto:",
+        options: {
+          a: "Incluye el operando en la instrucción",
+          b: "Usa punteros",
+          c: "No tiene operandos",
+          d: "Indica directamente la posición de memoria"
+        },
+        answer: "b"
+      },
+      {
+        id: 19,
+        section: "sec1",
+        sectionName: "1. Arquitectura y componentes",
+        subsection: "CPU",
+        question: "La memoria caché:",
+        options: {
+          a: "Almacena datos muy utilizados y la CPU la consulta antes que la RAM",
+          b: "Contiene el firmware",
+          c: "Es parte de la ALU",
+          d: "Es memoria virtual en disco"
+        },
+        answer: "a"
+      },
+      {
+        id: 20,
+        section: "sec1",
+        sectionName: "1. Arquitectura y componentes",
+        subsection: "CPU",
+        question: "Nivel de caché más rápido:",
+        options: {
+          a: "L3",
+          b: "L2",
+          c: "L1",
+          d: "Todos igual"
+        },
+        answer: "c"
+      },
+
+      // La memoria (21-29)
+      {
+        id: 21,
+        section: "sec1",
+        sectionName: "1. Arquitectura y componentes",
+        subsection: "La memoria",
+        question: "En la jerarquía de memorias, los niveles superiores son:",
+        options: {
+          a: "Lentos, baratos y de mucha capacidad",
+          b: "Rápidos, baratos y de mucha capacidad",
+          c: "Lentos, caros y de poca capacidad",
+          d: "Rápidos, caros y de poca capacidad"
+        },
+        answer: "d"
+      },
+      {
+        id: 22,
+        section: "sec1",
+        sectionName: "1. Arquitectura y componentes",
+        subsection: "La memoria",
+        question: "Orden de más rápida a más lenta:",
+        options: {
+          a: "Registros, caché, RAM, disco",
+          b: "Caché, registros, RAM, disco",
+          c: "RAM, caché, registros, disco",
+          d: "Registros, RAM, caché, disco"
+        },
+        answer: "a"
+      },
+      {
+        id: 23,
+        section: "sec1",
+        sectionName: "1. Arquitectura y componentes",
+        subsection: "La memoria",
+        question: "Tiempo de acceso de los registros:",
+        options: {
+          a: "30-200 ns",
+          b: "Hasta 10 ns",
+          c: "0,25-0,5 ns",
+          d: "Milisegundos"
+        },
+        answer: "c"
+      },
+      {
+        id: 24,
+        section: "sec1",
+        sectionName: "1. Arquitectura y componentes",
+        subsection: "La memoria",
+        question: "Memoria interna:",
+        options: {
+          a: "ROM y cintas",
+          b: "Registros, caché y RAM",
+          c: "Caché y SSD",
+          d: "RAM y discos ópticos"
+        },
+        answer: "b"
+      },
+      {
+        id: 25,
+        section: "sec1",
+        sectionName: "1. Arquitectura y componentes",
+        subsection: "La memoria",
+        question: "La memoria ROM:",
+        options: {
+          a: "Se borra al apagar",
+          b: "Está hecha de condensadores",
+          c: "Se graba una vez, no se borra al apagar y contiene el firmware",
+          d: "Es la memoria virtual"
+        },
+        answer: "c"
+      },
+      {
+        id: 26,
+        section: "sec1",
+        sectionName: "1. Arquitectura y componentes",
+        subsection: "La memoria",
+        question: "La memoria RAM:",
+        options: {
+          a: "Es no volátil",
+          b: "Es de solo lectura",
+          c: "Contiene el firmware",
+          d: "Se borra al desconectar"
+        },
+        answer: "d"
+      },
+      {
+        id: 27,
+        section: "sec1",
+        sectionName: "1. Arquitectura y componentes",
+        subsection: "La memoria",
+        question: "SRAM (estática) y DRAM (dinámica) están formadas, respectivamente, por:",
+        options: {
+          a: "Biestables y condensadores",
+          b: "Condensadores y biestables",
+          c: "Transistores y diodos",
+          d: "Diodos y condensadores"
+        },
+        answer: "a"
+      },
+      {
+        id: 28,
+        section: "sec1",
+        sectionName: "1. Arquitectura y componentes",
+        subsection: "La memoria",
+        question: "Memoria virtual:",
+        options: {
+          a: "Usa la RAM como si fuera un disco",
+          b: "Es una caché ampliada",
+          c: "Usa el disco duro como si fuera RAM; es mucho más lenta",
+          d: "Es una ROM modificable"
+        },
+        answer: "c"
+      },
+      {
+        id: 29,
+        section: "sec1",
+        sectionName: "1. Arquitectura y componentes",
+        subsection: "La memoria",
+        question: "En Linux la memoria virtual se llama:",
+        options: {
+          a: "BIOS",
+          b: "SWAP",
+          c: "Chipset",
+          d: "DMA"
+        },
+        answer: "b"
+      },
+
+      // Otros elementos (30-43)
+      {
+        id: 30,
+        section: "sec1",
+        sectionName: "1. Arquitectura y componentes",
+        subsection: "Otros elementos",
+        question: "La placa base:",
+        options: {
+          a: "Almacena datos de forma permanente",
+          b: "Ejecuta las instrucciones",
+          c: "Conecta todos los elementos (alimentación, zócalo, bancos de memoria, chipset, ranuras, BIOS, pila...)",
+          d: "Controla solo el audio"
+        },
+        answer: "c"
+      },
+      {
+        id: 31,
+        section: "sec1",
+        sectionName: "1. Arquitectura y componentes",
+        subsection: "Otros elementos",
+        question: "Tipos de zócalo:",
+        options: {
+          a: "PGA, LGA y ZIF",
+          b: "SATA, IDE y SCSI",
+          c: "DDR, SDRAM y DIMM",
+          d: "L1, L2 y L3"
+        },
+        answer: "a"
+      },
+      {
+        id: 32,
+        section: "sec1",
+        sectionName: "1. Arquitectura y componentes",
+        subsection: "Otros elementos",
+        question: "Sobre el zócalo se coloca el disipador con:",
+        options: {
+          a: "Grasa de silicona",
+          b: "Pasta térmica",
+          c: "Cinta adhesiva",
+          d: "Solo tornillos"
+        },
+        answer: "b"
+      },
+      {
+        id: 33,
+        section: "sec1",
+        sectionName: "1. Arquitectura y componentes",
+        subsection: "Otros elementos",
+        question: "Los bancos de memoria funcionan a la velocidad del módulo más lento; por ello:",
+        options: {
+          a: "Conviene mezclar fabricantes",
+          b: "Debe haber un solo módulo",
+          c: "Deben ser lo más distintos posible",
+          d: "Deben ser iguales"
+        },
+        answer: "d"
+      },
+      {
+        id: 34,
+        section: "sec1",
+        sectionName: "1. Arquitectura y componentes",
+        subsection: "Otros elementos",
+        question: "El chipset:",
+        options: {
+          a: "Es un único chip de la ALU",
+          b: "Es la ROM de la placa",
+          c: "Es un conjunto de chips que controlan la placa (Northbridge y Southbridge)",
+          d: "Es la pila de la placa"
+        },
+        answer: "c"
+      },
+      {
+        id: 35,
+        section: "sec1",
+        sectionName: "1. Arquitectura y componentes",
+        subsection: "Otros elementos",
+        question: "La BIOS:",
+        options: {
+          a: "Es RAM volátil",
+          b: "Es una ROM con el código que se ejecuta al arrancar; comprueba componentes y controla la E/S",
+          c: "Es el chipset",
+          d: "Es el disco de arranque"
+        },
+        answer: "b"
+      },
+      {
+        id: 36,
+        section: "sec1",
+        sectionName: "1. Arquitectura y componentes",
+        subsection: "Otros elementos",
+        question: "La BIOS está siempre alimentada gracias a:",
+        options: {
+          a: "El chipset",
+          b: "La fuente",
+          c: "La pila",
+          d: "El zócalo"
+        },
+        answer: "c"
+      },
+      {
+        id: 37,
+        section: "sec1",
+        sectionName: "1. Arquitectura y componentes",
+        subsection: "Otros elementos",
+        question: "La tarjeta gráfica:",
+        options: {
+          a: "Contiene la GPU y su memoria de vídeo, y no utiliza la CPU ni la RAM",
+          b: "Usa la RAM y la CPU para calcular",
+          c: "Solo puede ir en la placa",
+          d: "Solo contiene memoria ROM"
+        },
+        answer: "a"
+      },
+      {
+        id: 38,
+        section: "sec1",
+        sectionName: "1. Arquitectura y componentes",
+        subsection: "Otros elementos",
+        question: "Los periféricos pueden ser:",
+        options: {
+          a: "Solo de entrada o salida",
+          b: "Internos o externos",
+          c: "Volátiles o no volátiles",
+          d: "De entrada, de salida o de entrada/salida"
+        },
+        answer: "d"
+      },
+      {
+        id: 39,
+        section: "sec1",
+        sectionName: "1. Arquitectura y componentes",
+        subsection: "Otros elementos",
+        question: "Mecanismos de comunicación periférico-CPU:",
+        options: {
+          a: "E/S programada, interrupciones y DMA",
+          b: "Caché, SWAP y BIOS",
+          c: "PGA, LGA y ZIF",
+          d: "RAID 0, 1 y 5"
+        },
+        answer: "a"
+      },
+      {
+        id: 40,
+        section: "sec1",
+        sectionName: "1. Arquitectura y componentes",
+        subsection: "Otros elementos",
+        question: "En la E/S programada:",
+        options: {
+          a: "El periférico interrumpe a la CPU",
+          b: "La CPU decide cuándo se inicia la transferencia",
+          c: "El periférico accede directamente a memoria",
+          d: "Lo decide la BIOS"
+        },
+        answer: "b"
+      },
+      {
+        id: 41,
+        section: "sec1",
+        sectionName: "1. Arquitectura y componentes",
+        subsection: "Otros elementos",
+        question: "En las interrupciones:",
+        options: {
+          a: "La CPU decide cuándo transferir",
+          b: "El periférico accede directamente a memoria",
+          c: "El periférico inicia la transferencia interrumpiendo al procesador",
+          d: "Lo gestiona el chipset"
+        },
+        answer: "c"
+      },
+      {
+        id: 42,
+        section: "sec1",
+        sectionName: "1. Arquitectura y componentes",
+        subsection: "Otros elementos",
+        question: "DMA significa:",
+        options: {
+          a: "Dynamic Memory Access",
+          b: "Digital Media Adapter",
+          c: "Dispositivo de Memoria Auxiliar",
+          d: "Direct Memory Access (acceso directo a memoria)"
+        },
+        answer: "d"
+      },
+      {
+        id: 43,
+        section: "sec1",
+        sectionName: "1. Arquitectura y componentes",
+        subsection: "Otros elementos",
+        question: "Las memorias secundarias (disco duro, SSD, CD, DVD):",
+        options: {
+          a: "Son volátiles y rápidas",
+          b: "Son no volátiles, de mucha capacidad, más lentas y más baratas por byte",
+          c: "Son volátiles y caras",
+          d: "Forman la memoria interna"
+        },
+        answer: "b"
+      },
+
+      // RAID (44-52)
+      {
+        id: 44,
+        section: "sec1",
+        sectionName: "1. Arquitectura y componentes",
+        subsection: "RAID",
+        question: "RAID significa:",
+        options: {
+          a: "Random Access of Internal Data",
+          b: "Reduced Array of Instruction Disks",
+          c: "Redundant Array of Independent Disks (varios discos para rendimiento, capacidad o tolerancia a fallos)",
+          d: "Reserved Area for Immediate Data"
+        },
+        answer: "c"
+      },
+      {
+        id: 45,
+        section: "sec1",
+        sectionName: "1. Arquitectura y componentes",
+        subsection: "RAID",
+        question: "Un disco hot spare es:",
+        options: {
+          a: "Un disco en espera que sustituye al que falla",
+          b: "Un disco más rápido",
+          c: "Una copia en cinta",
+          d: "Una caché de discos"
+        },
+        answer: "a"
+      },
+      {
+        id: 46,
+        section: "sec1",
+        sectionName: "1. Arquitectura y componentes",
+        subsection: "RAID",
+        question: "RAID 0:",
+        options: {
+          a: "Espejo",
+          b: "Reparte los datos entre discos: mejora velocidad y capacidad, sin redundancia",
+          c: "Paridad distribuida",
+          d: "Doble paridad"
+        },
+        answer: "b"
+      },
+      {
+        id: 47,
+        section: "sec1",
+        sectionName: "1. Arquitectura y componentes",
+        subsection: "RAID",
+        question: "RAID 1:",
+        options: {
+          a: "Reparte datos sin redundancia",
+          b: "Doble paridad",
+          c: "Paridad distribuida",
+          d: "Espejo: redundante, mejora la lectura, pero se pierde espacio (2 × 1 TB → 1 TB)"
+        },
+        answer: "d"
+      },
+      {
+        id: 48,
+        section: "sec1",
+        sectionName: "1. Arquitectura y componentes",
+        subsection: "RAID",
+        question: "RAID 5 con 3 discos de 1 TB:",
+        options: {
+          a: "1 TB, ningún fallo",
+          b: "3 TB, ningún fallo",
+          c: "2 TB, resiste 1 fallo",
+          d: "2 TB, resiste 2 fallos"
+        },
+        answer: "c"
+      },
+      {
+        id: 49,
+        section: "sec1",
+        sectionName: "1. Arquitectura y componentes",
+        subsection: "RAID",
+        question: "RAID 6 con 4 discos de 1 TB:",
+        options: {
+          a: "3 TB y resiste 1 fallo",
+          b: "2 TB y resiste 2 fallos (doble paridad)",
+          c: "4 TB y ningún fallo",
+          d: "1 TB y resiste 3 fallos"
+        },
+        answer: "b"
+      },
+      {
+        id: 50,
+        section: "sec1",
+        sectionName: "1. Arquitectura y componentes",
+        subsection: "RAID",
+        question: "RAID 10:",
+        options: {
+          a: "RAID 0 y RAID 5 combinados: 3 TB",
+          b: "RAID 6 dentro de RAID 1: 2 TB",
+          c: "RAID 0 dentro de RAID 1: 4 TB",
+          d: "Un RAID 1 dentro de un RAID 0; con 4 discos de 1 TB → 2 TB"
+        },
+        answer: "d"
+      },
+      {
+        id: 51,
+        section: "sec1",
+        sectionName: "1. Arquitectura y componentes",
+        subsection: "RAID",
+        question: "¿Qué RAID no es redundante?",
+        options: {
+          a: "RAID 0",
+          b: "RAID 1",
+          c: "RAID 5",
+          d: "RAID 6"
+        },
+        answer: "a"
+      },
+      {
+        id: 52,
+        section: "sec1",
+        sectionName: "1. Arquitectura y componentes",
+        subsection: "RAID",
+        question: "Ventaja de RAID 5:",
+        options: {
+          a: "Duplica la velocidad de lectura y escritura",
+          b: "Tiene doble paridad",
+          c: "Permite lectura y escritura concurrentes, aunque no mejora la velocidad",
+          d: "No tiene redundancia"
+        },
+        answer: "c"
+      },
+
+      // =========================================================================
+      // 2. TEORÍA: FUNCIONAMIENTO DEL ORDENADOR (Q53 - Q91)
+      // =========================================================================
+      // Historia (53-63)
+      {
+        id: 53,
+        section: "sec2",
+        sectionName: "2. Teoría: funcionamiento del ordenador",
+        subsection: "Historia",
+        question: "En la prehistoria encontramos:",
+        options: {
+          a: "El ábaco chino y el quipu andino",
+          b: "Pascal y Leibniz",
+          c: "ENIAC y EDVAC",
+          d: "Babbage y Hollerith"
+        },
+        answer: "a"
+      },
+      {
+        id: 54,
+        section: "sec2",
+        sectionName: "2. Teoría: funcionamiento del ordenador",
+        subsection: "Historia",
+        question: "La máquina de Pascal es de:",
+        options: {
+          a: "1671",
+          b: "1642",
+          c: "1822",
+          d: "1944"
+        },
+        answer: "b"
+      },
+      {
+        id: 55,
+        section: "sec2",
+        sectionName: "2. Teoría: funcionamiento del ordenador",
+        subsection: "Historia",
+        question: "La máquina analítica de Babbage (1833) ya tenía:",
+        options: {
+          a: "Entrada/salida, memoria y unidad de control",
+          b: "Transistores",
+          c: "Microprocesador",
+          d: "Válvulas de vacío"
+        },
+        answer: "a"
+      },
+      {
+        id: 56,
+        section: "sec2",
+        sectionName: "2. Teoría: funcionamiento del ordenador",
+        subsection: "Historia",
+        question: "Hollerith:",
+        options: {
+          a: "Inventó el transistor",
+          b: "Inventó la válvula de vacío",
+          c: "Inventó el microprocesador",
+          d: "Inventó las tarjetas perforadas; su empresa acabó siendo IBM"
+        },
+        answer: "d"
+      },
+      {
+        id: 57,
+        section: "sec2",
+        sectionName: "2. Teoría: funcionamiento del ordenador",
+        subsection: "Historia",
+        question: "El MARK I sale en:",
+        options: {
+          a: "1822",
+          b: "1944",
+          c: "1964",
+          d: "1983"
+        },
+        answer: "b"
+      },
+      {
+        id: 58,
+        section: "sec2",
+        sectionName: "2. Teoría: funcionamiento del ordenador",
+        subsection: "Historia",
+        question: "1ª generación:",
+        options: {
+          a: "Transistores",
+          b: "Circuitos integrados",
+          c: "Válvulas de vacío (ENIAC, EDVAC, UNIVAC-I)",
+          d: "Microprocesador"
+        },
+        answer: "c"
+      },
+      {
+        id: 59,
+        section: "sec2",
+        sectionName: "2. Teoría: funcionamiento del ordenador",
+        subsection: "Historia",
+        question: "Quién ideó el programa almacenado:",
+        options: {
+          a: "Babbage",
+          b: "Hollerith",
+          c: "Pascal",
+          d: "Von Neumann"
+        },
+        answer: "d"
+      },
+      {
+        id: 60,
+        section: "sec2",
+        sectionName: "2. Teoría: funcionamiento del ordenador",
+        subsection: "Historia",
+        question: "2ª generación:",
+        options: {
+          a: "Transistores (IBM 1401) y lenguajes de alto nivel (Cobol, Fortran)",
+          b: "Válvulas de vacío",
+          c: "Microprocesador",
+          d: "Inteligencia artificial"
+        },
+        answer: "a"
+      },
+      {
+        id: 61,
+        section: "sec2",
+        sectionName: "2. Teoría: funcionamiento del ordenador",
+        subsection: "Historia",
+        question: "3ª generación:",
+        options: {
+          a: "Microprocesador",
+          b: "Circuitos integrados (IBM 370)",
+          c: "Transistores",
+          d: "Válvulas de vacío"
+        },
+        answer: "b"
+      },
+      {
+        id: 62,
+        section: "sec2",
+        sectionName: "2. Teoría: funcionamiento del ordenador",
+        subsection: "Historia",
+        question: "4ª generación:",
+        options: {
+          a: "Válvulas",
+          b: "Transistores",
+          c: "Circuitos integrados",
+          d: "Microprocesador (Intel 4004) y ordenadores personales"
+        },
+        answer: "d"
+      },
+      {
+        id: 63,
+        section: "sec2",
+        sectionName: "2. Teoría: funcionamiento del ordenador",
+        subsection: "Historia",
+        question: "5ª generación:",
+        options: {
+          a: "Válvulas de vacío",
+          b: "Intel 4004",
+          c: "Proyecto japonés: lenguaje natural, proceso en paralelo e inteligencia artificial",
+          d: "Tarjetas perforadas"
+        },
+        answer: "c"
+      },
+
+      // Arquitectura Von Neumann (64-78)
+      {
+        id: 64,
+        section: "sec2",
+        sectionName: "2. Teoría: funcionamiento del ordenador",
+        subsection: "Arquitectura Von Neumann",
+        question: "La CPU (procesador o microprocesador):",
+        options: {
+          a: "Solo almacena datos",
+          b: "Interpreta y ejecuta instrucciones, procesa los datos de entrada y los envía a salida; en ella reside la potencia del equipo",
+          c: "Es un periférico de salida",
+          d: "Es la memoria principal"
+        },
+        answer: "b"
+      },
+      {
+        id: 65,
+        section: "sec2",
+        sectionName: "2. Teoría: funcionamiento del ordenador",
+        subsection: "Arquitectura Von Neumann",
+        question: "Los registros:",
+        options: {
+          a: "Son memoria externa no volátil",
+          b: "Son memoria del disco duro",
+          c: "Son la ROM con el firmware",
+          d: "Son la memoria interna del micro; su tamaño (8, 16, 32... bits) indica su potencia"
+        },
+        answer: "d"
+      },
+      {
+        id: 66,
+        section: "sec2",
+        sectionName: "2. Teoría: funcionamiento del ordenador",
+        subsection: "Arquitectura Von Neumann",
+        question: "La UC extrae la instrucción de memoria con ayuda del ___ y la deja en el ___:",
+        options: {
+          a: "RI ... CP",
+          b: "CP ... RI",
+          c: "RDM ... RIM",
+          d: "Acumulador ... CP"
+        },
+        answer: "b"
+      },
+      {
+        id: 67,
+        section: "sec2",
+        sectionName: "2. Teoría: funcionamiento del ordenador",
+        subsection: "Arquitectura Von Neumann",
+        question: "Al terminar, la UC:",
+        options: {
+          a: "Borra el RI",
+          b: "Vacía el acumulador",
+          c: "Incrementa en 1 el CP",
+          d: "Apaga el reloj"
+        },
+        answer: "c"
+      },
+      {
+        id: 68,
+        section: "sec2",
+        sectionName: "2. Teoría: funcionamiento del ordenador",
+        subsection: "Arquitectura Von Neumann",
+        question: "Otras partes de la UC:",
+        options: {
+          a: "Decodificador de instrucciones, reloj y secuenciador",
+          b: "Bus, ALU y FPU",
+          c: "Caché L1, L2 y L3",
+          d: "Acumulador y registro de estado"
+        },
+        answer: "a"
+      },
+      {
+        id: 69,
+        section: "sec2",
+        sectionName: "2. Teoría: funcionamiento del ordenador",
+        subsection: "Arquitectura Von Neumann",
+        question: "La FPU:",
+        options: {
+          a: "Controla los periféricos",
+          b: "Es el coprocesador matemático: operaciones con decimales, trigonometría y logaritmos",
+          c: "Es la caché",
+          d: "Es el registro de instrucción"
+        },
+        answer: "b"
+      },
+      {
+        id: 70,
+        section: "sec2",
+        sectionName: "2. Teoría: funcionamiento del ordenador",
+        subsection: "Arquitectura Von Neumann",
+        question: "Son registros de control y estado:",
+        options: {
+          a: "Dirección, datos y condición",
+          b: "Acumulador",
+          c: "L1, L2, L3",
+          d: "CP, RI, RDM y RIM"
+        },
+        answer: "d"
+      },
+      {
+        id: 71,
+        section: "sec2",
+        sectionName: "2. Teoría: funcionamiento del ordenador",
+        subsection: "Arquitectura Von Neumann",
+        question: "Búsqueda de una instrucción:",
+        options: {
+          a: "La dirección del CP pasa al RIM, la instrucción se carga en el RDM y luego al RI",
+          b: "Se decodifica, se carga en el RI y después se pasa el CP al RDM",
+          c: "La dirección (CP) pasa al RDM, la instrucción se carga en el RIM, pasa al RI, se decodifica y se incrementa el CP",
+          d: "La instrucción pasa de la ALU al CP y luego a la RAM"
+        },
+        answer: "c"
+      },
+      {
+        id: 72,
+        section: "sec2",
+        sectionName: "2. Teoría: funcionamiento del ordenador",
+        subsection: "Arquitectura Von Neumann",
+        question: "Bus de datos:",
+        options: {
+          a: "Transmite direcciones",
+          b: "Intercambia datos entre la CPU y el resto, en paralelo; se mide en MHz/GHz y su tamaño en bits",
+          c: "Genera los impulsos de control",
+          d: "Transmite en serie"
+        },
+        answer: "b"
+      },
+      {
+        id: 73,
+        section: "sec2",
+        sectionName: "2. Teoría: funcionamiento del ordenador",
+        subsection: "Arquitectura Von Neumann",
+        question: "Un bus de direcciones de 10 bits direcciona:",
+        options: {
+          a: "10 posiciones",
+          b: "100",
+          c: "512",
+          d: "1024"
+        },
+        answer: "d"
+      },
+      {
+        id: 74,
+        section: "sec2",
+        sectionName: "2. Teoría: funcionamiento del ordenador",
+        subsection: "Arquitectura Von Neumann",
+        question: "El bus de control:",
+        options: {
+          a: "Selecciona la posición de memoria",
+          b: "Transporta los datos",
+          c: "Genera los impulsos que controlan el resto de elementos",
+          d: "Se mide en MHz"
+        },
+        answer: "c"
+      },
+      {
+        id: 75,
+        section: "sec2",
+        sectionName: "2. Teoría: funcionamiento del ordenador",
+        subsection: "Arquitectura Von Neumann",
+        question: "1 MB equivale a:",
+        options: {
+          a: "1 000 000 bytes",
+          b: "1 048 576 bytes",
+          c: "1 024 bytes",
+          d: "8 388 608 bytes"
+        },
+        answer: "b"
+      },
+      {
+        id: 76,
+        section: "sec2",
+        sectionName: "2. Teoría: funcionamiento del ordenador",
+        subsection: "Arquitectura Von Neumann",
+        question: "La RAM almacena:",
+        options: {
+          a: "Solo datos",
+          b: "Solo programas",
+          c: "Programas y datos",
+          d: "Solo el firmware"
+        },
+        answer: "c"
+      },
+      {
+        id: 77,
+        section: "sec2",
+        sectionName: "2. Teoría: funcionamiento del ordenador",
+        subsection: "Arquitectura Von Neumann",
+        question: "Tarjeta de red, módem y bluetooth son periféricos de:",
+        options: {
+          a: "Entrada",
+          b: "Salida",
+          c: "Almacenamiento",
+          d: "Comunicación"
+        },
+        answer: "d"
+      },
+      {
+        id: 78,
+        section: "sec2",
+        sectionName: "2. Teoría: funcionamiento del ordenador",
+        subsection: "Arquitectura Von Neumann",
+        question: "Disco duro, flash y blu-ray son periféricos de:",
+        options: {
+          a: "Entrada",
+          b: "Salida",
+          c: "Almacenamiento",
+          d: "Comunicación"
+        },
+        answer: "c"
+      },
+
+      // Software (79-87)
+      {
+        id: 79,
+        section: "sec2",
+        sectionName: "2. Teoría: funcionamiento del ordenador",
+        subsection: "Software",
+        question: "El software es:",
+        options: {
+          a: "Solo los programas",
+          b: "Los programas, reglas, documentación y datos que forman un sistema informático",
+          c: "Solo el SO",
+          d: "La parte física"
+        },
+        answer: "b"
+      },
+      {
+        id: 80,
+        section: "sec2",
+        sectionName: "2. Teoría: funcionamiento del ordenador",
+        subsection: "Software",
+        question: "Por su trabajo, el software es:",
+        options: {
+          a: "De sistema, de aplicación y de programación",
+          b: "Shareware, freeware y multimedia",
+          c: "CISC y RISC",
+          d: "Monotarea y multitarea"
+        },
+        answer: "a"
+      },
+      {
+        id: 81,
+        section: "sec2",
+        sectionName: "2. Teoría: funcionamiento del ordenador",
+        subsection: "Software",
+        question: "Un IDE es software:",
+        options: {
+          a: "De sistema",
+          b: "De aplicación",
+          c: "De programación",
+          d: "De uso específico"
+        },
+        answer: "c"
+      },
+      {
+        id: 82,
+        section: "sec2",
+        sectionName: "2. Teoría: funcionamiento del ordenador",
+        subsection: "Software",
+        question: "Sistemas operativos y controladores son software:",
+        options: {
+          a: "De aplicación",
+          b: "De sistema",
+          c: "De programación",
+          d: "Multimedia"
+        },
+        answer: "b"
+      },
+      {
+        id: 83,
+        section: "sec2",
+        sectionName: "2. Teoría: funcionamiento del ordenador",
+        subsection: "Software",
+        question: "Ofimática y contabilidad son software:",
+        options: {
+          a: "De sistema",
+          b: "De programación",
+          c: "De aplicación",
+          d: "Freeware"
+        },
+        answer: "c"
+      },
+      {
+        id: 84,
+        section: "sec2",
+        sectionName: "2. Teoría: funcionamiento del ordenador",
+        subsection: "Software",
+        question: "Shareware (ej. WinRAR):",
+        options: {
+          a: "Siempre gratis",
+          b: "Se prueba gratis y después hay que pagar",
+          c: "Sin restricciones",
+          d: "Hecho a medida"
+        },
+        answer: "b"
+      },
+      {
+        id: 85,
+        section: "sec2",
+        sectionName: "2. Teoría: funcionamiento del ordenador",
+        subsection: "Software",
+        question: "Freeware:",
+        options: {
+          a: "Se prueba y luego se paga",
+          b: "Texto, gráfico y sonido integrados",
+          c: "Se desarrolla a medida",
+          d: "Gratis, con licencia y algunas restricciones"
+        },
+        answer: "d"
+      },
+      {
+        id: 86,
+        section: "sec2",
+        sectionName: "2. Teoría: funcionamiento del ordenador",
+        subsection: "Software",
+        question: "El programa de un banco para controlar sus cuentas es software:",
+        options: {
+          a: "Específico",
+          b: "Multimedia",
+          c: "Freeware",
+          d: "Shareware"
+        },
+        answer: "a"
+      },
+      {
+        id: 87,
+        section: "sec2",
+        sectionName: "2. Teoría: funcionamiento del ordenador",
+        subsection: "Software",
+        question: "Software que integra texto, gráficos y sonido:",
+        options: {
+          a: "Específico",
+          b: "De sistema",
+          c: "Multimedia",
+          d: "Freeware"
+        },
+        answer: "c"
+      },
+
+      // Sistema operativo (88-91)
+      {
+        id: 88,
+        section: "sec2",
+        sectionName: "2. Teoría: funcionamiento del ordenador",
+        subsection: "Sistema operativo",
+        question: "El sistema operativo:",
+        options: {
+          a: "Lo forman la BIOS y el chipset",
+          b: "Lo forman la ALU y la UC",
+          c: "Controla el hardware, coordina procesos y periféricos, y tiene shell y kernel",
+          d: "Es solo la interfaz gráfica"
+        },
+        answer: "c"
+      },
+      {
+        id: 89,
+        section: "sec2",
+        sectionName: "2. Teoría: funcionamiento del ordenador",
+        subsection: "Sistema operativo",
+        question: "La parte de usuario del SO es el ___ y la de hardware el ___:",
+        options: {
+          a: "Kernel ... shell",
+          b: "Shell ... kernel",
+          c: "BIOS ... shell",
+          d: "Shell ... BIOS"
+        },
+        answer: "b"
+      },
+      {
+        id: 90,
+        section: "sec2",
+        sectionName: "2. Teoría: funcionamiento del ordenador",
+        subsection: "Sistema operativo",
+        question: "Los SO se clasifican en:",
+        options: {
+          a: "Shareware, freeware...",
+          b: "SRAM y DRAM",
+          c: "PGA, LGA y ZIF",
+          d: "Monotarea/multitarea, monousuario/multiusuario, uniproceso/multiproceso y de red/distribuido"
+        },
+        answer: "d"
+      },
+      {
+        id: 91,
+        section: "sec2",
+        sectionName: "2. Teoría: funcionamiento del ordenador",
+        subsection: "Sistema operativo",
+        question: "Red vs distribuido:",
+        options: {
+          a: "En ambos el usuario ignora dónde están los recursos",
+          b: "En los de red el usuario no sabe dónde están los recursos y en los distribuidos sí",
+          c: "En los de red el usuario sabe dónde están los recursos; en los distribuidos los usa como si fueran locales",
+          d: "Los distribuidos solo admiten un usuario"
+        },
+        answer: "c"
+      },
+
+      // =========================================================================
+      // 3. RIESGOS LABORALES (Q92 - Q106)
+      // =========================================================================
+      // Normativa (92-95)
+      {
+        id: 92,
+        section: "sec3",
+        sectionName: "3. Riesgos laborales",
+        subsection: "Normativa",
+        question: "La norma principal es:",
+        options: {
+          a: "Ley 54/2003",
+          b: "RD 39/1997",
+          c: "RD 171/2004",
+          d: "Ley 31/1995 de prevención de riesgos laborales"
+        },
+        answer: "d"
+      },
+      {
+        id: 93,
+        section: "sec3",
+        sectionName: "3. Riesgos laborales",
+        subsection: "Normativa",
+        question: "El RD 39/1997:",
+        options: {
+          a: "Reforma el marco normativo",
+          b: "Aprueba el Reglamento de los Servicios de Prevención",
+          c: "Desarrolla el artículo 24",
+          d: "Es la ley principal"
+        },
+        answer: "b"
+      },
+      {
+        id: 94,
+        section: "sec3",
+        sectionName: "3. Riesgos laborales",
+        subsection: "Normativa",
+        question: "El RD 171/2004:",
+        options: {
+          a: "Regula los servicios de prevención",
+          b: "Reforma el marco normativo",
+          c: "Desarrolla el artículo 24 de la Ley 31/1995",
+          d: "Crea la Inspección de Trabajo"
+        },
+        answer: "c"
+      },
+      {
+        id: 95,
+        section: "sec3",
+        sectionName: "3. Riesgos laborales",
+        subsection: "Normativa",
+        question: "La Ley 54/2003:",
+        options: {
+          a: "Regula servicios de prevención",
+          b: "Desarrolla el artículo 24",
+          c: "Es la ley principal",
+          d: "Reforma el marco normativo de la prevención"
+        },
+        answer: "d"
+      },
+
+      // Derechos del trabajador (96-101)
+      {
+        id: 96,
+        section: "sec3",
+        sectionName: "3. Riesgos laborales",
+        subsection: "Derechos del trabajador",
+        question: "¿Cuál NO está entre sus derechos?",
+        options: {
+          a: "Información de los riesgos",
+          b: "Formación en prevención",
+          c: "Vigilancia periódica de la salud",
+          d: "Cobrar un plus por cada riesgo"
+        },
+        answer: "d"
+      },
+      {
+        id: 97,
+        section: "sec3",
+        sectionName: "3. Riesgos laborales",
+        subsection: "Derechos del trabajador",
+        question: "Puede suspender la actividad ante:",
+        options: {
+          a: "Cualquier riesgo leve",
+          b: "Riesgo grave e inminente",
+          c: "Nunca",
+          d: "Solo con permiso del jefe"
+        },
+        answer: "b"
+      },
+      {
+        id: 98,
+        section: "sec3",
+        sectionName: "3. Riesgos laborales",
+        subsection: "Derechos del trabajador",
+        question: "Consulta y participación:",
+        options: {
+          a: "Mediante la Inspección",
+          b: "Solo por correo",
+          c: "A través de comités de seguridad y representantes",
+          d: "No existe"
+        },
+        answer: "c"
+      },
+      {
+        id: 99,
+        section: "sec3",
+        sectionName: "3. Riesgos laborales",
+        subsection: "Derechos del trabajador",
+        question: "Los EPI:",
+        options: {
+          a: "Los paga el trabajador",
+          b: "Solo si lo pide la Inspección",
+          c: "No incluyen formación de uso",
+          d: "La empresa los da gratis y enseña a usarlos"
+        },
+        answer: "d"
+      },
+      {
+        id: 100,
+        section: "sec3",
+        sectionName: "3. Riesgos laborales",
+        subsection: "Derechos del trabajador",
+        question: "Denuncia de riesgos:",
+        options: {
+          a: "Ante sus superiores o ante la Inspección de Trabajo",
+          b: "Solo ante la policía",
+          c: "Solo ante el comité",
+          d: "No puede denunciar"
+        },
+        answer: "a"
+      },
+      {
+        id: 101,
+        section: "sec3",
+        sectionName: "3. Riesgos laborales",
+        subsection: "Derechos del trabajador",
+        question: "Respecto a la no discriminación:",
+        options: {
+          a: "Pueden ser sancionados",
+          b: "Pueden ser trasladados",
+          c: "No pueden ser discriminados ni sufrir represalias por exigir sus derechos",
+          d: "Pierden el EPI"
+        },
+        answer: "c"
+      },
+
+      // Puesto de trabajo con ordenador (102-106)
+      {
+        id: 102,
+        section: "sec3",
+        sectionName: "3. Riesgos laborales",
+        subsection: "Puesto de trabajo con ordenador",
+        question: "Pantalla:",
+        options: {
+          a: "Fija y sin regulación",
+          b: "Orientable e inclinable, brillo y contraste regulables y sin reflejos",
+          c: "Con reflejos para más claridad",
+          d: "Pegada al teclado"
+        },
+        answer: "b"
+      },
+      {
+        id: 103,
+        section: "sec3",
+        sectionName: "3. Riesgos laborales",
+        subsection: "Puesto de trabajo con ordenador",
+        question: "Teclado:",
+        options: {
+          a: "Fijo a la pantalla",
+          b: "Sin espacio delante",
+          c: "Siempre horizontal",
+          d: "Inclinable, separado de la pantalla y con espacio delante para apoyar brazos y manos"
+        },
+        answer: "d"
+      },
+      {
+        id: 104,
+        section: "sec3",
+        sectionName: "3. Riesgos laborales",
+        subsection: "Puesto de trabajo con ordenador",
+        question: "Mesa:",
+        options: {
+          a: "De tamaño pequeño",
+          b: "De altura fija",
+          c: "Dimensiones suficientes y colocación flexible de pantalla, teclado y documentos",
+          d: "Sin espacio para accesorios"
+        },
+        answer: "c"
+      },
+      {
+        id: 105,
+        section: "sec3",
+        sectionName: "3. Riesgos laborales",
+        subsection: "Puesto de trabajo con ordenador",
+        question: "Silla:",
+        options: {
+          a: "Con ruedas bloqueadas",
+          b: "Estable, regulable en altura y cómoda",
+          c: "Siempre fija",
+          d: "Sin respaldo"
+        },
+        answer: "b"
+      },
+      {
+        id: 106,
+        section: "sec3",
+        sectionName: "3. Riesgos laborales",
+        subsection: "Puesto de trabajo con ordenador",
+        question: "Entorno:",
+        options: {
+          a: "Iluminación adecuada sin reflejos, ruido que no perturbe, y temperatura y humedad adecuadas",
+          b: "Iluminación intensa con reflejos",
+          c: "Ruido ambiente alto",
+          d: "Espacio justo"
+        },
+        answer: "a"
+      }
+    ];
+
+    // =========================================================================
+    // APPLICATION STATE
+    // =========================================================================
+    const state = {
+      userAnswers: {},        // { [questionId]: 'a' | 'b' | 'c' | 'd' }
+      filter: 'all',          // 'all' | 'sec1' | 'sec2' | 'sec3' | 'wrong' | 'unanswered'
+      viewMode: 'list',       // 'list' | 'single'
+      singleIndex: 0,         // current index in filteredQuestions
+      shuffleQuestions: false,
+      shuffleOptions: false,
+      penaltyMode: false,     // true => 3 wrong answers subtract 1 correct answer
+      allowRetry: false,      // true => user can re-click after wrong answer
+      questionOrder: QUESTIONS_DATA.map(q => q.id),
+      optionOrders: {}        // { [questionId]: ['a', 'b', 'c', 'd'] }
+    };
+
+    // Initialize default option orders
+    QUESTIONS_DATA.forEach(q => {
+      state.optionOrders[q.id] = ['a', 'b', 'c', 'd'];
+    });
+
+    // Load saved progress from localStorage if available
+    try {
+      const saved = localStorage.getItem('ut2_dam_quiz_state_v1');
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (parsed && typeof parsed.userAnswers === 'object') {
+          state.userAnswers = parsed.userAnswers;
+        }
+        if (typeof parsed.penaltyMode === 'boolean') state.penaltyMode = parsed.penaltyMode;
+        if (typeof parsed.allowRetry === 'boolean') state.allowRetry = parsed.allowRetry;
+      }
+    } catch (e) {
+      console.warn('No se pudo cargar progreso previo:', e);
+    }
+
+    function saveProgress() {
+      try {
+        localStorage.setItem('ut2_dam_quiz_state_v1', JSON.stringify({
+          userAnswers: state.userAnswers,
+          penaltyMode: state.penaltyMode,
+          allowRetry: state.allowRetry
+        }));
+      } catch (e) {
+        // Ignore storage errors
+      }
+    }
+
+    // =========================================================================
+    // HELPER FUNCTIONS
+    // =========================================================================
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function getQuestionById(id) {
+      return QUESTIONS_DATA.find(q => q.id === id);
+    }
+
+    function getOrderedQuestions() {
+      return state.questionOrder.map(id => getQuestionById(id));
+    }
+
+    function getFilteredQuestions() {
+      const ordered = getOrderedQuestions();
+      return ordered.filter(q => {
+        const userAns = state.userAnswers[q.id];
+        if (state.filter === 'all') return true;
+        if (state.filter === 'sec1' || state.filter === 'sec2' || state.filter === 'sec3') {
+          return q.section === state.filter;
+        }
+        if (state.filter === 'wrong') {
+          return userAns !== undefined && userAns !== q.answer;
+        }
+        if (state.filter === 'unanswered') {
+          return userAns === undefined;
+        }
+        return true;
+      });
+    }
+
+    // =========================================================================
+    // SCOREBOARD & STATS UPDATE
+    // =========================================================================
+    function updateScoreboard() {
+      const total = QUESTIONS_DATA.length;
+      let answered = 0;
+      let correct = 0;
+      let wrong = 0;
+
+      QUESTIONS_DATA.forEach(q => {
+        const ans = state.userAnswers[q.id];
+        if (ans !== undefined) {
+          answered++;
+          if (ans === q.answer) {
+            correct++;
+          } else {
+            wrong++;
+          }
+        }
+      });
+
+      // Grade calculation over 10
+      let rawScore = correct;
+      if (state.penaltyMode) {
+        rawScore = Math.max(0, correct - (wrong / 3));
+      }
+      const grade = (rawScore / total) * 10;
+
+      document.getElementById('statAnswered').textContent = `${answered} / ${total}`;
+      document.getElementById('statCorrect').textContent = correct;
+      document.getElementById('statWrong').textContent = wrong;
+      document.getElementById('statGrade').textContent = grade.toFixed(2);
+      document.getElementById('summaryGrade').textContent = grade.toFixed(2);
+
+      document.getElementById('gradeLabel').textContent = state.penaltyMode
+        ? 'Nota (-1/3 fallos)'
+        : 'Nota (s/10)';
+
+      // Update progress bars
+      const correctPct = (correct / total) * 100;
+      const wrongPct = (wrong / total) * 100;
+      document.getElementById('progressCorrectBar').style.width = `${correctPct}%`;
+      document.getElementById('progressWrongBar').style.width = `${wrongPct}%`;
+
+      // Update summary card message
+      const summaryText = document.getElementById('summaryText');
+      if (answered === 0) {
+        summaryText.textContent = "Responde a las preguntas haciendo clic sobre la opción correcta. Verás al instante si es Verdadero o Falso.";
+      } else if (answered < total) {
+        summaryText.textContent = `Llevas ${answered} de ${total} preguntas respondidas (${correct} aciertos y ${wrong} fallos). ¡Sigue así!`;
+      } else {
+        summaryText.textContent = `¡Test completado! Has acertado ${correct} de ${total} preguntas con ${wrong} fallos.`;
+      }
+
+      // Update Filter dropdown label for wrong count
+      const wrongOption = document.querySelector('#topicFilter option[value="wrong"]');
+      if (wrongOption) {
+        wrongOption.textContent = `Solo falladas (${wrong})`;
+      }
+      const unansweredOption = document.querySelector('#topicFilter option[value="unanswered"]');
+      if (unansweredOption) {
+        unansweredOption.textContent = `Pendientes por responder (${total - answered})`;
+      }
+    }
+
+    // =========================================================================
+    // RENDERING QUESTIONS
+    // =========================================================================
+    function createQuestionCardHTML(q) {
+      const userAns = state.userAnswers[q.id];
+      const isAnswered = userAns !== undefined;
+      const isCorrect = isAnswered && userAns === q.answer;
+      const optKeys = state.optionOrders[q.id] || ['a', 'b', 'c', 'd'];
+
+      // Card border styling based on status
+      let cardBorderClass = "border-slate-200 dark:border-slate-800";
+      if (isAnswered) {
+        cardBorderClass = isCorrect
+          ? "border-emerald-400/80 dark:border-emerald-700/80 ring-1 ring-emerald-500/20"
+          : "border-rose-400/80 dark:border-rose-700/80 ring-1 ring-rose-500/20";
+      }
+
+      // Instant Verdadero / Falso Feedback Banner
+      let feedbackHTML = "";
+      if (isAnswered) {
+        if (isCorrect) {
+          feedbackHTML = `
+            <div class="feedback-badge mt-3.5 px-3.5 py-2.5 rounded-xl bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-800/80 flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2 text-emerald-800 dark:text-emerald-200 font-bold text-xs sm:text-sm">
+                <span class="w-5 h-5 rounded-full bg-emerald-600 text-white flex items-center justify-center text-xs shrink-0">✓</span>
+                <span>VERDADERO · ¡Respuesta correcta!</span>
+              </div>
+              <span class="font-mono text-xs font-semibold text-emerald-700 dark:text-emerald-300 uppercase">Opción ${q.answer})</span>
+            </div>
+          `;
+        } else {
+          feedbackHTML = `
+            <div class="feedback-badge mt-3.5 px-3.5 py-2.5 rounded-xl bg-rose-50 dark:bg-rose-950/60 border border-rose-200 dark:border-rose-800/80 flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2 text-rose-800 dark:text-rose-200 font-bold text-xs sm:text-sm">
+                <span class="w-5 h-5 rounded-full bg-rose-600 text-white flex items-center justify-center text-xs shrink-0">✗</span>
+                <span>FALSO · Respuesta incorrecta</span>
+              </div>
+              <span class="font-mono text-xs font-bold text-emerald-700 dark:text-emerald-300 bg-emerald-100/80 dark:bg-emerald-900/50 px-2 py-0.5 rounded-md">
+                Correcta: ${q.answer.toUpperCase()})
+              </span>
+            </div>
+          `;
+        }
+      }
+
+      // Build Options HTML
+      const displayLetters = ['a', 'b', 'c', 'd'];
+      const optionsHTML = optKeys.map((origKey, idx) => {
+        const displayLabel = state.shuffleOptions ? displayLetters[idx] : origKey;
+        const optionText = q.options[origKey];
+
+        let btnClasses = "border-slate-200 dark:border-slate-700/90 bg-slate-50/70 dark:bg-slate-800/60 hover:bg-indigo-50/70 dark:hover:bg-slate-800 hover:border-indigo-300 dark:hover:border-indigo-600 text-slate-800 dark:text-slate-100";
+        let badgeClasses = "bg-white dark:bg-slate-700 text-slate-700 dark:text-slate-200 border-slate-300 dark:border-slate-600";
+        let statusIcon = "";
+
+        if (isAnswered) {
+          if (origKey === q.answer) {
+            // Always highlight the true correct answer in green once answered
+            btnClasses = "border-emerald-500 dark:border-emerald-500 bg-emerald-50/90 dark:bg-emerald-950/50 text-emerald-950 dark:text-emerald-100 font-medium shadow-sm";
+            badgeClasses = "bg-emerald-600 text-white border-emerald-600";
+            statusIcon = `<span class="ml-auto text-xs font-extrabold text-emerald-700 dark:text-emerald-300 shrink-0 pl-2">✓ Verdadero</span>`;
+          } else if (origKey === userAns && origKey !== q.answer) {
+            // Highlight the user's wrong choice in red
+            btnClasses = "border-rose-500 dark:border-rose-500 bg-rose-50/90 dark:bg-rose-950/50 text-rose-950 dark:text-rose-100 font-medium";
+            badgeClasses = "bg-rose-600 text-white border-rose-600";
+            statusIcon = `<span class="ml-auto text-xs font-extrabold text-rose-700 dark:text-rose-300 shrink-0 pl-2">✗ Falso</span>`;
+          } else {
+            // Dim remaining unselected wrong options
+            btnClasses = "border-slate-200/70 dark:border-slate-800 bg-slate-50/40 dark:bg-slate-900/40 text-slate-400 dark:text-slate-500 opacity-70";
+            badgeClasses = "bg-slate-100 dark:bg-slate-800 text-slate-400 dark:text-slate-500 border-slate-200 dark:border-slate-700";
+          }
+        }
+
+        const isDisabled = isAnswered && !state.allowRetry;
+
+        return `
+          <button
+            type="button"
+            data-qid="${q.id}"
+            data-opt="${origKey}"
+            ${isDisabled ? 'disabled' : ''}
+            class="option-btn w-full text-left px-3.5 py-2.5 sm:py-3 rounded-xl border ${btnClasses} flex items-center gap-3 cursor-pointer disabled:cursor-default"
+          >
+            <span class="w-6 h-6 rounded-lg border ${badgeClasses} font-mono text-xs font-bold flex items-center justify-center uppercase shrink-0">
+              ${displayLabel}
+            </span>
+            <span class="text-xs sm:text-sm leading-snug">${optionText}</span>
+            ${statusIcon}
+          </button>
+        `;
+      }).join('');
+
+      return `
+        <article id="q-card-${q.id}" class="bg-white dark:bg-slate-900 rounded-2xl border ${cardBorderClass} p-4 sm:p-5 shadow-sm transition-colors">
+          <!-- Meta Header: Number + Section/Subsection -->
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+            <div class="flex items-center gap-2">
+              <span class="font-mono text-xs font-extrabold px-2.5 py-1 rounded-lg bg-indigo-50 dark:bg-indigo-950/70 text-indigo-700 dark:text-indigo-300 border border-indigo-200/70 dark:border-indigo-800/70">
+                #${q.id}
+              </span>
+              <span class="text-[11px] sm:text-xs font-medium text-slate-500 dark:text-slate-400">
+                ${q.sectionName} · <span class="text-slate-700 dark:text-slate-300 font-semibold">${q.subsection}</span>
+              </span>
+            </div>
+            ${isAnswered ? `
+              <button type="button" data-clear-qid="${q.id}" title="Borrar respuesta de esta pregunta"
+                class="text-[11px] font-medium text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 underline">
+                Limpiar
+              </button>
+            ` : ''}
+          </div>
+
+          <!-- Question Prompt -->
+          <h3 class="text-sm sm:text-base font-bold text-slate-900 dark:text-white leading-snug mb-3.5">
+            ${q.question}
+          </h3>
+
+          <!-- Options Grid -->
+          <div class="grid grid-cols-1 gap-2">
+            ${optionsHTML}
+          </div>
+
+          <!-- Instant Feedback Banner -->
+          ${feedbackHTML}
+        </article>
+      `;
+    }
+
+    function render() {
+      updateScoreboard();
+
+      const filtered = getFilteredQuestions();
+      const container = document.getElementById('questionsContainer');
+      const emptyState = document.getElementById('emptyState');
+      const singleNavTop = document.getElementById('singleNavTop');
+      const singleNavBottom = document.getElementById('singleNavBottom');
+
+      if (filtered.length === 0) {
+        container.innerHTML = '';
+        emptyState.classList.remove('hidden');
+        singleNavTop.classList.add('hidden');
+        singleNavBottom.classList.add('hidden');
+        return;
+      }
+
+      emptyState.classList.add('hidden');
+
+      if (state.viewMode === 'single') {
+        // Clamp singleIndex
+        if (state.singleIndex >= filtered.length) state.singleIndex = filtered.length - 1;
+        if (state.singleIndex < 0) state.singleIndex = 0;
+
+        singleNavTop.classList.remove('hidden');
+        singleNavBottom.classList.remove('hidden');
+
+        const currentQ = filtered[state.singleIndex];
+        container.innerHTML = createQuestionCardHTML(currentQ);
+
+        document.getElementById('singleCounter').textContent =
+          `Pregunta ${state.singleIndex + 1} de ${filtered.length} (Nº ${currentQ.id})`;
+
+        const isFirst = state.singleIndex === 0;
+        const isLast = state.singleIndex === filtered.length - 1;
+        document.getElementById('prevQBtn').disabled = isFirst;
+        document.getElementById('prevQBtnBottom').disabled = isFirst;
+        document.getElementById('nextQBtn').disabled = isLast;
+        document.getElementById('nextQBtnBottom').disabled = isLast;
+      } else {
+        singleNavTop.classList.add('hidden');
+        singleNavBottom.classList.add('hidden');
+
+        // Render all filtered questions with section dividers when in default order & 'all' filter
+        let html = '';
+        let lastSubsection = '';
+
+        filtered.forEach(q => {
+          if (!state.shuffleQuestions && state.filter === 'all' && q.subsection !== lastSubsection) {
+            lastSubsection = q.subsection;
+            html += `
+              <div class="pt-3 pb-1 px-1 flex items-center gap-2">
+                <div class="h-px bg-slate-200 dark:bg-slate-800 flex-1"></div>
+                <span class="text-xs font-extrabold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">
+                  ${q.sectionName} — ${q.subsection}
+                </span>
+                <div class="h-px bg-slate-200 dark:bg-slate-800 flex-1"></div>
+              </div>
+            `;
+          }
+          html += createQuestionCardHTML(q);
+        });
+
+        container.innerHTML = html;
+      }
+    }
+
+    // =========================================================================
+    // EVENT HANDLERS
+    // =========================================================================
+    // Delegate option clicks & individual clear clicks
+    document.getElementById('questionsContainer').addEventListener('click', (e) => {
+      const clearBtn = e.target.closest('[data-clear-qid]');
+      if (clearBtn) {
+        const qid = Number(clearBtn.getAttribute('data-clear-qid'));
+        delete state.userAnswers[qid];
+        saveProgress();
+        render();
+        return;
+      }
+
+      const btn = e.target.closest('.option-btn');
+      if (!btn || btn.disabled) return;
+
+      const qid = Number(btn.getAttribute('data-qid'));
+      const selectedOpt = btn.getAttribute('data-opt');
+
+      state.userAnswers[qid] = selectedOpt;
+      saveProgress();
+
+      // Re-render card efficiently or full view
+      if (state.viewMode === 'single') {
+        render();
+      } else {
+        const cardEl = document.getElementById(`q-card-${qid}`);
+        const qObj = getQuestionById(qid);
+        if (cardEl && qObj) {
+          cardEl.outerHTML = createQuestionCardHTML(qObj);
+        }
+        updateScoreboard();
+      }
+    });
+
+    // Topic Filter
+    document.getElementById('topicFilter').addEventListener('change', (e) => {
+      state.filter = e.target.value;
+      state.singleIndex = 0;
+      render();
+    });
+
+    document.getElementById('showAllFallbackBtn').addEventListener('click', () => {
+      state.filter = 'all';
+      document.getElementById('topicFilter').value = 'all';
+      state.singleIndex = 0;
+      render();
+    });
+
+    document.getElementById('reviewWrongQuickBtn').addEventListener('click', () => {
+      state.filter = 'wrong';
+      document.getElementById('topicFilter').value = 'wrong';
+      state.singleIndex = 0;
+      render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    // View Mode Toggles
+    const viewListBtn = document.getElementById('viewListBtn');
+    const viewSingleBtn = document.getElementById('viewSingleBtn');
+
+    function setViewMode(mode) {
+      state.viewMode = mode;
+      if (mode === 'list') {
+        viewListBtn.className = "px-3 py-1.5 rounded-lg text-xs font-semibold bg-white dark:bg-slate-700 text-indigo-600 dark:text-indigo-300 shadow-sm transition";
+        viewSingleBtn.className = "px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition";
+      } else {
+        viewSingleBtn.className = "px-3 py-1.5 rounded-lg text-xs font-semibold bg-white dark:bg-slate-700 text-indigo-600 dark:text-indigo-300 shadow-sm transition";
+        viewListBtn.className = "px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition";
+      }
+      render();
+    }
+
+    viewListBtn.addEventListener('click', () => setViewMode('list'));
+    viewSingleBtn.addEventListener('click', () => setViewMode('single'));
+
+    // Single Mode Navigation
+    function goPrev() {
+      if (state.singleIndex > 0) {
+        state.singleIndex--;
+        render();
+      }
+    }
+    function goNext() {
+      const filtered = getFilteredQuestions();
+      if (state.singleIndex < filtered.length - 1) {
+        state.singleIndex++;
+        render();
+      }
+    }
+
+    document.getElementById('prevQBtn').addEventListener('click', goPrev);
+    document.getElementById('prevQBtnBottom').addEventListener('click', goPrev);
+    document.getElementById('nextQBtn').addEventListener('click', goNext);
+    document.getElementById('nextQBtnBottom').addEventListener('click', goNext);
+
+    // Keyboard shortcuts for Single Mode (Left/Right arrows & A/B/C/D)
+    document.addEventListener('keydown', (e) => {
+      if (state.viewMode !== 'single') return;
+      if (e.target.tagName === 'SELECT' || e.target.tagName === 'INPUT') return;
+
+      if (e.key === 'ArrowLeft') {
+        goPrev();
+      } else if (e.key === 'ArrowRight') {
+        goNext();
+      } else if (['a', 'b', 'c', 'd', 'A', 'B', 'C', 'D'].includes(e.key)) {
+        const filtered = getFilteredQuestions();
+        const currentQ = filtered[state.singleIndex];
+        if (!currentQ) return;
+        const alreadyAnswered = state.userAnswers[currentQ.id] !== undefined;
+        if (alreadyAnswered && !state.allowRetry) return;
+
+        const idx = ['a', 'b', 'c', 'd'].indexOf(e.key.toLowerCase());
+        const optOrder = state.optionOrders[currentQ.id] || ['a', 'b', 'c', 'd'];
+        const mappedOpt = optOrder[idx];
+        if (mappedOpt) {
+          state.userAnswers[currentQ.id] = mappedOpt;
+          saveProgress();
+          render();
+        }
+      }
+    });
+
+    // Shuffle Questions Toggle
+    document.getElementById('shuffleQuestionsBtn').addEventListener('click', () => {
+      state.shuffleQuestions = !state.shuffleQuestions;
+      const label = document.getElementById('shuffleQText');
+      if (state.shuffleQuestions) {
+        state.questionOrder = shuffleArray(QUESTIONS_DATA.map(q => q.id));
+        label.textContent = "Preguntas mezcladas";
+      } else {
+        state.questionOrder = QUESTIONS_DATA.map(q => q.id);
+        label.textContent = "Orden normal";
+      }
+      state.singleIndex = 0;
+      render();
+    });
+
+    // Shuffle Options Toggle
+    document.getElementById('shuffleOptionsBtn').addEventListener('click', () => {
+      state.shuffleOptions = !state.shuffleOptions;
+      const label = document.getElementById('shuffleOptText');
+      if (state.shuffleOptions) {
+        QUESTIONS_DATA.forEach(q => {
+          state.optionOrders[q.id] = shuffleArray(['a', 'b', 'c', 'd']);
+        });
+        label.textContent = "Opciones mezcladas";
+      } else {
+        QUESTIONS_DATA.forEach(q => {
+          state.optionOrders[q.id] = ['a', 'b', 'c', 'd'];
+        });
+        label.textContent = "Opciones fijas";
+      }
+      render();
+    });
+
+    // Penalty Mode Toggle
+    const penaltyBtn = document.getElementById('penaltyBtn');
+    function updatePenaltyBtnUI() {
+      if (state.penaltyMode) {
+        penaltyBtn.textContent = "Resta 1 cada 3 fallos";
+        penaltyBtn.classList.add('border-indigo-400', 'dark:border-indigo-600', 'text-indigo-700', 'dark:text-indigo-300');
+      } else {
+        penaltyBtn.textContent = "Sin penalización";
+        penaltyBtn.classList.remove('border-indigo-400', 'dark:border-indigo-600', 'text-indigo-700', 'dark:text-indigo-300');
+      }
+    }
+    penaltyBtn.addEventListener('click', () => {
+      state.penaltyMode = !state.penaltyMode;
+      updatePenaltyBtnUI();
+      saveProgress();
+      updateScoreboard();
+    });
+
+    // Retry Mode Toggle
+    const retryModeBtn = document.getElementById('retryModeBtn');
+    function updateRetryBtnUI() {
+      if (state.allowRetry) {
+        retryModeBtn.textContent = "Reintento libre";
+        retryModeBtn.classList.add('border-amber-400', 'dark:border-amber-600', 'text-amber-700', 'dark:text-amber-300');
+      } else {
+        retryModeBtn.textContent = "Bloqueo al responder";
+        retryModeBtn.classList.remove('border-amber-400', 'dark:border-amber-600', 'text-amber-700', 'dark:text-amber-300');
+      }
+    }
+    retryModeBtn.addEventListener('click', () => {
+      state.allowRetry = !state.allowRetry;
+      updateRetryBtnUI();
+      saveProgress();
+      render();
+    });
+
+    // Reset Flow (Custom Banner without confirm())
+    const resetConfirmBanner = document.getElementById('resetConfirmBanner');
+    document.getElementById('resetBtn').addEventListener('click', () => {
+      resetConfirmBanner.classList.remove('hidden');
+    });
+    document.getElementById('cancelResetBtn').addEventListener('click', () => {
+      resetConfirmBanner.classList.add('hidden');
+    });
+    document.getElementById('confirmResetBtn').addEventListener('click', () => {
+      state.userAnswers = {};
+      state.singleIndex = 0;
+      resetConfirmBanner.classList.add('hidden');
+      saveProgress();
+      render();
+    });
+
+    // Dark / Light Theme Toggle
+    const themeToggleBtn = document.getElementById('themeToggleBtn');
+    if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+      document.documentElement.classList.add('dark');
+    }
+    themeToggleBtn.addEventListener('click', () => {
+      document.documentElement.classList.toggle('dark');
+    });
+
+    // Initial Render
+    updatePenaltyBtnUI();
+    updateRetryBtnUI();
+    render();
+  </script>
+</body>
+</html>
