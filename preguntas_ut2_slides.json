@@ -1,0 +1,1207 @@
+[
+ {
+  "id": 1,
+  "section": "sec1",
+  "sectionName": "1. Sistemas informáticos",
+  "type": "t",
+  "subsection": "Test",
+  "question": "Un sistema informático permite:",
+  "options": {
+   "a": "Almacenar y procesar información",
+   "b": "Solo imprimir documentos",
+   "c": "Solo conectar redes",
+   "d": "Solo ejecutar sistemas operativos"
+  },
+  "answer": "a"
+ },
+ {
+  "id": 2,
+  "section": "sec1",
+  "sectionName": "1. Sistemas informáticos",
+  "type": "t",
+  "subsection": "Test",
+  "question": "Los tres componentes de un sistema informático son:",
+  "options": {
+   "a": "CPU, RAM y disco",
+   "b": "Hardware, software y personas",
+   "c": "Hardware, firmware y redes",
+   "d": "Usuarios, servidores y redes"
+  },
+  "answer": "b"
+ },
+ {
+  "id": 3,
+  "section": "sec1",
+  "sectionName": "1. Sistemas informáticos",
+  "type": "t",
+  "subsection": "Test",
+  "question": "El hardware es:",
+  "options": {
+   "a": "La parte física y tangible",
+   "b": "Los datos almacenados",
+   "c": "Las personas que lo usan",
+   "d": "Las aplicaciones"
+  },
+  "answer": "a"
+ },
+ {
+  "id": 4,
+  "section": "sec1",
+  "sectionName": "1. Sistemas informáticos",
+  "type": "t",
+  "subsection": "Test",
+  "question": "El modelo de Von Neumann es de:",
+  "options": {
+   "a": "1965",
+   "b": "1971",
+   "c": "1945",
+   "d": "1944"
+  },
+  "answer": "c"
+ },
+ {
+  "id": 5,
+  "section": "sec1",
+  "sectionName": "1. Sistemas informáticos",
+  "type": "t",
+  "subsection": "Test",
+  "question": "Los tres conceptos en que se basa la arquitectura de Von Neumann son:",
+  "options": {
+   "a": "Memorias separadas, acceso por nombre y ejecución paralela",
+   "b": "Instrucciones en la ALU, acceso por bus y ejecución secuencial",
+   "c": "Datos e instrucciones en memoria, acceso por dirección y ejecución secuencial",
+   "d": "Datos en disco, acceso por dirección y ejecución aleatoria"
+  },
+  "answer": "c"
+ },
+ {
+  "id": 6,
+  "section": "sec1",
+  "sectionName": "1. Sistemas informáticos",
+  "type": "t",
+  "subsection": "Test",
+  "question": "Para ejecutar un programa en Von Neumann, primero hay que:",
+  "options": {
+   "a": "Decodificarlo en la UC",
+   "b": "Cargarlo en la ALU",
+   "c": "Copiarlo al disco duro",
+   "d": "Buscarlo en la memoria principal"
+  },
+  "answer": "d"
+ },
+ {
+  "id": 7,
+  "section": "sec1",
+  "sectionName": "1. Sistemas informáticos",
+  "type": "t",
+  "subsection": "Test",
+  "question": "Los resultados de las operaciones se envían:",
+  "options": {
+   "a": "A la caché",
+   "b": "A la memoria principal para ser almacenados",
+   "c": "Al disco duro",
+   "d": "A la UC"
+  },
+  "answer": "b"
+ },
+ {
+  "id": 8,
+  "section": "sec1",
+  "sectionName": "1. Sistemas informáticos",
+  "type": "t",
+  "subsection": "Test",
+  "question": "Es una unidad de entrada/salida:",
+  "options": {
+   "a": "Teclado",
+   "b": "Micrófono",
+   "c": "Impresora",
+   "d": "Tarjeta de red"
+  },
+  "answer": "d"
+ },
+ {
+  "id": 9,
+  "section": "sec1",
+  "sectionName": "1. Sistemas informáticos",
+  "type": "vf",
+  "subsection": "Verdadero o Falso",
+  "question": "Un sistema informático está formado por hardware, software y personas.",
+  "options": {
+   "a": "Verdadero",
+   "b": "Falso"
+  },
+  "answer": "a"
+ },
+ {
+  "id": 10,
+  "section": "sec1",
+  "sectionName": "1. Sistemas informáticos",
+  "type": "vf",
+  "subsection": "Verdadero o Falso",
+  "question": "El software es la parte física y tangible del sistema informático.",
+  "options": {
+   "a": "Verdadero",
+   "b": "Falso"
+  },
+  "answer": "b"
+ },
+ {
+  "id": 11,
+  "section": "sec1",
+  "sectionName": "1. Sistemas informáticos",
+  "type": "vf",
+  "subsection": "Verdadero o Falso",
+  "question": "En Von Neumann los resultados se envían a la ALU para ser almacenados.",
+  "options": {
+   "a": "Verdadero",
+   "b": "Falso"
+  },
+  "answer": "b"
+ },
+ {
+  "id": 12,
+  "section": "sec1",
+  "sectionName": "1. Sistemas informáticos",
+  "type": "vf",
+  "subsection": "Verdadero o Falso",
+  "question": "En Von Neumann la ejecución del programa es secuencial, instrucción a instrucción.",
+  "options": {
+   "a": "Verdadero",
+   "b": "Falso"
+  },
+  "answer": "a"
+ },
+ {
+  "id": 13,
+  "section": "sec1",
+  "sectionName": "1. Sistemas informáticos",
+  "type": "vf",
+  "subsection": "Verdadero o Falso",
+  "question": "El teclado es una unidad de entrada/salida.",
+  "options": {
+   "a": "Verdadero",
+   "b": "Falso"
+  },
+  "answer": "b"
+ },
+ {
+  "id": 14,
+  "section": "sec2",
+  "sectionName": "2. CPU",
+  "type": "t",
+  "subsection": "Test",
+  "question": "La CPU se compone de:",
+  "options": {
+   "a": "RAM y caché",
+   "b": "BIOS y chipset",
+   "c": "Buses y periféricos",
+   "d": "ALU y UC"
+  },
+  "answer": "d"
+ },
+ {
+  "id": 15,
+  "section": "sec2",
+  "sectionName": "2. CPU",
+  "type": "t",
+  "subsection": "Test",
+  "question": "La ALU se encarga de:",
+  "options": {
+   "a": "Generar microinstrucciones",
+   "b": "Realizar operaciones aritméticas y lógicas",
+   "c": "Decodificar instrucciones",
+   "d": "Sincronizar las operaciones"
+  },
+  "answer": "b"
+ },
+ {
+  "id": 16,
+  "section": "sec2",
+  "sectionName": "2. CPU",
+  "type": "t",
+  "subsection": "Test",
+  "question": "El acumulador de la ALU:",
+  "options": {
+   "a": "Acumula el resultado de la operación realizada previamente",
+   "b": "Almacena el estado de la operación anterior",
+   "c": "Almacena los operandos",
+   "d": "Transporta los datos desde la memoria"
+  },
+  "answer": "a"
+ },
+ {
+  "id": 17,
+  "section": "sec2",
+  "sectionName": "2. CPU",
+  "type": "t",
+  "subsection": "Test",
+  "question": "Los registros de la ALU:",
+  "options": {
+   "a": "Sincronizan el reloj",
+   "b": "Almacenan los datos con los que se va a operar",
+   "c": "Guardan el resultado",
+   "d": "Realizan la operación"
+  },
+  "answer": "b"
+ },
+ {
+  "id": 18,
+  "section": "sec2",
+  "sectionName": "2. CPU",
+  "type": "t",
+  "subsection": "Test",
+  "question": "El bus del sistema de la ALU:",
+  "options": {
+   "a": "Guarda el resultado",
+   "b": "Transporta los datos desde la memoria principal al procesador",
+   "c": "Guarda los operandos",
+   "d": "Realiza las operaciones"
+  },
+  "answer": "b"
+ },
+ {
+  "id": 19,
+  "section": "sec2",
+  "sectionName": "2. CPU",
+  "type": "t",
+  "subsection": "Test",
+  "question": "El registro de estado almacena:",
+  "options": {
+   "a": "El código de operación",
+   "b": "La siguiente instrucción",
+   "c": "Los operandos",
+   "d": "El estado de la operación anterior"
+  },
+  "answer": "d"
+ },
+ {
+  "id": 20,
+  "section": "sec2",
+  "sectionName": "2. CPU",
+  "type": "t",
+  "subsection": "Test",
+  "question": "Los circuitos operacionales se componen generalmente de:",
+  "options": {
+   "a": "Acumulador y registros",
+   "b": "Semisumador, sumador, semirestador y restador",
+   "c": "PC e IR",
+   "d": "Reloj y secuenciador"
+  },
+  "answer": "b"
+ },
+ {
+  "id": 21,
+  "section": "sec2",
+  "sectionName": "2. CPU",
+  "type": "t",
+  "subsection": "Test",
+  "question": "El registro contador de programa (PC):",
+  "options": {
+   "a": "Genera los pulsos de tiempo",
+   "b": "Almacena la dirección de la siguiente instrucción",
+   "c": "Contiene la instrucción en ejecución",
+   "d": "Guarda el resultado"
+  },
+  "answer": "b"
+ },
+ {
+  "id": 22,
+  "section": "sec2",
+  "sectionName": "2. CPU",
+  "type": "t",
+  "subsection": "Test",
+  "question": "El registro de instrucción (IR):",
+  "options": {
+   "a": "Almacena la dirección de la siguiente instrucción",
+   "b": "Mantiene la sincronía",
+   "c": "Contiene la instrucción que se está ejecutando en ese momento",
+   "d": "Decodifica la instrucción"
+  },
+  "answer": "c"
+ },
+ {
+  "id": 23,
+  "section": "sec2",
+  "sectionName": "2. CPU",
+  "type": "t",
+  "subsection": "Test",
+  "question": "El reloj de la UC:",
+  "options": {
+   "a": "Genera las microinstrucciones",
+   "b": "Almacena operandos",
+   "c": "Decodifica la instrucción",
+   "d": "Mantiene la sincronía con pulsos de tiempo de tamaño fijo"
+  },
+  "answer": "d"
+ },
+ {
+  "id": 24,
+  "section": "sec2",
+  "sectionName": "2. CPU",
+  "type": "t",
+  "subsection": "Test",
+  "question": "El secuenciador (generador de señales):",
+  "options": {
+   "a": "Realiza las sumas",
+   "b": "Genera las microinstrucciones que serán ejecutadas",
+   "c": "Mantiene la sincronía",
+   "d": "Almacena el PC"
+  },
+  "answer": "b"
+ },
+ {
+  "id": 25,
+  "section": "sec2",
+  "sectionName": "2. CPU",
+  "type": "t",
+  "subsection": "Test",
+  "question": "Las etapas de ejecución de una instrucción, en orden, son:",
+  "options": {
+   "a": "Decodificación, búsqueda, ejecución y escritura",
+   "b": "Ejecución, búsqueda, escritura y decodificación",
+   "c": "Búsqueda, ejecución, decodificación y escritura",
+   "d": "Búsqueda, decodificación, ejecución y escritura del resultado"
+  },
+  "answer": "d"
+ },
+ {
+  "id": 26,
+  "section": "sec2",
+  "sectionName": "2. CPU",
+  "type": "t",
+  "subsection": "Test",
+  "question": "Los saltos condicionales y bifurcaciones son instrucciones de:",
+  "options": {
+   "a": "Miscelánea",
+   "b": "Aritmético-lógicas",
+   "c": "Transferencia de control",
+   "d": "Transferencia de la información"
+  },
+  "answer": "c"
+ },
+ {
+  "id": 27,
+  "section": "sec2",
+  "sectionName": "2. CPU",
+  "type": "t",
+  "subsection": "Test",
+  "question": "La arquitectura CISC se caracteriza por:",
+  "options": {
+   "a": "Instrucciones complejas que toman varios ciclos y UC microprogramada",
+   "b": "Instrucciones simples y UC microprogramada",
+   "c": "Instrucciones simples y UC cableada",
+   "d": "Instrucciones complejas y UC cableada"
+  },
+  "answer": "a"
+ },
+ {
+  "id": 28,
+  "section": "sec2",
+  "sectionName": "2. CPU",
+  "type": "t",
+  "subsection": "Test",
+  "question": "La arquitectura RISC se caracteriza por:",
+  "options": {
+   "a": "Instrucciones complejas y UC microprogramada",
+   "b": "Instrucciones complejas de varios ciclos",
+   "c": "Conjunto reducido y simple, UC cableada y menor tiempo de ejecución",
+   "d": "UC microprogramada y mayor tiempo de ejecución"
+  },
+  "answer": "c"
+ },
+ {
+  "id": 29,
+  "section": "sec2",
+  "sectionName": "2. CPU",
+  "type": "t",
+  "subsection": "Test",
+  "question": "ADD 13 7 es un ejemplo de direccionamiento:",
+  "options": {
+   "a": "Implícito",
+   "b": "Inmediato",
+   "c": "Directo absoluto",
+   "d": "Indirecto"
+  },
+  "answer": "b"
+ },
+ {
+  "id": 30,
+  "section": "sec2",
+  "sectionName": "2. CPU",
+  "type": "t",
+  "subsection": "Test",
+  "question": "En el direccionamiento directo absoluto:",
+  "options": {
+   "a": "La instrucción no tiene operandos",
+   "b": "Se indica la posición de memoria de los operandos",
+   "c": "El operando va en la instrucción",
+   "d": "Se usan punteros"
+  },
+  "answer": "b"
+ },
+ {
+  "id": 31,
+  "section": "sec2",
+  "sectionName": "2. CPU",
+  "type": "t",
+  "subsection": "Test",
+  "question": "En el direccionamiento indirecto:",
+  "options": {
+   "a": "El operando va en la instrucción",
+   "b": "Se indica la posición de memoria directamente",
+   "c": "Las direcciones se indican con punteros a los datos",
+   "d": "No hay información sobre los operandos"
+  },
+  "answer": "c"
+ },
+ {
+  "id": 32,
+  "section": "sec2",
+  "sectionName": "2. CPU",
+  "type": "t",
+  "subsection": "Test",
+  "question": "En el direccionamiento implícito:",
+  "options": {
+   "a": "Se indica la posición de memoria",
+   "b": "La instrucción no posee información sobre los operandos",
+   "c": "El operando va en la instrucción",
+   "d": "Se usan punteros"
+  },
+  "answer": "b"
+ },
+ {
+  "id": 33,
+  "section": "sec2",
+  "sectionName": "2. CPU",
+  "type": "t",
+  "subsection": "Test",
+  "question": "La memoria caché:",
+  "options": {
+   "a": "Guarda el firmware",
+   "b": "Es más lenta y barata que la RAM",
+   "c": "Es parte de la ALU",
+   "d": "Almacena datos muy usados y el micro la consulta antes que la RAM"
+  },
+  "answer": "d"
+ },
+ {
+  "id": 34,
+  "section": "sec2",
+  "sectionName": "2. CPU",
+  "type": "vf",
+  "subsection": "Verdadero o Falso",
+  "question": "La UC se encarga de realizar las operaciones aritméticas.",
+  "options": {
+   "a": "Verdadero",
+   "b": "Falso"
+  },
+  "answer": "b"
+ },
+ {
+  "id": 35,
+  "section": "sec2",
+  "sectionName": "2. CPU",
+  "type": "vf",
+  "subsection": "Verdadero o Falso",
+  "question": "El acumulador guarda el resultado de la operación realizada previamente.",
+  "options": {
+   "a": "Verdadero",
+   "b": "Falso"
+  },
+  "answer": "a"
+ },
+ {
+  "id": 36,
+  "section": "sec2",
+  "sectionName": "2. CPU",
+  "type": "vf",
+  "subsection": "Verdadero o Falso",
+  "question": "El PC contiene la instrucción que se está ejecutando.",
+  "options": {
+   "a": "Verdadero",
+   "b": "Falso"
+  },
+  "answer": "b"
+ },
+ {
+  "id": 37,
+  "section": "sec2",
+  "sectionName": "2. CPU",
+  "type": "vf",
+  "subsection": "Verdadero o Falso",
+  "question": "El reloj proporciona pulsos de tiempo de tamaño fijo.",
+  "options": {
+   "a": "Verdadero",
+   "b": "Falso"
+  },
+  "answer": "a"
+ },
+ {
+  "id": 38,
+  "section": "sec2",
+  "sectionName": "2. CPU",
+  "type": "vf",
+  "subsection": "Verdadero o Falso",
+  "question": "La etapa de ejecución es la primera etapa de una instrucción.",
+  "options": {
+   "a": "Verdadero",
+   "b": "Falso"
+  },
+  "answer": "b"
+ },
+ {
+  "id": 39,
+  "section": "sec2",
+  "sectionName": "2. CPU",
+  "type": "vf",
+  "subsection": "Verdadero o Falso",
+  "question": "En RISC las unidades de control son cableadas.",
+  "options": {
+   "a": "Verdadero",
+   "b": "Falso"
+  },
+  "answer": "a"
+ },
+ {
+  "id": 40,
+  "section": "sec2",
+  "sectionName": "2. CPU",
+  "type": "vf",
+  "subsection": "Verdadero o Falso",
+  "question": "En CISC las instrucciones son sencillas y de un solo ciclo.",
+  "options": {
+   "a": "Verdadero",
+   "b": "Falso"
+  },
+  "answer": "b"
+ },
+ {
+  "id": 41,
+  "section": "sec2",
+  "sectionName": "2. CPU",
+  "type": "vf",
+  "subsection": "Verdadero o Falso",
+  "question": "En el direccionamiento inmediato el operando se incluye en la propia instrucción.",
+  "options": {
+   "a": "Verdadero",
+   "b": "Falso"
+  },
+  "answer": "a"
+ },
+ {
+  "id": 42,
+  "section": "sec2",
+  "sectionName": "2. CPU",
+  "type": "vf",
+  "subsection": "Verdadero o Falso",
+  "question": "En el direccionamiento implícito se usan punteros.",
+  "options": {
+   "a": "Verdadero",
+   "b": "Falso"
+  },
+  "answer": "b"
+ },
+ {
+  "id": 43,
+  "section": "sec2",
+  "sectionName": "2. CPU",
+  "type": "vf",
+  "subsection": "Verdadero o Falso",
+  "question": "La memoria caché es más lenta y barata que la RAM.",
+  "options": {
+   "a": "Verdadero",
+   "b": "Falso"
+  },
+  "answer": "b"
+ },
+ {
+  "id": 44,
+  "section": "sec2",
+  "sectionName": "2. CPU",
+  "type": "vf",
+  "subsection": "Verdadero o Falso",
+  "question": "Los niveles de la caché son L1, L2 y L3.",
+  "options": {
+   "a": "Verdadero",
+   "b": "Falso"
+  },
+  "answer": "a"
+ },
+ {
+  "id": 45,
+  "section": "sec3",
+  "sectionName": "3. La memoria",
+  "type": "t",
+  "subsection": "Test",
+  "question": "Tiempo de acceso de los registros (nivel 0):",
+  "options": {
+   "a": "30-200 ns",
+   "b": "Hasta 10 ns",
+   "c": "0,25-0,5 ns",
+   "d": "Varios milisegundos"
+  },
+  "answer": "c"
+ },
+ {
+  "id": 46,
+  "section": "sec3",
+  "sectionName": "3. La memoria",
+  "type": "t",
+  "subsection": "Test",
+  "question": "Tiempo de acceso de la memoria RAM (nivel 2):",
+  "options": {
+   "a": "0,25-0,5 ns",
+   "b": "30 a 200 ns",
+   "c": "Hasta 10 ns",
+   "d": "Menos de 1 ns"
+  },
+  "answer": "b"
+ },
+ {
+  "id": 47,
+  "section": "sec3",
+  "sectionName": "3. La memoria",
+  "type": "t",
+  "subsection": "Test",
+  "question": "Tiempo de acceso de la memoria caché (nivel 1):",
+  "options": {
+   "a": "Hasta 10 ns",
+   "b": "0,25-0,5 ns",
+   "c": "Varios segundos",
+   "d": "30 a 200 ns"
+  },
+  "answer": "a"
+ },
+ {
+  "id": 48,
+  "section": "sec3",
+  "sectionName": "3. La memoria",
+  "type": "t",
+  "subsection": "Test",
+  "question": "Propiedad de inclusión:",
+  "options": {
+   "a": "Un dato solo está en el nivel superior",
+   "b": "Los datos de la RAM no están en el disco",
+   "c": "Si un dato está en un nivel, solo está en ese",
+   "d": "Si un dato está en un nivel, también está en los inferiores"
+  },
+  "answer": "d"
+ },
+ {
+  "id": 49,
+  "section": "sec3",
+  "sectionName": "3. La memoria",
+  "type": "t",
+  "subsection": "Test",
+  "question": "La memoria principal (nivel 2) es de tecnología:",
+  "options": {
+   "a": "ROM",
+   "b": "SSD",
+   "c": "DRAM",
+   "d": "SRAM"
+  },
+  "answer": "c"
+ },
+ {
+  "id": 50,
+  "section": "sec3",
+  "sectionName": "3. La memoria",
+  "type": "t",
+  "subsection": "Test",
+  "question": "La memoria ROM:",
+  "options": {
+   "a": "Se borra al apagar",
+   "b": "Es la memoria virtual",
+   "c": "Se programa en fabricación, aloja el firmware y usa tecnología MOS",
+   "d": "Está hecha de condensadores"
+  },
+  "answer": "c"
+ },
+ {
+  "id": 51,
+  "section": "sec3",
+  "sectionName": "3. La memoria",
+  "type": "t",
+  "subsection": "Test",
+  "question": "La DRAM está construida a base de:",
+  "options": {
+   "a": "Diodos",
+   "b": "Condensadores",
+   "c": "Resistencias",
+   "d": "Biestables"
+  },
+  "answer": "b"
+ },
+ {
+  "id": 52,
+  "section": "sec3",
+  "sectionName": "3. La memoria",
+  "type": "t",
+  "subsection": "Test",
+  "question": "La memoria virtual:",
+  "options": {
+   "a": "Usa la RAM como disco",
+   "b": "Es una caché ampliada",
+   "c": "Es una ROM modificable",
+   "d": "Usa el disco duro como RAM virtual, es mucho más lenta y en Linux se llama SWAP"
+  },
+  "answer": "d"
+ },
+ {
+  "id": 53,
+  "section": "sec3",
+  "sectionName": "3. La memoria",
+  "type": "vf",
+  "subsection": "Verdadero o Falso",
+  "question": "Los registros tienen un tiempo de acceso de 30 a 200 ns.",
+  "options": {
+   "a": "Verdadero",
+   "b": "Falso"
+  },
+  "answer": "b"
+ },
+ {
+  "id": 54,
+  "section": "sec3",
+  "sectionName": "3. La memoria",
+  "type": "vf",
+  "subsection": "Verdadero o Falso",
+  "question": "Si un dato está en un nivel de memoria, también está en los inferiores.",
+  "options": {
+   "a": "Verdadero",
+   "b": "Falso"
+  },
+  "answer": "a"
+ },
+ {
+  "id": 55,
+  "section": "sec3",
+  "sectionName": "3. La memoria",
+  "type": "vf",
+  "subsection": "Verdadero o Falso",
+  "question": "La SRAM está construida a base de condensadores.",
+  "options": {
+   "a": "Verdadero",
+   "b": "Falso"
+  },
+  "answer": "b"
+ },
+ {
+  "id": 56,
+  "section": "sec3",
+  "sectionName": "3. La memoria",
+  "type": "vf",
+  "subsection": "Verdadero o Falso",
+  "question": "La memoria virtual es mucho más lenta que la RAM.",
+  "options": {
+   "a": "Verdadero",
+   "b": "Falso"
+  },
+  "answer": "a"
+ },
+ {
+  "id": 57,
+  "section": "sec3",
+  "sectionName": "3. La memoria",
+  "type": "vf",
+  "subsection": "Verdadero o Falso",
+  "question": "En Linux la memoria virtual se conoce como DMA.",
+  "options": {
+   "a": "Verdadero",
+   "b": "Falso"
+  },
+  "answer": "b"
+ },
+ {
+  "id": 58,
+  "section": "sec3",
+  "sectionName": "3. La memoria",
+  "type": "vf",
+  "subsection": "Verdadero o Falso",
+  "question": "Las memorias ROM más modernas pueden ser reescritas.",
+  "options": {
+   "a": "Verdadero",
+   "b": "Falso"
+  },
+  "answer": "a"
+ },
+ {
+  "id": 59,
+  "section": "sec4",
+  "sectionName": "4. Otros elementos del SI",
+  "type": "t",
+  "subsection": "Test",
+  "question": "PCB significa:",
+  "options": {
+   "a": "Peripheral Component Board",
+   "b": "Printed Circuit Board",
+   "c": "Programmable Control Bus",
+   "d": "Primary Core Block"
+  },
+  "answer": "b"
+ },
+ {
+  "id": 60,
+  "section": "sec4",
+  "sectionName": "4. Otros elementos del SI",
+  "type": "t",
+  "subsection": "Test",
+  "question": "Tipos de zócalo:",
+  "options": {
+   "a": "PGA, LGA y ZIF",
+   "b": "L1, L2 y L3",
+   "c": "SATA, IDE y SCSI",
+   "d": "DDR, DIMM y SDRAM"
+  },
+  "answer": "a"
+ },
+ {
+  "id": 61,
+  "section": "sec4",
+  "sectionName": "4. Otros elementos del SI",
+  "type": "t",
+  "subsection": "Test",
+  "question": "Los bancos de memoria funcionan a la velocidad del módulo:",
+  "options": {
+   "a": "Más rápido",
+   "b": "Medio",
+   "c": "Primero instalado",
+   "d": "Más lento"
+  },
+  "answer": "d"
+ },
+ {
+  "id": 62,
+  "section": "sec4",
+  "sectionName": "4. Otros elementos del SI",
+  "type": "t",
+  "subsection": "Test",
+  "question": "El chipset se divide en:",
+  "options": {
+   "a": "BIOS y pila",
+   "b": "Northbridge y Southbridge",
+   "c": "Caché y RAM",
+   "d": "ALU y UC"
+  },
+  "answer": "b"
+ },
+ {
+  "id": 63,
+  "section": "sec4",
+  "sectionName": "4. Otros elementos del SI",
+  "type": "t",
+  "subsection": "Test",
+  "question": "La BIOS (Basic Input Output System):",
+  "options": {
+   "a": "Se borra al apagar el equipo",
+   "b": "Está en una RAM",
+   "c": "Es parte del chipset",
+   "d": "Está en una ROM y se alimenta continuamente con una pila"
+  },
+  "answer": "d"
+ },
+ {
+  "id": 64,
+  "section": "sec4",
+  "sectionName": "4. Otros elementos del SI",
+  "type": "t",
+  "subsection": "Test",
+  "question": "La memoria de vídeo de la tarjeta gráfica es:",
+  "options": {
+   "a": "Adicional y separada de la RAM",
+   "b": "La misma RAM del sistema",
+   "c": "Parte del disco",
+   "d": "Parte de la caché"
+  },
+  "answer": "a"
+ },
+ {
+  "id": 65,
+  "section": "sec4",
+  "sectionName": "4. Otros elementos del SI",
+  "type": "t",
+  "subsection": "Test",
+  "question": "En las interrupciones:",
+  "options": {
+   "a": "El periférico inicia la transferencia interrumpiendo al procesador",
+   "b": "Lo decide la BIOS",
+   "c": "El periférico accede directamente a memoria",
+   "d": "La CPU decide cuándo transferir"
+  },
+  "answer": "a"
+ },
+ {
+  "id": 66,
+  "section": "sec4",
+  "sectionName": "4. Otros elementos del SI",
+  "type": "t",
+  "subsection": "Test",
+  "question": "En la etapa 3 de la evolución de la comunicación de periféricos se incorpora:",
+  "options": {
+   "a": "Un bus que adapta velocidades",
+   "b": "Un controlador de E/S",
+   "c": "La RAM independiente",
+   "d": "DMA"
+  },
+  "answer": "b"
+ },
+ {
+  "id": 67,
+  "section": "sec4",
+  "sectionName": "4. Otros elementos del SI",
+  "type": "t",
+  "subsection": "Test",
+  "question": "Las memorias secundarias se caracterizan por:",
+  "options": {
+   "a": "Ser pequeñas y caras",
+   "b": "Alta capacidad, no volátiles, menor velocidad y menor precio por byte",
+   "c": "Formar la memoria interna",
+   "d": "Ser volátiles y rápidas"
+  },
+  "answer": "b"
+ },
+ {
+  "id": 68,
+  "section": "sec4",
+  "sectionName": "4. Otros elementos del SI",
+  "type": "t",
+  "subsection": "Test",
+  "question": "RAID 0 tiene como inconveniente:",
+  "options": {
+   "a": "No mejora la velocidad",
+   "b": "No existe redundancia de los datos",
+   "c": "Doble paridad",
+   "d": "Pérdida de espacio"
+  },
+  "answer": "b"
+ },
+ {
+  "id": 69,
+  "section": "sec4",
+  "sectionName": "4. Otros elementos del SI",
+  "type": "t",
+  "subsection": "Test",
+  "question": "RAID 1 trabaja por pares de discos creando espejos; su inconveniente es:",
+  "options": {
+   "a": "Necesita 4 discos",
+   "b": "La pérdida de espacio de almacenamiento",
+   "c": "No mejora la lectura",
+   "d": "No hay redundancia"
+  },
+  "answer": "b"
+ },
+ {
+  "id": 70,
+  "section": "sec4",
+  "sectionName": "4. Otros elementos del SI",
+  "type": "t",
+  "subsection": "Test",
+  "question": "RAID 5 con 3 discos de 1 TB da:",
+  "options": {
+   "a": "2 TB y 2 fallos",
+   "b": "2 TB y permite 1 fallo",
+   "c": "3 TB y 0 fallos",
+   "d": "1 TB y 1 fallo"
+  },
+  "answer": "b"
+ },
+ {
+  "id": 71,
+  "section": "sec4",
+  "sectionName": "4. Otros elementos del SI",
+  "type": "t",
+  "subsection": "Test",
+  "question": "RAID 6 con 4 discos de 1 TB da:",
+  "options": {
+   "a": "3 TB y 1 fallo",
+   "b": "4 TB y 0 fallos",
+   "c": "2 TB y permite 2 fallos",
+   "d": "2 TB y 1 fallo"
+  },
+  "answer": "c"
+ },
+ {
+  "id": 72,
+  "section": "sec4",
+  "sectionName": "4. Otros elementos del SI",
+  "type": "t",
+  "subsection": "Test",
+  "question": "RAID 10 (1+0) con 4 discos de 1 TB da:",
+  "options": {
+   "a": "3 TB y 1 fallo",
+   "b": "4 TB y 0 fallos",
+   "c": "2 TB y 1 fallo",
+   "d": "2 TB y permite 2 fallos, anidando un RAID 1 en un RAID 0"
+  },
+  "answer": "d"
+ },
+ {
+  "id": 73,
+  "section": "sec4",
+  "sectionName": "4. Otros elementos del SI",
+  "type": "vf",
+  "subsection": "Verdadero o Falso",
+  "question": "Los primeros microprocesadores se podían cambiar libremente en la placa.",
+  "options": {
+   "a": "Verdadero",
+   "b": "Falso"
+  },
+  "answer": "b"
+ },
+ {
+  "id": 74,
+  "section": "sec4",
+  "sectionName": "4. Otros elementos del SI",
+  "type": "vf",
+  "subsection": "Verdadero o Falso",
+  "question": "La placa base determina el zócalo y el zócalo el micro que soporta.",
+  "options": {
+   "a": "Verdadero",
+   "b": "Falso"
+  },
+  "answer": "a"
+ },
+ {
+  "id": 75,
+  "section": "sec4",
+  "sectionName": "4. Otros elementos del SI",
+  "type": "vf",
+  "subsection": "Verdadero o Falso",
+  "question": "El sistema siempre funcionará a la velocidad de la memoria más rápida.",
+  "options": {
+   "a": "Verdadero",
+   "b": "Falso"
+  },
+  "answer": "b"
+ },
+ {
+  "id": 76,
+  "section": "sec4",
+  "sectionName": "4. Otros elementos del SI",
+  "type": "vf",
+  "subsection": "Verdadero o Falso",
+  "question": "El chipset estipula los elementos que puede contener la placa base.",
+  "options": {
+   "a": "Verdadero",
+   "b": "Falso"
+  },
+  "answer": "a"
+ },
+ {
+  "id": 77,
+  "section": "sec4",
+  "sectionName": "4. Otros elementos del SI",
+  "type": "vf",
+  "subsection": "Verdadero o Falso",
+  "question": "La BIOS está contenida en una memoria RAM.",
+  "options": {
+   "a": "Verdadero",
+   "b": "Falso"
+  },
+  "answer": "b"
+ },
+ {
+  "id": 78,
+  "section": "sec4",
+  "sectionName": "4. Otros elementos del SI",
+  "type": "vf",
+  "subsection": "Verdadero o Falso",
+  "question": "La tarjeta gráfica realiza sus cálculos al margen de la CPU y la RAM.",
+  "options": {
+   "a": "Verdadero",
+   "b": "Falso"
+  },
+  "answer": "a"
+ },
+ {
+  "id": 79,
+  "section": "sec4",
+  "sectionName": "4. Otros elementos del SI",
+  "type": "vf",
+  "subsection": "Verdadero o Falso",
+  "question": "En las interrupciones es la CPU quien decide cuándo se inicia la transferencia.",
+  "options": {
+   "a": "Verdadero",
+   "b": "Falso"
+  },
+  "answer": "b"
+ },
+ {
+  "id": 80,
+  "section": "sec4",
+  "sectionName": "4. Otros elementos del SI",
+  "type": "vf",
+  "subsection": "Verdadero o Falso",
+  "question": "Con DMA el periférico tiene acceso directo a la memoria.",
+  "options": {
+   "a": "Verdadero",
+   "b": "Falso"
+  },
+  "answer": "a"
+ },
+ {
+  "id": 81,
+  "section": "sec4",
+  "sectionName": "4. Otros elementos del SI",
+  "type": "vf",
+  "subsection": "Verdadero o Falso",
+  "question": "Las memorias secundarias son volátiles.",
+  "options": {
+   "a": "Verdadero",
+   "b": "Falso"
+  },
+  "answer": "b"
+ },
+ {
+  "id": 82,
+  "section": "sec4",
+  "sectionName": "4. Otros elementos del SI",
+  "type": "vf",
+  "subsection": "Verdadero o Falso",
+  "question": "RAID 0 permite que falle 1 disco sin perder datos.",
+  "options": {
+   "a": "Verdadero",
+   "b": "Falso"
+  },
+  "answer": "b"
+ },
+ {
+  "id": 83,
+  "section": "sec4",
+  "sectionName": "4. Otros elementos del SI",
+  "type": "vf",
+  "subsection": "Verdadero o Falso",
+  "question": "RAID 6 con 4 discos de 1 TB permite 2 fallos.",
+  "options": {
+   "a": "Verdadero",
+   "b": "Falso"
+  },
+  "answer": "a"
+ },
+ {
+  "id": 84,
+  "section": "sec4",
+  "sectionName": "4. Otros elementos del SI",
+  "type": "vf",
+  "subsection": "Verdadero o Falso",
+  "question": "RAID 5 con 3 discos de 1 TB da un volumen de 3 TB.",
+  "options": {
+   "a": "Verdadero",
+   "b": "Falso"
+  },
+  "answer": "b"
+ },
+ {
+  "id": 85,
+  "section": "sec4",
+  "sectionName": "4. Otros elementos del SI",
+  "type": "vf",
+  "subsection": "Verdadero o Falso",
+  "question": "RAID 10 anida un RAID 1 dentro de un RAID 0.",
+  "options": {
+   "a": "Verdadero",
+   "b": "Falso"
+  },
+  "answer": "a"
+ }
+]
