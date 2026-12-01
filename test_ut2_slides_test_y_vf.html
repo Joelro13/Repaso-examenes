@@ -1,0 +1,2064 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Test + V/F UT2 · Sistemas Informáticos (1º DAM)</title>
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* Custom subtle scrollbars and transitions */
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+    }
+    .option-btn {
+      transition: all 0.16s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .option-btn:not(:disabled):active {
+      transform: scale(0.992);
+    }
+    @keyframes popIn {
+      0% { opacity: 0; transform: translateY(-4px) scale(0.98); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .feedback-badge {
+      animation: popIn 0.2s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 min-h-screen transition-colors duration-200">
+
+  <!-- Sticky Top Header & Live Scoreboard -->
+  <header class="sticky top-0 z-40 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 shadow-sm">
+    <div class="max-w-5xl mx-auto px-3 sm:px-6 py-3">
+      <!-- Top Row: Title + Theme & Reset -->
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-indigo-600 text-white flex items-center justify-center font-mono font-bold text-sm shadow-sm shrink-0">
+            UT2
+          </div>
+          <div>
+            <h1 class="text-base sm:text-lg font-extrabold tracking-tight leading-tight">
+              Test + V/F UT2 · Sistemas Informáticos
+            </h1>
+            <p class="text-xs text-slate-500 dark:text-slate-400">
+              1º DAM · 85 preguntas · Corrección instantánea
+            </p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <!-- Dark Mode Toggle -->
+          <button id="themeToggleBtn" type="button" title="Cambiar tema claro/oscuro"
+            class="p-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-100/70 dark:bg-slate-800 hover:bg-slate-200/70 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition">
+            <svg id="sunIcon" class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="5"></circle>
+              <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"></path>
+            </svg>
+            <svg id="moonIcon" class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+            </svg>
+          </button>
+
+          <!-- Reset Button -->
+          <button id="resetBtn" type="button"
+            class="px-3 py-2 rounded-xl text-xs font-semibold border border-rose-200 dark:border-rose-900/60 bg-rose-50 dark:bg-rose-950/50 text-rose-700 dark:text-rose-300 hover:bg-rose-100 dark:hover:bg-rose-900/60 transition flex items-center gap-1.5">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+            </svg>
+            <span>Reiniciar</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Scoreboard Metrics Row -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+        <div class="bg-slate-100/80 dark:bg-slate-800/80 rounded-xl px-3 py-1.5 flex items-center justify-between border border-slate-200/70 dark:border-slate-700/70">
+          <span class="text-xs font-medium text-slate-500 dark:text-slate-400">Respondidas</span>
+          <span id="statAnswered" class="font-mono text-sm font-bold text-slate-800 dark:text-slate-100">0 / 85</span>
+        </div>
+        <div class="bg-emerald-50/90 dark:bg-emerald-950/40 rounded-xl px-3 py-1.5 flex items-center justify-between border border-emerald-200/80 dark:border-emerald-800/60">
+          <span class="text-xs font-medium text-emerald-700 dark:text-emerald-300">Aciertos</span>
+          <span id="statCorrect" class="font-mono text-sm font-bold text-emerald-700 dark:text-emerald-300">0</span>
+        </div>
+        <div class="bg-rose-50/90 dark:bg-rose-950/40 rounded-xl px-3 py-1.5 flex items-center justify-between border border-rose-200/80 dark:border-rose-800/60">
+          <span class="text-xs font-medium text-rose-700 dark:text-rose-300">Fallos</span>
+          <span id="statWrong" class="font-mono text-sm font-bold text-rose-700 dark:text-rose-300">0</span>
+        </div>
+        <div class="bg-indigo-50/90 dark:bg-indigo-950/40 rounded-xl px-3 py-1.5 flex items-center justify-between border border-indigo-200/80 dark:border-indigo-800/60">
+          <span class="text-xs font-medium text-indigo-700 dark:text-indigo-300" id="gradeLabel">Nota (s/10)</span>
+          <span id="statGrade" class="font-mono text-sm font-extrabold text-indigo-700 dark:text-indigo-300">0.00</span>
+        </div>
+      </div>
+
+      <!-- Progress Bar -->
+      <div class="mt-2.5 w-full h-1.5 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden flex">
+        <div id="progressCorrectBar" class="bg-emerald-500 h-full transition-all duration-300" style="width: 0%"></div>
+        <div id="progressWrongBar" class="bg-rose-500 h-full transition-all duration-300" style="width: 0%"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="max-w-5xl mx-auto px-3 sm:px-6 py-5">
+
+    <!-- Controls & Study Modes Panel -->
+    <section class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-3.5 sm:p-4 mb-5 shadow-sm">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-3 items-center">
+        
+        <!-- Topic Filter -->
+        <div class="md:col-span-5">
+          <label for="topicFilter" class="block text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">
+            Filtrar por bloque o estado
+          </label>
+          <select id="topicFilter"
+            class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm font-medium px-3 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+            <option value="all">Todas las preguntas (85)</option>
+            <option value="sec1">1. Sistemas informáticos (1–13)</option>
+            <option value="sec2">2. CPU (14–44)</option>
+            <option value="sec3">3. La memoria (45–58)</option>
+            <option value="sec4">4. Otros elementos del SI (59–85)</option>
+            <option value="test">Solo tipo test</option>
+            <option value="vf">Solo Verdadero o Falso</option>
+            <option value="wrong">Solo falladas (Repaso)</option>
+            <option value="unanswered">Pendientes por responder</option>
+          </select>
+        </div>
+
+        <!-- View Mode & Shuffle Toggles -->
+        <div class="md:col-span-7 flex flex-wrap items-end gap-2 pt-1 md:pt-4">
+          <!-- View Mode Switch -->
+          <div class="inline-flex rounded-xl bg-slate-100 dark:bg-slate-800 p-1 border border-slate-200 dark:border-slate-700">
+            <button id="viewListBtn" type="button"
+              class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-white dark:bg-slate-700 text-indigo-600 dark:text-indigo-300 shadow-sm transition">
+              Lista completa
+            </button>
+            <button id="viewSingleBtn" type="button"
+              class="px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition">
+              Una a una
+            </button>
+          </div>
+
+          <!-- Shuffle Questions Button -->
+          <button id="shuffleQuestionsBtn" type="button"
+            class="px-3 py-2 rounded-xl text-xs font-semibold border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition flex items-center gap-1.5">
+            <svg class="w-3.5 h-3.5 text-indigo-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6M4 4l5 5" />
+            </svg>
+            <span id="shuffleQText">Orden normal</span>
+          </button>
+
+          <!-- Shuffle Options Toggle -->
+          <button id="shuffleOptionsBtn" type="button"
+            class="px-3 py-2 rounded-xl text-xs font-semibold border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition flex items-center gap-1.5">
+            <svg class="w-3.5 h-3.5 text-amber-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M7 16V4m0 0L3 8m4-4l4 4m6 0v12m0 0l4-4m-4 4l-4-4" />
+            </svg>
+            <span id="shuffleOptText">Opciones fijas</span>
+          </button>
+
+          <!-- Penalty Toggle (DAM 3 wrong = -1 right) -->
+          <button id="penaltyBtn" type="button" title="Activa o desactiva la penalización típica de examen tipo test (3 fallos restan 1 acierto)"
+            class="px-3 py-2 rounded-xl text-xs font-semibold border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition">
+            Sin penalización
+          </button>
+
+          <!-- Retry Mode Toggle -->
+          <button id="retryModeBtn" type="button" title="Permite volver a clicar otra opción si fallas"
+            class="px-3 py-2 rounded-xl text-xs font-semibold border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition">
+            Bloqueo al responder
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Confirmation Banner (replaces confirm() for Reset) -->
+    <div id="resetConfirmBanner" class="hidden mb-5 p-4 rounded-2xl bg-rose-50 dark:bg-rose-950/60 border border-rose-300 dark:border-rose-800 flex flex-wrap items-center justify-between gap-3">
+      <div class="text-sm font-medium text-rose-800 dark:text-rose-200">
+        ¿Seguro que quieres borrar todas tus respuestas y reiniciar el test desde cero?
+      </div>
+      <div class="flex items-center gap-2">
+        <button id="cancelResetBtn" type="button" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-300 dark:border-slate-700">
+          Cancelar
+        </button>
+        <button id="confirmResetBtn" type="button" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-rose-600 text-white hover:bg-rose-700">
+          Sí, reiniciar todo
+        </button>
+      </div>
+    </div>
+
+    <!-- Single Question Navigation Bar (Only visible in 'Una a una' mode) -->
+    <div id="singleNavTop" class="hidden mb-4 flex items-center justify-between gap-2 bg-white dark:bg-slate-900 p-3 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
+      <button id="prevQBtn" type="button"
+        class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 disabled:opacity-40 disabled:pointer-events-none transition flex items-center gap-1.5">
+        <span>← Anterior</span>
+      </button>
+      <div class="text-center">
+        <span id="singleCounter" class="font-mono text-xs sm:text-sm font-bold text-indigo-600 dark:text-indigo-400">
+          Pregunta 1 de 85
+        </span>
+        <p class="text-[11px] text-slate-400 hidden sm:block">Usa las flechas ← → del teclado o teclas A, B, C, D</p>
+      </div>
+      <button id="nextQBtn" type="button"
+        class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-indigo-600 text-white hover:bg-indigo-700 disabled:opacity-40 disabled:pointer-events-none transition flex items-center gap-1.5">
+        <span>Siguiente →</span>
+      </button>
+    </div>
+
+    <!-- Questions Container -->
+    <div id="questionsContainer" class="space-y-4"></div>
+
+    <!-- Single Question Bottom Nav -->
+    <div id="singleNavBottom" class="hidden mt-4 flex items-center justify-between gap-2">
+      <button id="prevQBtnBottom" type="button"
+        class="px-4 py-2.5 rounded-xl text-sm font-semibold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800 disabled:opacity-40 transition">
+        ← Anterior
+      </button>
+      <button id="nextQBtnBottom" type="button"
+        class="px-5 py-2.5 rounded-xl text-sm font-semibold bg-indigo-600 text-white hover:bg-indigo-700 disabled:opacity-40 transition">
+        Siguiente →
+      </button>
+    </div>
+
+    <!-- Empty State (e.g., when filtering 'Solo falladas' and there are 0 wrong answers) -->
+    <div id="emptyState" class="hidden text-center py-14 px-4 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800">
+      <div class="w-12 h-12 rounded-2xl bg-emerald-100 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400 mx-auto flex items-center justify-center mb-3">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+        </svg>
+      </div>
+      <h3 class="text-base font-bold mb-1" id="emptyStateTitle">¡No hay preguntas en este filtro!</h3>
+      <p class="text-sm text-slate-500 dark:text-slate-400 mb-4" id="emptyStateDesc">
+        Cambia el filtro superior para seguir practicando el test.
+      </p>
+      <button id="showAllFallbackBtn" type="button" class="px-4 py-2 rounded-xl text-xs font-semibold bg-indigo-600 text-white hover:bg-indigo-700 transition">
+        Ver todas las preguntas (85)
+      </button>
+    </div>
+
+    <!-- Final Summary Card (Shown at bottom of list when completed or anytime on demand) -->
+    <section id="summaryCard" class="mt-8 bg-gradient-to-br from-indigo-600 to-violet-700 text-white rounded-2xl p-5 sm:p-6 shadow-md">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <h2 class="text-lg font-extrabold tracking-tight">Resumen de progreso · UT2 Sistemas Informáticos</h2>
+          <p class="text-indigo-100 text-xs sm:text-sm mt-1" id="summaryText">
+            Responde a las preguntas haciendo clic sobre la opción correcta. Verás al instante si es Verdadero o Falso.
+          </p>
+        </div>
+        <div class="flex items-center gap-3 shrink-0">
+          <div class="bg-white/15 backdrop-blur-sm rounded-xl px-4 py-2 text-center">
+            <div class="text-[11px] uppercase tracking-wider text-indigo-100 font-semibold">Nota final</div>
+            <div class="font-mono text-2xl font-extrabold" id="summaryGrade">0.00</div>
+          </div>
+          <button id="reviewWrongQuickBtn" type="button"
+            class="px-4 py-3 rounded-xl text-xs font-bold bg-white text-indigo-700 hover:bg-indigo-50 transition shadow-sm">
+            Repasar falladas
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    /**
+     * COMPLETE QUESTION BANK (ALL 85 QUESTIONS)
+     * Exact text, sections, subsections, options (a, b, c, d), and verified answer key.
+     */
+    const QUESTIONS_DATA = [
+ {
+  "id": 1,
+  "section": "sec1",
+  "sectionName": "1. Sistemas informáticos",
+  "type": "t",
+  "subsection": "Test",
+  "question": "Un sistema informático permite:",
+  "options": {
+   "a": "Almacenar y procesar información",
+   "b": "Solo imprimir documentos",
+   "c": "Solo conectar redes",
+   "d": "Solo ejecutar sistemas operativos"
+  },
+  "answer": "a"
+ },
+ {
+  "id": 2,
+  "section": "sec1",
+  "sectionName": "1. Sistemas informáticos",
+  "type": "t",
+  "subsection": "Test",
+  "question": "Los tres componentes de un sistema informático son:",
+  "options": {
+   "a": "CPU, RAM y disco",
+   "b": "Hardware, software y personas",
+   "c": "Hardware, firmware y redes",
+   "d": "Usuarios, servidores y redes"
+  },
+  "answer": "b"
+ },
+ {
+  "id": 3,
+  "section": "sec1",
+  "sectionName": "1. Sistemas informáticos",
+  "type": "t",
+  "subsection": "Test",
+  "question": "El hardware es:",
+  "options": {
+   "a": "La parte física y tangible",
+   "b": "Los datos almacenados",
+   "c": "Las personas que lo usan",
+   "d": "Las aplicaciones"
+  },
+  "answer": "a"
+ },
+ {
+  "id": 4,
+  "section": "sec1",
+  "sectionName": "1. Sistemas informáticos",
+  "type": "t",
+  "subsection": "Test",
+  "question": "El modelo de Von Neumann es de:",
+  "options": {
+   "a": "1965",
+   "b": "1971",
+   "c": "1945",
+   "d": "1944"
+  },
+  "answer": "c"
+ },
+ {
+  "id": 5,
+  "section": "sec1",
+  "sectionName": "1. Sistemas informáticos",
+  "type": "t",
+  "subsection": "Test",
+  "question": "Los tres conceptos en que se basa la arquitectura de Von Neumann son:",
+  "options": {
+   "a": "Memorias separadas, acceso por nombre y ejecución paralela",
+   "b": "Instrucciones en la ALU, acceso por bus y ejecución secuencial",
+   "c": "Datos e instrucciones en memoria, acceso por dirección y ejecución secuencial",
+   "d": "Datos en disco, acceso por dirección y ejecución aleatoria"
+  },
+  "answer": "c"
+ },
+ {
+  "id": 6,
+  "section": "sec1",
+  "sectionName": "1. Sistemas informáticos",
+  "type": "t",
+  "subsection": "Test",
+  "question": "Para ejecutar un programa en Von Neumann, primero hay que:",
+  "options": {
+   "a": "Decodificarlo en la UC",
+   "b": "Cargarlo en la ALU",
+   "c": "Copiarlo al disco duro",
+   "d": "Buscarlo en la memoria principal"
+  },
+  "answer": "d"
+ },
+ {
+  "id": 7,
+  "section": "sec1",
+  "sectionName": "1. Sistemas informáticos",
+  "type": "t",
+  "subsection": "Test",
+  "question": "Los resultados de las operaciones se envían:",
+  "options": {
+   "a": "A la caché",
+   "b": "A la memoria principal para ser almacenados",
+   "c": "Al disco duro",
+   "d": "A la UC"
+  },
+  "answer": "b"
+ },
+ {
+  "id": 8,
+  "section": "sec1",
+  "sectionName": "1. Sistemas informáticos",
+  "type": "t",
+  "subsection": "Test",
+  "question": "Es una unidad de entrada/salida:",
+  "options": {
+   "a": "Teclado",
+   "b": "Micrófono",
+   "c": "Impresora",
+   "d": "Tarjeta de red"
+  },
+  "answer": "d"
+ },
+ {
+  "id": 9,
+  "section": "sec1",
+  "sectionName": "1. Sistemas informáticos",
+  "type": "vf",
+  "subsection": "Verdadero o Falso",
+  "question": "Un sistema informático está formado por hardware, software y personas.",
+  "options": {
+   "a": "Verdadero",
+   "b": "Falso"
+  },
+  "answer": "a"
+ },
+ {
+  "id": 10,
+  "section": "sec1",
+  "sectionName": "1. Sistemas informáticos",
+  "type": "vf",
+  "subsection": "Verdadero o Falso",
+  "question": "El software es la parte física y tangible del sistema informático.",
+  "options": {
+   "a": "Verdadero",
+   "b": "Falso"
+  },
+  "answer": "b"
+ },
+ {
+  "id": 11,
+  "section": "sec1",
+  "sectionName": "1. Sistemas informáticos",
+  "type": "vf",
+  "subsection": "Verdadero o Falso",
+  "question": "En Von Neumann los resultados se envían a la ALU para ser almacenados.",
+  "options": {
+   "a": "Verdadero",
+   "b": "Falso"
+  },
+  "answer": "b"
+ },
+ {
+  "id": 12,
+  "section": "sec1",
+  "sectionName": "1. Sistemas informáticos",
+  "type": "vf",
+  "subsection": "Verdadero o Falso",
+  "question": "En Von Neumann la ejecución del programa es secuencial, instrucción a instrucción.",
+  "options": {
+   "a": "Verdadero",
+   "b": "Falso"
+  },
+  "answer": "a"
+ },
+ {
+  "id": 13,
+  "section": "sec1",
+  "sectionName": "1. Sistemas informáticos",
+  "type": "vf",
+  "subsection": "Verdadero o Falso",
+  "question": "El teclado es una unidad de entrada/salida.",
+  "options": {
+   "a": "Verdadero",
+   "b": "Falso"
+  },
+  "answer": "b"
+ },
+ {
+  "id": 14,
+  "section": "sec2",
+  "sectionName": "2. CPU",
+  "type": "t",
+  "subsection": "Test",
+  "question": "La CPU se compone de:",
+  "options": {
+   "a": "RAM y caché",
+   "b": "BIOS y chipset",
+   "c": "Buses y periféricos",
+   "d": "ALU y UC"
+  },
+  "answer": "d"
+ },
+ {
+  "id": 15,
+  "section": "sec2",
+  "sectionName": "2. CPU",
+  "type": "t",
+  "subsection": "Test",
+  "question": "La ALU se encarga de:",
+  "options": {
+   "a": "Generar microinstrucciones",
+   "b": "Realizar operaciones aritméticas y lógicas",
+   "c": "Decodificar instrucciones",
+   "d": "Sincronizar las operaciones"
+  },
+  "answer": "b"
+ },
+ {
+  "id": 16,
+  "section": "sec2",
+  "sectionName": "2. CPU",
+  "type": "t",
+  "subsection": "Test",
+  "question": "El acumulador de la ALU:",
+  "options": {
+   "a": "Acumula el resultado de la operación realizada previamente",
+   "b": "Almacena el estado de la operación anterior",
+   "c": "Almacena los operandos",
+   "d": "Transporta los datos desde la memoria"
+  },
+  "answer": "a"
+ },
+ {
+  "id": 17,
+  "section": "sec2",
+  "sectionName": "2. CPU",
+  "type": "t",
+  "subsection": "Test",
+  "question": "Los registros de la ALU:",
+  "options": {
+   "a": "Sincronizan el reloj",
+   "b": "Almacenan los datos con los que se va a operar",
+   "c": "Guardan el resultado",
+   "d": "Realizan la operación"
+  },
+  "answer": "b"
+ },
+ {
+  "id": 18,
+  "section": "sec2",
+  "sectionName": "2. CPU",
+  "type": "t",
+  "subsection": "Test",
+  "question": "El bus del sistema de la ALU:",
+  "options": {
+   "a": "Guarda el resultado",
+   "b": "Transporta los datos desde la memoria principal al procesador",
+   "c": "Guarda los operandos",
+   "d": "Realiza las operaciones"
+  },
+  "answer": "b"
+ },
+ {
+  "id": 19,
+  "section": "sec2",
+  "sectionName": "2. CPU",
+  "type": "t",
+  "subsection": "Test",
+  "question": "El registro de estado almacena:",
+  "options": {
+   "a": "El código de operación",
+   "b": "La siguiente instrucción",
+   "c": "Los operandos",
+   "d": "El estado de la operación anterior"
+  },
+  "answer": "d"
+ },
+ {
+  "id": 20,
+  "section": "sec2",
+  "sectionName": "2. CPU",
+  "type": "t",
+  "subsection": "Test",
+  "question": "Los circuitos operacionales se componen generalmente de:",
+  "options": {
+   "a": "Acumulador y registros",
+   "b": "Semisumador, sumador, semirestador y restador",
+   "c": "PC e IR",
+   "d": "Reloj y secuenciador"
+  },
+  "answer": "b"
+ },
+ {
+  "id": 21,
+  "section": "sec2",
+  "sectionName": "2. CPU",
+  "type": "t",
+  "subsection": "Test",
+  "question": "El registro contador de programa (PC):",
+  "options": {
+   "a": "Genera los pulsos de tiempo",
+   "b": "Almacena la dirección de la siguiente instrucción",
+   "c": "Contiene la instrucción en ejecución",
+   "d": "Guarda el resultado"
+  },
+  "answer": "b"
+ },
+ {
+  "id": 22,
+  "section": "sec2",
+  "sectionName": "2. CPU",
+  "type": "t",
+  "subsection": "Test",
+  "question": "El registro de instrucción (IR):",
+  "options": {
+   "a": "Almacena la dirección de la siguiente instrucción",
+   "b": "Mantiene la sincronía",
+   "c": "Contiene la instrucción que se está ejecutando en ese momento",
+   "d": "Decodifica la instrucción"
+  },
+  "answer": "c"
+ },
+ {
+  "id": 23,
+  "section": "sec2",
+  "sectionName": "2. CPU",
+  "type": "t",
+  "subsection": "Test",
+  "question": "El reloj de la UC:",
+  "options": {
+   "a": "Genera las microinstrucciones",
+   "b": "Almacena operandos",
+   "c": "Decodifica la instrucción",
+   "d": "Mantiene la sincronía con pulsos de tiempo de tamaño fijo"
+  },
+  "answer": "d"
+ },
+ {
+  "id": 24,
+  "section": "sec2",
+  "sectionName": "2. CPU",
+  "type": "t",
+  "subsection": "Test",
+  "question": "El secuenciador (generador de señales):",
+  "options": {
+   "a": "Realiza las sumas",
+   "b": "Genera las microinstrucciones que serán ejecutadas",
+   "c": "Mantiene la sincronía",
+   "d": "Almacena el PC"
+  },
+  "answer": "b"
+ },
+ {
+  "id": 25,
+  "section": "sec2",
+  "sectionName": "2. CPU",
+  "type": "t",
+  "subsection": "Test",
+  "question": "Las etapas de ejecución de una instrucción, en orden, son:",
+  "options": {
+   "a": "Decodificación, búsqueda, ejecución y escritura",
+   "b": "Ejecución, búsqueda, escritura y decodificación",
+   "c": "Búsqueda, ejecución, decodificación y escritura",
+   "d": "Búsqueda, decodificación, ejecución y escritura del resultado"
+  },
+  "answer": "d"
+ },
+ {
+  "id": 26,
+  "section": "sec2",
+  "sectionName": "2. CPU",
+  "type": "t",
+  "subsection": "Test",
+  "question": "Los saltos condicionales y bifurcaciones son instrucciones de:",
+  "options": {
+   "a": "Miscelánea",
+   "b": "Aritmético-lógicas",
+   "c": "Transferencia de control",
+   "d": "Transferencia de la información"
+  },
+  "answer": "c"
+ },
+ {
+  "id": 27,
+  "section": "sec2",
+  "sectionName": "2. CPU",
+  "type": "t",
+  "subsection": "Test",
+  "question": "La arquitectura CISC se caracteriza por:",
+  "options": {
+   "a": "Instrucciones complejas que toman varios ciclos y UC microprogramada",
+   "b": "Instrucciones simples y UC microprogramada",
+   "c": "Instrucciones simples y UC cableada",
+   "d": "Instrucciones complejas y UC cableada"
+  },
+  "answer": "a"
+ },
+ {
+  "id": 28,
+  "section": "sec2",
+  "sectionName": "2. CPU",
+  "type": "t",
+  "subsection": "Test",
+  "question": "La arquitectura RISC se caracteriza por:",
+  "options": {
+   "a": "Instrucciones complejas y UC microprogramada",
+   "b": "Instrucciones complejas de varios ciclos",
+   "c": "Conjunto reducido y simple, UC cableada y menor tiempo de ejecución",
+   "d": "UC microprogramada y mayor tiempo de ejecución"
+  },
+  "answer": "c"
+ },
+ {
+  "id": 29,
+  "section": "sec2",
+  "sectionName": "2. CPU",
+  "type": "t",
+  "subsection": "Test",
+  "question": "ADD 13 7 es un ejemplo de direccionamiento:",
+  "options": {
+   "a": "Implícito",
+   "b": "Inmediato",
+   "c": "Directo absoluto",
+   "d": "Indirecto"
+  },
+  "answer": "b"
+ },
+ {
+  "id": 30,
+  "section": "sec2",
+  "sectionName": "2. CPU",
+  "type": "t",
+  "subsection": "Test",
+  "question": "En el direccionamiento directo absoluto:",
+  "options": {
+   "a": "La instrucción no tiene operandos",
+   "b": "Se indica la posición de memoria de los operandos",
+   "c": "El operando va en la instrucción",
+   "d": "Se usan punteros"
+  },
+  "answer": "b"
+ },
+ {
+  "id": 31,
+  "section": "sec2",
+  "sectionName": "2. CPU",
+  "type": "t",
+  "subsection": "Test",
+  "question": "En el direccionamiento indirecto:",
+  "options": {
+   "a": "El operando va en la instrucción",
+   "b": "Se indica la posición de memoria directamente",
+   "c": "Las direcciones se indican con punteros a los datos",
+   "d": "No hay información sobre los operandos"
+  },
+  "answer": "c"
+ },
+ {
+  "id": 32,
+  "section": "sec2",
+  "sectionName": "2. CPU",
+  "type": "t",
+  "subsection": "Test",
+  "question": "En el direccionamiento implícito:",
+  "options": {
+   "a": "Se indica la posición de memoria",
+   "b": "La instrucción no posee información sobre los operandos",
+   "c": "El operando va en la instrucción",
+   "d": "Se usan punteros"
+  },
+  "answer": "b"
+ },
+ {
+  "id": 33,
+  "section": "sec2",
+  "sectionName": "2. CPU",
+  "type": "t",
+  "subsection": "Test",
+  "question": "La memoria caché:",
+  "options": {
+   "a": "Guarda el firmware",
+   "b": "Es más lenta y barata que la RAM",
+   "c": "Es parte de la ALU",
+   "d": "Almacena datos muy usados y el micro la consulta antes que la RAM"
+  },
+  "answer": "d"
+ },
+ {
+  "id": 34,
+  "section": "sec2",
+  "sectionName": "2. CPU",
+  "type": "vf",
+  "subsection": "Verdadero o Falso",
+  "question": "La UC se encarga de realizar las operaciones aritméticas.",
+  "options": {
+   "a": "Verdadero",
+   "b": "Falso"
+  },
+  "answer": "b"
+ },
+ {
+  "id": 35,
+  "section": "sec2",
+  "sectionName": "2. CPU",
+  "type": "vf",
+  "subsection": "Verdadero o Falso",
+  "question": "El acumulador guarda el resultado de la operación realizada previamente.",
+  "options": {
+   "a": "Verdadero",
+   "b": "Falso"
+  },
+  "answer": "a"
+ },
+ {
+  "id": 36,
+  "section": "sec2",
+  "sectionName": "2. CPU",
+  "type": "vf",
+  "subsection": "Verdadero o Falso",
+  "question": "El PC contiene la instrucción que se está ejecutando.",
+  "options": {
+   "a": "Verdadero",
+   "b": "Falso"
+  },
+  "answer": "b"
+ },
+ {
+  "id": 37,
+  "section": "sec2",
+  "sectionName": "2. CPU",
+  "type": "vf",
+  "subsection": "Verdadero o Falso",
+  "question": "El reloj proporciona pulsos de tiempo de tamaño fijo.",
+  "options": {
+   "a": "Verdadero",
+   "b": "Falso"
+  },
+  "answer": "a"
+ },
+ {
+  "id": 38,
+  "section": "sec2",
+  "sectionName": "2. CPU",
+  "type": "vf",
+  "subsection": "Verdadero o Falso",
+  "question": "La etapa de ejecución es la primera etapa de una instrucción.",
+  "options": {
+   "a": "Verdadero",
+   "b": "Falso"
+  },
+  "answer": "b"
+ },
+ {
+  "id": 39,
+  "section": "sec2",
+  "sectionName": "2. CPU",
+  "type": "vf",
+  "subsection": "Verdadero o Falso",
+  "question": "En RISC las unidades de control son cableadas.",
+  "options": {
+   "a": "Verdadero",
+   "b": "Falso"
+  },
+  "answer": "a"
+ },
+ {
+  "id": 40,
+  "section": "sec2",
+  "sectionName": "2. CPU",
+  "type": "vf",
+  "subsection": "Verdadero o Falso",
+  "question": "En CISC las instrucciones son sencillas y de un solo ciclo.",
+  "options": {
+   "a": "Verdadero",
+   "b": "Falso"
+  },
+  "answer": "b"
+ },
+ {
+  "id": 41,
+  "section": "sec2",
+  "sectionName": "2. CPU",
+  "type": "vf",
+  "subsection": "Verdadero o Falso",
+  "question": "En el direccionamiento inmediato el operando se incluye en la propia instrucción.",
+  "options": {
+   "a": "Verdadero",
+   "b": "Falso"
+  },
+  "answer": "a"
+ },
+ {
+  "id": 42,
+  "section": "sec2",
+  "sectionName": "2. CPU",
+  "type": "vf",
+  "subsection": "Verdadero o Falso",
+  "question": "En el direccionamiento implícito se usan punteros.",
+  "options": {
+   "a": "Verdadero",
+   "b": "Falso"
+  },
+  "answer": "b"
+ },
+ {
+  "id": 43,
+  "section": "sec2",
+  "sectionName": "2. CPU",
+  "type": "vf",
+  "subsection": "Verdadero o Falso",
+  "question": "La memoria caché es más lenta y barata que la RAM.",
+  "options": {
+   "a": "Verdadero",
+   "b": "Falso"
+  },
+  "answer": "b"
+ },
+ {
+  "id": 44,
+  "section": "sec2",
+  "sectionName": "2. CPU",
+  "type": "vf",
+  "subsection": "Verdadero o Falso",
+  "question": "Los niveles de la caché son L1, L2 y L3.",
+  "options": {
+   "a": "Verdadero",
+   "b": "Falso"
+  },
+  "answer": "a"
+ },
+ {
+  "id": 45,
+  "section": "sec3",
+  "sectionName": "3. La memoria",
+  "type": "t",
+  "subsection": "Test",
+  "question": "Tiempo de acceso de los registros (nivel 0):",
+  "options": {
+   "a": "30-200 ns",
+   "b": "Hasta 10 ns",
+   "c": "0,25-0,5 ns",
+   "d": "Varios milisegundos"
+  },
+  "answer": "c"
+ },
+ {
+  "id": 46,
+  "section": "sec3",
+  "sectionName": "3. La memoria",
+  "type": "t",
+  "subsection": "Test",
+  "question": "Tiempo de acceso de la memoria RAM (nivel 2):",
+  "options": {
+   "a": "0,25-0,5 ns",
+   "b": "30 a 200 ns",
+   "c": "Hasta 10 ns",
+   "d": "Menos de 1 ns"
+  },
+  "answer": "b"
+ },
+ {
+  "id": 47,
+  "section": "sec3",
+  "sectionName": "3. La memoria",
+  "type": "t",
+  "subsection": "Test",
+  "question": "Tiempo de acceso de la memoria caché (nivel 1):",
+  "options": {
+   "a": "Hasta 10 ns",
+   "b": "0,25-0,5 ns",
+   "c": "Varios segundos",
+   "d": "30 a 200 ns"
+  },
+  "answer": "a"
+ },
+ {
+  "id": 48,
+  "section": "sec3",
+  "sectionName": "3. La memoria",
+  "type": "t",
+  "subsection": "Test",
+  "question": "Propiedad de inclusión:",
+  "options": {
+   "a": "Un dato solo está en el nivel superior",
+   "b": "Los datos de la RAM no están en el disco",
+   "c": "Si un dato está en un nivel, solo está en ese",
+   "d": "Si un dato está en un nivel, también está en los inferiores"
+  },
+  "answer": "d"
+ },
+ {
+  "id": 49,
+  "section": "sec3",
+  "sectionName": "3. La memoria",
+  "type": "t",
+  "subsection": "Test",
+  "question": "La memoria principal (nivel 2) es de tecnología:",
+  "options": {
+   "a": "ROM",
+   "b": "SSD",
+   "c": "DRAM",
+   "d": "SRAM"
+  },
+  "answer": "c"
+ },
+ {
+  "id": 50,
+  "section": "sec3",
+  "sectionName": "3. La memoria",
+  "type": "t",
+  "subsection": "Test",
+  "question": "La memoria ROM:",
+  "options": {
+   "a": "Se borra al apagar",
+   "b": "Es la memoria virtual",
+   "c": "Se programa en fabricación, aloja el firmware y usa tecnología MOS",
+   "d": "Está hecha de condensadores"
+  },
+  "answer": "c"
+ },
+ {
+  "id": 51,
+  "section": "sec3",
+  "sectionName": "3. La memoria",
+  "type": "t",
+  "subsection": "Test",
+  "question": "La DRAM está construida a base de:",
+  "options": {
+   "a": "Diodos",
+   "b": "Condensadores",
+   "c": "Resistencias",
+   "d": "Biestables"
+  },
+  "answer": "b"
+ },
+ {
+  "id": 52,
+  "section": "sec3",
+  "sectionName": "3. La memoria",
+  "type": "t",
+  "subsection": "Test",
+  "question": "La memoria virtual:",
+  "options": {
+   "a": "Usa la RAM como disco",
+   "b": "Es una caché ampliada",
+   "c": "Es una ROM modificable",
+   "d": "Usa el disco duro como RAM virtual, es mucho más lenta y en Linux se llama SWAP"
+  },
+  "answer": "d"
+ },
+ {
+  "id": 53,
+  "section": "sec3",
+  "sectionName": "3. La memoria",
+  "type": "vf",
+  "subsection": "Verdadero o Falso",
+  "question": "Los registros tienen un tiempo de acceso de 30 a 200 ns.",
+  "options": {
+   "a": "Verdadero",
+   "b": "Falso"
+  },
+  "answer": "b"
+ },
+ {
+  "id": 54,
+  "section": "sec3",
+  "sectionName": "3. La memoria",
+  "type": "vf",
+  "subsection": "Verdadero o Falso",
+  "question": "Si un dato está en un nivel de memoria, también está en los inferiores.",
+  "options": {
+   "a": "Verdadero",
+   "b": "Falso"
+  },
+  "answer": "a"
+ },
+ {
+  "id": 55,
+  "section": "sec3",
+  "sectionName": "3. La memoria",
+  "type": "vf",
+  "subsection": "Verdadero o Falso",
+  "question": "La SRAM está construida a base de condensadores.",
+  "options": {
+   "a": "Verdadero",
+   "b": "Falso"
+  },
+  "answer": "b"
+ },
+ {
+  "id": 56,
+  "section": "sec3",
+  "sectionName": "3. La memoria",
+  "type": "vf",
+  "subsection": "Verdadero o Falso",
+  "question": "La memoria virtual es mucho más lenta que la RAM.",
+  "options": {
+   "a": "Verdadero",
+   "b": "Falso"
+  },
+  "answer": "a"
+ },
+ {
+  "id": 57,
+  "section": "sec3",
+  "sectionName": "3. La memoria",
+  "type": "vf",
+  "subsection": "Verdadero o Falso",
+  "question": "En Linux la memoria virtual se conoce como DMA.",
+  "options": {
+   "a": "Verdadero",
+   "b": "Falso"
+  },
+  "answer": "b"
+ },
+ {
+  "id": 58,
+  "section": "sec3",
+  "sectionName": "3. La memoria",
+  "type": "vf",
+  "subsection": "Verdadero o Falso",
+  "question": "Las memorias ROM más modernas pueden ser reescritas.",
+  "options": {
+   "a": "Verdadero",
+   "b": "Falso"
+  },
+  "answer": "a"
+ },
+ {
+  "id": 59,
+  "section": "sec4",
+  "sectionName": "4. Otros elementos del SI",
+  "type": "t",
+  "subsection": "Test",
+  "question": "PCB significa:",
+  "options": {
+   "a": "Peripheral Component Board",
+   "b": "Printed Circuit Board",
+   "c": "Programmable Control Bus",
+   "d": "Primary Core Block"
+  },
+  "answer": "b"
+ },
+ {
+  "id": 60,
+  "section": "sec4",
+  "sectionName": "4. Otros elementos del SI",
+  "type": "t",
+  "subsection": "Test",
+  "question": "Tipos de zócalo:",
+  "options": {
+   "a": "PGA, LGA y ZIF",
+   "b": "L1, L2 y L3",
+   "c": "SATA, IDE y SCSI",
+   "d": "DDR, DIMM y SDRAM"
+  },
+  "answer": "a"
+ },
+ {
+  "id": 61,
+  "section": "sec4",
+  "sectionName": "4. Otros elementos del SI",
+  "type": "t",
+  "subsection": "Test",
+  "question": "Los bancos de memoria funcionan a la velocidad del módulo:",
+  "options": {
+   "a": "Más rápido",
+   "b": "Medio",
+   "c": "Primero instalado",
+   "d": "Más lento"
+  },
+  "answer": "d"
+ },
+ {
+  "id": 62,
+  "section": "sec4",
+  "sectionName": "4. Otros elementos del SI",
+  "type": "t",
+  "subsection": "Test",
+  "question": "El chipset se divide en:",
+  "options": {
+   "a": "BIOS y pila",
+   "b": "Northbridge y Southbridge",
+   "c": "Caché y RAM",
+   "d": "ALU y UC"
+  },
+  "answer": "b"
+ },
+ {
+  "id": 63,
+  "section": "sec4",
+  "sectionName": "4. Otros elementos del SI",
+  "type": "t",
+  "subsection": "Test",
+  "question": "La BIOS (Basic Input Output System):",
+  "options": {
+   "a": "Se borra al apagar el equipo",
+   "b": "Está en una RAM",
+   "c": "Es parte del chipset",
+   "d": "Está en una ROM y se alimenta continuamente con una pila"
+  },
+  "answer": "d"
+ },
+ {
+  "id": 64,
+  "section": "sec4",
+  "sectionName": "4. Otros elementos del SI",
+  "type": "t",
+  "subsection": "Test",
+  "question": "La memoria de vídeo de la tarjeta gráfica es:",
+  "options": {
+   "a": "Adicional y separada de la RAM",
+   "b": "La misma RAM del sistema",
+   "c": "Parte del disco",
+   "d": "Parte de la caché"
+  },
+  "answer": "a"
+ },
+ {
+  "id": 65,
+  "section": "sec4",
+  "sectionName": "4. Otros elementos del SI",
+  "type": "t",
+  "subsection": "Test",
+  "question": "En las interrupciones:",
+  "options": {
+   "a": "El periférico inicia la transferencia interrumpiendo al procesador",
+   "b": "Lo decide la BIOS",
+   "c": "El periférico accede directamente a memoria",
+   "d": "La CPU decide cuándo transferir"
+  },
+  "answer": "a"
+ },
+ {
+  "id": 66,
+  "section": "sec4",
+  "sectionName": "4. Otros elementos del SI",
+  "type": "t",
+  "subsection": "Test",
+  "question": "En la etapa 3 de la evolución de la comunicación de periféricos se incorpora:",
+  "options": {
+   "a": "Un bus que adapta velocidades",
+   "b": "Un controlador de E/S",
+   "c": "La RAM independiente",
+   "d": "DMA"
+  },
+  "answer": "b"
+ },
+ {
+  "id": 67,
+  "section": "sec4",
+  "sectionName": "4. Otros elementos del SI",
+  "type": "t",
+  "subsection": "Test",
+  "question": "Las memorias secundarias se caracterizan por:",
+  "options": {
+   "a": "Ser pequeñas y caras",
+   "b": "Alta capacidad, no volátiles, menor velocidad y menor precio por byte",
+   "c": "Formar la memoria interna",
+   "d": "Ser volátiles y rápidas"
+  },
+  "answer": "b"
+ },
+ {
+  "id": 68,
+  "section": "sec4",
+  "sectionName": "4. Otros elementos del SI",
+  "type": "t",
+  "subsection": "Test",
+  "question": "RAID 0 tiene como inconveniente:",
+  "options": {
+   "a": "No mejora la velocidad",
+   "b": "No existe redundancia de los datos",
+   "c": "Doble paridad",
+   "d": "Pérdida de espacio"
+  },
+  "answer": "b"
+ },
+ {
+  "id": 69,
+  "section": "sec4",
+  "sectionName": "4. Otros elementos del SI",
+  "type": "t",
+  "subsection": "Test",
+  "question": "RAID 1 trabaja por pares de discos creando espejos; su inconveniente es:",
+  "options": {
+   "a": "Necesita 4 discos",
+   "b": "La pérdida de espacio de almacenamiento",
+   "c": "No mejora la lectura",
+   "d": "No hay redundancia"
+  },
+  "answer": "b"
+ },
+ {
+  "id": 70,
+  "section": "sec4",
+  "sectionName": "4. Otros elementos del SI",
+  "type": "t",
+  "subsection": "Test",
+  "question": "RAID 5 con 3 discos de 1 TB da:",
+  "options": {
+   "a": "2 TB y 2 fallos",
+   "b": "2 TB y permite 1 fallo",
+   "c": "3 TB y 0 fallos",
+   "d": "1 TB y 1 fallo"
+  },
+  "answer": "b"
+ },
+ {
+  "id": 71,
+  "section": "sec4",
+  "sectionName": "4. Otros elementos del SI",
+  "type": "t",
+  "subsection": "Test",
+  "question": "RAID 6 con 4 discos de 1 TB da:",
+  "options": {
+   "a": "3 TB y 1 fallo",
+   "b": "4 TB y 0 fallos",
+   "c": "2 TB y permite 2 fallos",
+   "d": "2 TB y 1 fallo"
+  },
+  "answer": "c"
+ },
+ {
+  "id": 72,
+  "section": "sec4",
+  "sectionName": "4. Otros elementos del SI",
+  "type": "t",
+  "subsection": "Test",
+  "question": "RAID 10 (1+0) con 4 discos de 1 TB da:",
+  "options": {
+   "a": "3 TB y 1 fallo",
+   "b": "4 TB y 0 fallos",
+   "c": "2 TB y 1 fallo",
+   "d": "2 TB y permite 2 fallos, anidando un RAID 1 en un RAID 0"
+  },
+  "answer": "d"
+ },
+ {
+  "id": 73,
+  "section": "sec4",
+  "sectionName": "4. Otros elementos del SI",
+  "type": "vf",
+  "subsection": "Verdadero o Falso",
+  "question": "Los primeros microprocesadores se podían cambiar libremente en la placa.",
+  "options": {
+   "a": "Verdadero",
+   "b": "Falso"
+  },
+  "answer": "b"
+ },
+ {
+  "id": 74,
+  "section": "sec4",
+  "sectionName": "4. Otros elementos del SI",
+  "type": "vf",
+  "subsection": "Verdadero o Falso",
+  "question": "La placa base determina el zócalo y el zócalo el micro que soporta.",
+  "options": {
+   "a": "Verdadero",
+   "b": "Falso"
+  },
+  "answer": "a"
+ },
+ {
+  "id": 75,
+  "section": "sec4",
+  "sectionName": "4. Otros elementos del SI",
+  "type": "vf",
+  "subsection": "Verdadero o Falso",
+  "question": "El sistema siempre funcionará a la velocidad de la memoria más rápida.",
+  "options": {
+   "a": "Verdadero",
+   "b": "Falso"
+  },
+  "answer": "b"
+ },
+ {
+  "id": 76,
+  "section": "sec4",
+  "sectionName": "4. Otros elementos del SI",
+  "type": "vf",
+  "subsection": "Verdadero o Falso",
+  "question": "El chipset estipula los elementos que puede contener la placa base.",
+  "options": {
+   "a": "Verdadero",
+   "b": "Falso"
+  },
+  "answer": "a"
+ },
+ {
+  "id": 77,
+  "section": "sec4",
+  "sectionName": "4. Otros elementos del SI",
+  "type": "vf",
+  "subsection": "Verdadero o Falso",
+  "question": "La BIOS está contenida en una memoria RAM.",
+  "options": {
+   "a": "Verdadero",
+   "b": "Falso"
+  },
+  "answer": "b"
+ },
+ {
+  "id": 78,
+  "section": "sec4",
+  "sectionName": "4. Otros elementos del SI",
+  "type": "vf",
+  "subsection": "Verdadero o Falso",
+  "question": "La tarjeta gráfica realiza sus cálculos al margen de la CPU y la RAM.",
+  "options": {
+   "a": "Verdadero",
+   "b": "Falso"
+  },
+  "answer": "a"
+ },
+ {
+  "id": 79,
+  "section": "sec4",
+  "sectionName": "4. Otros elementos del SI",
+  "type": "vf",
+  "subsection": "Verdadero o Falso",
+  "question": "En las interrupciones es la CPU quien decide cuándo se inicia la transferencia.",
+  "options": {
+   "a": "Verdadero",
+   "b": "Falso"
+  },
+  "answer": "b"
+ },
+ {
+  "id": 80,
+  "section": "sec4",
+  "sectionName": "4. Otros elementos del SI",
+  "type": "vf",
+  "subsection": "Verdadero o Falso",
+  "question": "Con DMA el periférico tiene acceso directo a la memoria.",
+  "options": {
+   "a": "Verdadero",
+   "b": "Falso"
+  },
+  "answer": "a"
+ },
+ {
+  "id": 81,
+  "section": "sec4",
+  "sectionName": "4. Otros elementos del SI",
+  "type": "vf",
+  "subsection": "Verdadero o Falso",
+  "question": "Las memorias secundarias son volátiles.",
+  "options": {
+   "a": "Verdadero",
+   "b": "Falso"
+  },
+  "answer": "b"
+ },
+ {
+  "id": 82,
+  "section": "sec4",
+  "sectionName": "4. Otros elementos del SI",
+  "type": "vf",
+  "subsection": "Verdadero o Falso",
+  "question": "RAID 0 permite que falle 1 disco sin perder datos.",
+  "options": {
+   "a": "Verdadero",
+   "b": "Falso"
+  },
+  "answer": "b"
+ },
+ {
+  "id": 83,
+  "section": "sec4",
+  "sectionName": "4. Otros elementos del SI",
+  "type": "vf",
+  "subsection": "Verdadero o Falso",
+  "question": "RAID 6 con 4 discos de 1 TB permite 2 fallos.",
+  "options": {
+   "a": "Verdadero",
+   "b": "Falso"
+  },
+  "answer": "a"
+ },
+ {
+  "id": 84,
+  "section": "sec4",
+  "sectionName": "4. Otros elementos del SI",
+  "type": "vf",
+  "subsection": "Verdadero o Falso",
+  "question": "RAID 5 con 3 discos de 1 TB da un volumen de 3 TB.",
+  "options": {
+   "a": "Verdadero",
+   "b": "Falso"
+  },
+  "answer": "b"
+ },
+ {
+  "id": 85,
+  "section": "sec4",
+  "sectionName": "4. Otros elementos del SI",
+  "type": "vf",
+  "subsection": "Verdadero o Falso",
+  "question": "RAID 10 anida un RAID 1 dentro de un RAID 0.",
+  "options": {
+   "a": "Verdadero",
+   "b": "Falso"
+  },
+  "answer": "a"
+ }
+];;
+
+    // =========================================================================
+    // APPLICATION STATE
+    // =========================================================================
+    const state = {
+      userAnswers: {},        // { [questionId]: 'a' | 'b' | 'c' | 'd' }
+      filter: 'all',          // 'all' | 'sec1' | 'sec2' | 'sec3' | 'wrong' | 'unanswered'
+      viewMode: 'list',       // 'list' | 'single'
+      singleIndex: 0,         // current index in filteredQuestions
+      shuffleQuestions: false,
+      shuffleOptions: false,
+      penaltyMode: false,     // true => 3 wrong answers subtract 1 correct answer
+      allowRetry: false,      // true => user can re-click after wrong answer
+      questionOrder: QUESTIONS_DATA.map(q => q.id),
+      optionOrders: {}        // { [questionId]: ['a', 'b', 'c', 'd'] }
+    };
+
+    // Initialize default option orders
+    QUESTIONS_DATA.forEach(q => {
+      state.optionOrders[q.id] = Object.keys(q.options);
+    });
+
+    // Load saved progress from localStorage if available
+    try {
+      const saved = localStorage.getItem('ut2_slides_quiz_v1');
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (parsed && typeof parsed.userAnswers === 'object') {
+          state.userAnswers = parsed.userAnswers;
+        }
+        if (typeof parsed.penaltyMode === 'boolean') state.penaltyMode = parsed.penaltyMode;
+        if (typeof parsed.allowRetry === 'boolean') state.allowRetry = parsed.allowRetry;
+      }
+    } catch (e) {
+      console.warn('No se pudo cargar progreso previo:', e);
+    }
+
+    function saveProgress() {
+      try {
+        localStorage.setItem('ut2_slides_quiz_v1', JSON.stringify({
+          userAnswers: state.userAnswers,
+          penaltyMode: state.penaltyMode,
+          allowRetry: state.allowRetry
+        }));
+      } catch (e) {
+        // Ignore storage errors
+      }
+    }
+
+    // =========================================================================
+    // HELPER FUNCTIONS
+    // =========================================================================
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function getQuestionById(id) {
+      return QUESTIONS_DATA.find(q => q.id === id);
+    }
+
+    function getOrderedQuestions() {
+      return state.questionOrder.map(id => getQuestionById(id));
+    }
+
+    function getFilteredQuestions() {
+      const ordered = getOrderedQuestions();
+      return ordered.filter(q => {
+        const userAns = state.userAnswers[q.id];
+        if (state.filter === 'all') return true;
+        if (state.filter === 'sec1' || state.filter === 'sec2' || state.filter === 'sec3') {
+          return q.section === state.filter;
+        }
+        if (state.filter === 'test' || state.filter === 'vf') { return (q.type || 't') === (state.filter === 'vf' ? 'vf' : 't'); }
+        if (state.filter === 'wrong') {
+          return userAns !== undefined && userAns !== q.answer;
+        }
+        if (state.filter === 'unanswered') {
+          return userAns === undefined;
+        }
+        return true;
+      });
+    }
+
+    // =========================================================================
+    // SCOREBOARD & STATS UPDATE
+    // =========================================================================
+    function updateScoreboard() {
+      const total = QUESTIONS_DATA.length;
+      let answered = 0;
+      let correct = 0;
+      let wrong = 0;
+
+      QUESTIONS_DATA.forEach(q => {
+        const ans = state.userAnswers[q.id];
+        if (ans !== undefined) {
+          answered++;
+          if (ans === q.answer) {
+            correct++;
+          } else {
+            wrong++;
+          }
+        }
+      });
+
+      // Grade calculation over 10
+      let rawScore = correct;
+      if (state.penaltyMode) {
+        rawScore = Math.max(0, correct - (wrong / 3));
+      }
+      const grade = (rawScore / total) * 10;
+
+      document.getElementById('statAnswered').textContent = `${answered} / ${total}`;
+      document.getElementById('statCorrect').textContent = correct;
+      document.getElementById('statWrong').textContent = wrong;
+      document.getElementById('statGrade').textContent = grade.toFixed(2);
+      document.getElementById('summaryGrade').textContent = grade.toFixed(2);
+
+      document.getElementById('gradeLabel').textContent = state.penaltyMode
+        ? 'Nota (-1/3 fallos)'
+        : 'Nota (s/10)';
+
+      // Update progress bars
+      const correctPct = (correct / total) * 100;
+      const wrongPct = (wrong / total) * 100;
+      document.getElementById('progressCorrectBar').style.width = `${correctPct}%`;
+      document.getElementById('progressWrongBar').style.width = `${wrongPct}%`;
+
+      // Update summary card message
+      const summaryText = document.getElementById('summaryText');
+      if (answered === 0) {
+        summaryText.textContent = "Responde a las preguntas haciendo clic sobre la opción correcta. Verás al instante si es Verdadero o Falso.";
+      } else if (answered < total) {
+        summaryText.textContent = `Llevas ${answered} de ${total} preguntas respondidas (${correct} aciertos y ${wrong} fallos). ¡Sigue así!`;
+      } else {
+        summaryText.textContent = `¡Test completado! Has acertado ${correct} de ${total} preguntas con ${wrong} fallos.`;
+      }
+
+      // Update Filter dropdown label for wrong count
+      const wrongOption = document.querySelector('#topicFilter option[value="wrong"]');
+      if (wrongOption) {
+        wrongOption.textContent = `Solo falladas (${wrong})`;
+      }
+      const unansweredOption = document.querySelector('#topicFilter option[value="unanswered"]');
+      if (unansweredOption) {
+        unansweredOption.textContent = `Pendientes por responder (${total - answered})`;
+      }
+    }
+
+    // =========================================================================
+    // RENDERING QUESTIONS
+    // =========================================================================
+    function createQuestionCardHTML(q) {
+      const userAns = state.userAnswers[q.id];
+      const isAnswered = userAns !== undefined;
+      const isCorrect = isAnswered && userAns === q.answer;
+      const optKeys = state.optionOrders[q.id] || ['a', 'b', 'c', 'd'];
+
+      // Card border styling based on status
+      let cardBorderClass = "border-slate-200 dark:border-slate-800";
+      if (isAnswered) {
+        cardBorderClass = isCorrect
+          ? "border-emerald-400/80 dark:border-emerald-700/80 ring-1 ring-emerald-500/20"
+          : "border-rose-400/80 dark:border-rose-700/80 ring-1 ring-rose-500/20";
+      }
+
+      // Instant Verdadero / Falso Feedback Banner
+      let feedbackHTML = "";
+      if (isAnswered) {
+        if (isCorrect) {
+          feedbackHTML = `
+            <div class="feedback-badge mt-3.5 px-3.5 py-2.5 rounded-xl bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-800/80 flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2 text-emerald-800 dark:text-emerald-200 font-bold text-xs sm:text-sm">
+                <span class="w-5 h-5 rounded-full bg-emerald-600 text-white flex items-center justify-center text-xs shrink-0">✓</span>
+                <span>${q.type === 'vf' ? '¡Correcto!' : 'VERDADERO · ¡Respuesta correcta!'}</span>
+              </div>
+              <span class="font-mono text-xs font-semibold text-emerald-700 dark:text-emerald-300 uppercase">Opción ${q.answer})</span>
+            </div>
+          `;
+        } else {
+          feedbackHTML = `
+            <div class="feedback-badge mt-3.5 px-3.5 py-2.5 rounded-xl bg-rose-50 dark:bg-rose-950/60 border border-rose-200 dark:border-rose-800/80 flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2 text-rose-800 dark:text-rose-200 font-bold text-xs sm:text-sm">
+                <span class="w-5 h-5 rounded-full bg-rose-600 text-white flex items-center justify-center text-xs shrink-0">✗</span>
+                <span>${q.type === 'vf' ? 'Incorrecto' : 'FALSO · Respuesta incorrecta'}</span>
+              </div>
+              <span class="font-mono text-xs font-bold text-emerald-700 dark:text-emerald-300 bg-emerald-100/80 dark:bg-emerald-900/50 px-2 py-0.5 rounded-md">
+                Correcta: ${q.answer.toUpperCase()})
+              </span>
+            </div>
+          `;
+        }
+      }
+
+      // Build Options HTML
+      const displayLetters = ['a', 'b', 'c', 'd'];
+      const optionsHTML = optKeys.map((origKey, idx) => {
+        const displayLabel = state.shuffleOptions ? displayLetters[idx] : origKey;
+        const optionText = q.options[origKey];
+
+        let btnClasses = "border-slate-200 dark:border-slate-700/90 bg-slate-50/70 dark:bg-slate-800/60 hover:bg-indigo-50/70 dark:hover:bg-slate-800 hover:border-indigo-300 dark:hover:border-indigo-600 text-slate-800 dark:text-slate-100";
+        let badgeClasses = "bg-white dark:bg-slate-700 text-slate-700 dark:text-slate-200 border-slate-300 dark:border-slate-600";
+        let statusIcon = "";
+
+        if (isAnswered) {
+          if (origKey === q.answer) {
+            // Always highlight the true correct answer in green once answered
+            btnClasses = "border-emerald-500 dark:border-emerald-500 bg-emerald-50/90 dark:bg-emerald-950/50 text-emerald-950 dark:text-emerald-100 font-medium shadow-sm";
+            badgeClasses = "bg-emerald-600 text-white border-emerald-600";
+            statusIcon = `<span class="ml-auto text-xs font-extrabold text-emerald-700 dark:text-emerald-300 shrink-0 pl-2">✓ Verdadero</span>`;
+          } else if (origKey === userAns && origKey !== q.answer) {
+            // Highlight the user's wrong choice in red
+            btnClasses = "border-rose-500 dark:border-rose-500 bg-rose-50/90 dark:bg-rose-950/50 text-rose-950 dark:text-rose-100 font-medium";
+            badgeClasses = "bg-rose-600 text-white border-rose-600";
+            statusIcon = `<span class="ml-auto text-xs font-extrabold text-rose-700 dark:text-rose-300 shrink-0 pl-2">✗ Falso</span>`;
+          } else {
+            // Dim remaining unselected wrong options
+            btnClasses = "border-slate-200/70 dark:border-slate-800 bg-slate-50/40 dark:bg-slate-900/40 text-slate-400 dark:text-slate-500 opacity-70";
+            badgeClasses = "bg-slate-100 dark:bg-slate-800 text-slate-400 dark:text-slate-500 border-slate-200 dark:border-slate-700";
+          }
+        }
+
+        const isDisabled = isAnswered && !state.allowRetry;
+
+        return `
+          <button
+            type="button"
+            data-qid="${q.id}"
+            data-opt="${origKey}"
+            ${isDisabled ? 'disabled' : ''}
+            class="option-btn w-full text-left px-3.5 py-2.5 sm:py-3 rounded-xl border ${btnClasses} flex items-center gap-3 cursor-pointer disabled:cursor-default"
+          >
+            <span class="w-6 h-6 rounded-lg border ${badgeClasses} font-mono text-xs font-bold flex items-center justify-center uppercase shrink-0">
+              ${displayLabel}
+            </span>
+            <span class="text-xs sm:text-sm leading-snug">${optionText}</span>
+            ${statusIcon}
+          </button>
+        `;
+      }).join('');
+
+      return `
+        <article id="q-card-${q.id}" class="bg-white dark:bg-slate-900 rounded-2xl border ${cardBorderClass} p-4 sm:p-5 shadow-sm transition-colors">
+          <!-- Meta Header: Number + Section/Subsection -->
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+            <div class="flex items-center gap-2">
+              <span class="font-mono text-xs font-extrabold px-2.5 py-1 rounded-lg bg-indigo-50 dark:bg-indigo-950/70 text-indigo-700 dark:text-indigo-300 border border-indigo-200/70 dark:border-indigo-800/70">
+                #${q.id}
+              </span>
+              <span class="text-[11px] sm:text-xs font-medium text-slate-500 dark:text-slate-400">
+                ${q.sectionName} · <span class="text-slate-700 dark:text-slate-300 font-semibold">${q.subsection}</span>
+              </span>
+            </div>
+            ${isAnswered ? `
+              <button type="button" data-clear-qid="${q.id}" title="Borrar respuesta de esta pregunta"
+                class="text-[11px] font-medium text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 underline">
+                Limpiar
+              </button>
+            ` : ''}
+          </div>
+
+          <!-- Question Prompt -->
+          <h3 class="text-sm sm:text-base font-bold text-slate-900 dark:text-white leading-snug mb-3.5">
+            ${q.question}
+          </h3>
+
+          <!-- Options Grid -->
+          <div class="grid grid-cols-1 gap-2">
+            ${optionsHTML}
+          </div>
+
+          <!-- Instant Feedback Banner -->
+          ${feedbackHTML}
+        </article>
+      `;
+    }
+
+    function render() {
+      updateScoreboard();
+
+      const filtered = getFilteredQuestions();
+      const container = document.getElementById('questionsContainer');
+      const emptyState = document.getElementById('emptyState');
+      const singleNavTop = document.getElementById('singleNavTop');
+      const singleNavBottom = document.getElementById('singleNavBottom');
+
+      if (filtered.length === 0) {
+        container.innerHTML = '';
+        emptyState.classList.remove('hidden');
+        singleNavTop.classList.add('hidden');
+        singleNavBottom.classList.add('hidden');
+        return;
+      }
+
+      emptyState.classList.add('hidden');
+
+      if (state.viewMode === 'single') {
+        // Clamp singleIndex
+        if (state.singleIndex >= filtered.length) state.singleIndex = filtered.length - 1;
+        if (state.singleIndex < 0) state.singleIndex = 0;
+
+        singleNavTop.classList.remove('hidden');
+        singleNavBottom.classList.remove('hidden');
+
+        const currentQ = filtered[state.singleIndex];
+        container.innerHTML = createQuestionCardHTML(currentQ);
+
+        document.getElementById('singleCounter').textContent =
+          `Pregunta ${state.singleIndex + 1} de ${filtered.length} (Nº ${currentQ.id})`;
+
+        const isFirst = state.singleIndex === 0;
+        const isLast = state.singleIndex === filtered.length - 1;
+        document.getElementById('prevQBtn').disabled = isFirst;
+        document.getElementById('prevQBtnBottom').disabled = isFirst;
+        document.getElementById('nextQBtn').disabled = isLast;
+        document.getElementById('nextQBtnBottom').disabled = isLast;
+      } else {
+        singleNavTop.classList.add('hidden');
+        singleNavBottom.classList.add('hidden');
+
+        // Render all filtered questions with section dividers when in default order & 'all' filter
+        let html = '';
+        let lastSubsection = '';
+
+        filtered.forEach(q => {
+          if (!state.shuffleQuestions && state.filter === 'all' && q.subsection !== lastSubsection) {
+            lastSubsection = q.subsection;
+            html += `
+              <div class="pt-3 pb-1 px-1 flex items-center gap-2">
+                <div class="h-px bg-slate-200 dark:bg-slate-800 flex-1"></div>
+                <span class="text-xs font-extrabold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">
+                  ${q.sectionName} — ${q.subsection}
+                </span>
+                <div class="h-px bg-slate-200 dark:bg-slate-800 flex-1"></div>
+              </div>
+            `;
+          }
+          html += createQuestionCardHTML(q);
+        });
+
+        container.innerHTML = html;
+      }
+    }
+
+    // =========================================================================
+    // EVENT HANDLERS
+    // =========================================================================
+    // Delegate option clicks & individual clear clicks
+    document.getElementById('questionsContainer').addEventListener('click', (e) => {
+      const clearBtn = e.target.closest('[data-clear-qid]');
+      if (clearBtn) {
+        const qid = Number(clearBtn.getAttribute('data-clear-qid'));
+        delete state.userAnswers[qid];
+        saveProgress();
+        render();
+        return;
+      }
+
+      const btn = e.target.closest('.option-btn');
+      if (!btn || btn.disabled) return;
+
+      const qid = Number(btn.getAttribute('data-qid'));
+      const selectedOpt = btn.getAttribute('data-opt');
+
+      state.userAnswers[qid] = selectedOpt;
+      saveProgress();
+
+      // Re-render card efficiently or full view
+      if (state.viewMode === 'single') {
+        render();
+      } else {
+        const cardEl = document.getElementById(`q-card-${qid}`);
+        const qObj = getQuestionById(qid);
+        if (cardEl && qObj) {
+          cardEl.outerHTML = createQuestionCardHTML(qObj);
+        }
+        updateScoreboard();
+      }
+    });
+
+    // Topic Filter
+    document.getElementById('topicFilter').addEventListener('change', (e) => {
+      state.filter = e.target.value;
+      state.singleIndex = 0;
+      render();
+    });
+
+    document.getElementById('showAllFallbackBtn').addEventListener('click', () => {
+      state.filter = 'all';
+      document.getElementById('topicFilter').value = 'all';
+      state.singleIndex = 0;
+      render();
+    });
+
+    document.getElementById('reviewWrongQuickBtn').addEventListener('click', () => {
+      state.filter = 'wrong';
+      document.getElementById('topicFilter').value = 'wrong';
+      state.singleIndex = 0;
+      render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    // View Mode Toggles
+    const viewListBtn = document.getElementById('viewListBtn');
+    const viewSingleBtn = document.getElementById('viewSingleBtn');
+
+    function setViewMode(mode) {
+      state.viewMode = mode;
+      if (mode === 'list') {
+        viewListBtn.className = "px-3 py-1.5 rounded-lg text-xs font-semibold bg-white dark:bg-slate-700 text-indigo-600 dark:text-indigo-300 shadow-sm transition";
+        viewSingleBtn.className = "px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition";
+      } else {
+        viewSingleBtn.className = "px-3 py-1.5 rounded-lg text-xs font-semibold bg-white dark:bg-slate-700 text-indigo-600 dark:text-indigo-300 shadow-sm transition";
+        viewListBtn.className = "px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition";
+      }
+      render();
+    }
+
+    viewListBtn.addEventListener('click', () => setViewMode('list'));
+    viewSingleBtn.addEventListener('click', () => setViewMode('single'));
+
+    // Single Mode Navigation
+    function goPrev() {
+      if (state.singleIndex > 0) {
+        state.singleIndex--;
+        render();
+      }
+    }
+    function goNext() {
+      const filtered = getFilteredQuestions();
+      if (state.singleIndex < filtered.length - 1) {
+        state.singleIndex++;
+        render();
+      }
+    }
+
+    document.getElementById('prevQBtn').addEventListener('click', goPrev);
+    document.getElementById('prevQBtnBottom').addEventListener('click', goPrev);
+    document.getElementById('nextQBtn').addEventListener('click', goNext);
+    document.getElementById('nextQBtnBottom').addEventListener('click', goNext);
+
+    // Keyboard shortcuts for Single Mode (Left/Right arrows & A/B/C/D)
+    document.addEventListener('keydown', (e) => {
+      if (state.viewMode !== 'single') return;
+      if (e.target.tagName === 'SELECT' || e.target.tagName === 'INPUT') return;
+
+      if (e.key === 'ArrowLeft') {
+        goPrev();
+      } else if (e.key === 'ArrowRight') {
+        goNext();
+      } else if (['a', 'b', 'c', 'd', 'A', 'B', 'C', 'D'].includes(e.key)) {
+        const filtered = getFilteredQuestions();
+        const currentQ = filtered[state.singleIndex];
+        if (!currentQ) return;
+        const alreadyAnswered = state.userAnswers[currentQ.id] !== undefined;
+        if (alreadyAnswered && !state.allowRetry) return;
+
+        const idx = ['a', 'b', 'c', 'd'].indexOf(e.key.toLowerCase());
+        const optOrder = state.optionOrders[currentQ.id] || ['a', 'b', 'c', 'd'];
+        const mappedOpt = optOrder[idx];
+        if (mappedOpt) {
+          state.userAnswers[currentQ.id] = mappedOpt;
+          saveProgress();
+          render();
+        }
+      }
+    });
+
+    // Shuffle Questions Toggle
+    document.getElementById('shuffleQuestionsBtn').addEventListener('click', () => {
+      state.shuffleQuestions = !state.shuffleQuestions;
+      const label = document.getElementById('shuffleQText');
+      if (state.shuffleQuestions) {
+        state.questionOrder = shuffleArray(QUESTIONS_DATA.map(q => q.id));
+        label.textContent = "Preguntas mezcladas";
+      } else {
+        state.questionOrder = QUESTIONS_DATA.map(q => q.id);
+        label.textContent = "Orden normal";
+      }
+      state.singleIndex = 0;
+      render();
+    });
+
+    // Shuffle Options Toggle
+    document.getElementById('shuffleOptionsBtn').addEventListener('click', () => {
+      state.shuffleOptions = !state.shuffleOptions;
+      const label = document.getElementById('shuffleOptText');
+      if (state.shuffleOptions) {
+        QUESTIONS_DATA.forEach(q => {
+          state.optionOrders[q.id] = (q.type === 'vf' ? Object.keys(q.options) : shuffleArray(['a', 'b', 'c', 'd']));
+        });
+        label.textContent = "Opciones mezcladas";
+      } else {
+        QUESTIONS_DATA.forEach(q => {
+          state.optionOrders[q.id] = Object.keys(q.options);
+        });
+        label.textContent = "Opciones fijas";
+      }
+      render();
+    });
+
+    // Penalty Mode Toggle
+    const penaltyBtn = document.getElementById('penaltyBtn');
+    function updatePenaltyBtnUI() {
+      if (state.penaltyMode) {
+        penaltyBtn.textContent = "Resta 1 cada 3 fallos";
+        penaltyBtn.classList.add('border-indigo-400', 'dark:border-indigo-600', 'text-indigo-700', 'dark:text-indigo-300');
+      } else {
+        penaltyBtn.textContent = "Sin penalización";
+        penaltyBtn.classList.remove('border-indigo-400', 'dark:border-indigo-600', 'text-indigo-700', 'dark:text-indigo-300');
+      }
+    }
+    penaltyBtn.addEventListener('click', () => {
+      state.penaltyMode = !state.penaltyMode;
+      updatePenaltyBtnUI();
+      saveProgress();
+      updateScoreboard();
+    });
+
+    // Retry Mode Toggle
+    const retryModeBtn = document.getElementById('retryModeBtn');
+    function updateRetryBtnUI() {
+      if (state.allowRetry) {
+        retryModeBtn.textContent = "Reintento libre";
+        retryModeBtn.classList.add('border-amber-400', 'dark:border-amber-600', 'text-amber-700', 'dark:text-amber-300');
+      } else {
+        retryModeBtn.textContent = "Bloqueo al responder";
+        retryModeBtn.classList.remove('border-amber-400', 'dark:border-amber-600', 'text-amber-700', 'dark:text-amber-300');
+      }
+    }
+    retryModeBtn.addEventListener('click', () => {
+      state.allowRetry = !state.allowRetry;
+      updateRetryBtnUI();
+      saveProgress();
+      render();
+    });
+
+    // Reset Flow (Custom Banner without confirm())
+    const resetConfirmBanner = document.getElementById('resetConfirmBanner');
+    document.getElementById('resetBtn').addEventListener('click', () => {
+      resetConfirmBanner.classList.remove('hidden');
+    });
+    document.getElementById('cancelResetBtn').addEventListener('click', () => {
+      resetConfirmBanner.classList.add('hidden');
+    });
+    document.getElementById('confirmResetBtn').addEventListener('click', () => {
+      state.userAnswers = {};
+      state.singleIndex = 0;
+      resetConfirmBanner.classList.add('hidden');
+      saveProgress();
+      render();
+    });
+
+    // Dark / Light Theme Toggle
+    const themeToggleBtn = document.getElementById('themeToggleBtn');
+    if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+      document.documentElement.classList.add('dark');
+    }
+    themeToggleBtn.addEventListener('click', () => {
+      document.documentElement.classList.toggle('dark');
+    });
+
+    // Initial Render
+    updatePenaltyBtnUI();
+    updateRetryBtnUI();
+    render();
+  </script>
+</body>
+</html>
